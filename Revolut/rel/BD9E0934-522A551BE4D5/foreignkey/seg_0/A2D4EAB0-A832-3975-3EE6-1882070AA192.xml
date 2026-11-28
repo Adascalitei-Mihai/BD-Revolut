@@ -1,7 +1,7 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="684F5A83-22D1-31F1-88BC-45E838D3A729" containerWithKeyObject="6D9EC4E0-16A4-F4B6-2AAD-B8BFF985BC86" localFKIndex="00B8EF87-32BC-6172-0B67-0194245B1290" name="Clienti_Portofele_Puncte_fkv2">
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="A2D4EAB0-A832-3975-3EE6-1882070AA192" containerWithKeyObject="598692AC-8E95-3F55-FD59-0880BCFF8E1A" localFKIndex="CA744676-38EB-6E44-0FBA-EF00724805C9" name="Clienti_Portofele_Puncte_fkv2">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:18:19 UTC</createdTime>
+<createdTime>2026-11-28 17:13:27 UTC</createdTime>
 <generatorID>93F57A40-76EB-6BA0-C134-88476B30C6F6</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <referredTableLongName>Portofele_Puncte</referredTableLongName>

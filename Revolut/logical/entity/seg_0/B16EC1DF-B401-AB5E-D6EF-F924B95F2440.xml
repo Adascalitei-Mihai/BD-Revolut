@@ -60,7 +60,7 @@
 <checkConstraint>
 <implementationDef dbType="Generic Constraint" definition="client_invita_id &lt;&gt; client_nou_id"/>
 </checkConstraint>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="campanie_id" id="C9226F10-B46D-8853-8CE2-EF1B37EFCA02">
 <createdBy>Luiza Paslaru</createdBy>

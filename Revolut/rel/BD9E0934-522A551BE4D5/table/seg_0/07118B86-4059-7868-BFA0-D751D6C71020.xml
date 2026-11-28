@@ -30,11 +30,11 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="71BECA44-7D74-E50A-57E5-1AAE20BDAA87" referredColumn="95C2969E-C23D-1678-44BB-DEB09E8E1133"/>
+<colAssociation fkAssociation="570A1667-87AB-6465-07A7-03767C7213A9" referredColumn="7A9DEB2A-92DD-3549-2F6F-EECB6C40DEC0"/>
 </associations>
 </Column>
 <Column name="sold" id="4EB19900-2851-E6A5-A63D-51AC149CC0CA">
@@ -89,9 +89,9 @@
 <colUsage columnID="466FB590-7E21-F82C-EC46-F5BA797762D2"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="1A8F64DE-438B-0E05-F337-307B3B2D0C47" name="Clienti_Portofele_Puncte_fk">
+<ind_PK_UK id="C2BC639A-A2B1-AE8F-93D3-07C604A74383" name="Clienti_Portofele_Puncte_fk">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:18:19 UTC</createdTime>
+<createdTime>2026-11-28 17:13:27 UTC</createdTime>
 <generatorID>93F57A40-76EB-6BA0-C134-88476B30C6F6</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <indexState>Foreign Key</indexState>

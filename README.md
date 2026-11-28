@@ -1,34 +1,22 @@
 # Revolut
 ### Baze de date - proiect
 
-## To-do:
-
-## Stage 1: pana joi, 17:00 19.11
-### 1. modificare README: autoincrement, constrangeri de tabel
-### 2. adaugare in data modeler in partea logica constrangerile, stergere atribute duplicate si lasate doar cele generate de fk (redenumite corect)
-
-## Stage 2: pana joi, 17:00 26.11
-### Asteptati sa generez realationalul, apoi puneti partea de autoincrement si de check date
-
-### STERGETI FORKURILE SI CITITI COMMURILE PE GIT!
-
-> (btw, Invitatii_Referral - Istoric_Referral ar trebui sa fie 1:n, nu 1:1 cred)
 ---
 
 ## Componența echipei
 
 | **Nume**                       | **Grupă** | **Email**                                    |                                                                    Task-uri                                                                     |
 |:-------------------------------|:---------:|:---------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------:|
-| **Adăscăliței Cristian-Mihai** |   1307A   | cristian-mihai.adascalitei@student.tuiasi.ro |[Abonamente](#1-Abonamente) + [Plati](#10-Plati) & Design|
-| **Brumă Cristian**             |   1306B   | cristian.bruma3@student.tuiasi.ro            |[Carduri](#8-Carduri) + [Tipuri carduri](#6-Tipuri_Carduri) + [Posibilitati carduri](#7-Posibilitati_Carduri_NM)|
-| **Enache Teodora-Iasmina**     |   1309B   | teodora-iasmina.enache@student.tuiasi.ro     |[Conturi curente](#5-Conturi_Curente) + [Conturi de economii](#15-Conturi_Economii)|
-| **Ferariu Ioan-Andrei**        |   1306A   | ioan-andrei.ferariu@student.tuiasi.ro        |[Clienti](#2-clienti) + [Recompense_referral](#22-recompense_referral_nm)|
-| **Marinkaș Ioana-Alexandra**   |   1307A   | ioana-alexandra.marinkas@student.tuiasi.ro   |[Transferuri Externe](#12-transferuri_externe) + [Valute](#3-valute)|
-| **Mateiuc Florentina-Bianca**  |   1306A   | florentina-bianca.mateiuc@student.tuiasi.ro  |[Istoric dobanzi](#17-istoric_dobanzi) + [Istoric plati abonamente](#13-istoric_plati_abonamente) + [Rate conversie](#4-rate_conversie)|
-| **Mihalache Costin-Daniel**    |   1309B   | costin-daniel.mihalache@student.tuiasi.ro    |[Portofele puncte](#18-Portofele_Puncte) + [Optiuni răscumpărare](#19-Optiuni_Rascumparare) + [Tranzacții puncte](#20-Tranzactii_Puncte)|
-| **Pâslaru Luiza-Maria**        |   1309B   | luiza-maria.paslaru@student.tuiasi.ro        |[Invitatii referral](#23-Invitatii_Referral) + [Tranzactii economii](#16-Tranzactii_Economii)|                                             
-| **Pâslaru Robert-Mihai**       |   1309B   | robert-mihai.paslaru@student.tuiasi.ro       |[Campanii referral](#21-campanii_referral) + [Depozite](#9-depozite)|
-| **Sava Teofan**                |   1307A   | teofan.sava@student.tuiasi.ro                |[Transferuri interne](#11-transferuri_interne) + [Beneficii abonamente](#14-beneficii_abonamente_nm) + [Istoric referral](#24-Istoric_Referral)|
+| **Adăscăliței Cristian-Mihai** |   1307A   | cristian-mihai.adascalitei@student.tuiasi.ro |[Abonamente](#1-Abonamente) + [Plati](#11-Plati) & Design|
+| **Brumă Cristian**             |   1306B   | cristian.bruma3@student.tuiasi.ro            |[Carduri](#9-Carduri) + [Tipuri carduri](#7-Tipuri_Carduri) + [Posibilitati carduri](#8-Posibilitati_Carduri_NM)|
+| **Enache Teodora-Iasmina**     |   1309B   | teodora-iasmina.enache@student.tuiasi.ro     |[Conturi curente](#6-Conturi_Curente) + [Conturi de economii](#16-Conturi_Economii)|
+| **Ferariu Ioan-Andrei**        |   1306A   | ioan-andrei.ferariu@student.tuiasi.ro        |[Clienti](#2-clienti) + [Clienti Informatii](#3-clienti_informatii) + [Recompense_referral](#23-recompense_referral_nm)|
+| **Marinkaș Ioana-Alexandra**   |   1307A   | ioana-alexandra.marinkas@student.tuiasi.ro   |[Transferuri Externe](#13-transferuri_externe) + [Valute](#4-valute)|
+| **Mateiuc Florentina-Bianca**  |   1306A   | florentina-bianca.mateiuc@student.tuiasi.ro  |[Istoric dobanzi](#18-istoric_dobanzi) + [Istoric plati abonamente](#14-istoric_plati_abonamente) + [Rate conversie](#5-rate_conversie)|
+| **Mihalache Costin-Daniel**    |   1309B   | costin-daniel.mihalache@student.tuiasi.ro    |[Portofele puncte](#19-Portofele_Puncte) + [Optiuni răscumpărare](#20-Optiuni_Rascumparare) + [Tranzacții puncte](#21-Tranzactii_Puncte)|
+| **Pâslaru Luiza-Maria**        |   1309B   | luiza-maria.paslaru@student.tuiasi.ro        |[Invitatii referral](#24-Invitatii_Referral) + [Tranzactii economii](#17-Tranzactii_Economii)|                                             
+| **Pâslaru Robert-Mihai**       |   1309B   | robert-mihai.paslaru@student.tuiasi.ro       |[Campanii referral](#22-campanii_referral) + [Depozite](#10-depozite)|
+| **Sava Teofan**                |   1307A   | teofan.sava@student.tuiasi.ro                |[Transferuri interne](#12-transferuri_interne) + [Beneficii abonamente](#15-beneficii_abonamente_nm) + [Istoric referral](#25-Istoric_Referral)|
 
 ---
 
@@ -83,26 +71,35 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 | **Câmp**     |   **Tip Date** | **Constrângeri**                   | **Notă / Motivație**          |
 |:-------------|---------------:|:-------------------------------------------------------------------|:------------------------------|
-| id           |     NUMERIC(1) | PRIMARY KEY, AUTO_INCREMENT                        |                               | 
+| id           |     NUMERIC(3) | PRIMARY KEY, AUTO_INCREMENT(start: 100, pas: 1)                  |                               | 
 | denumire     |    VARCHAR(20) | NOT NULL, UNIQUE, CHECK(denumire IN ('Standard', 'Plus', 'Metal'))|                               | 
 | taxa_zilnica | NUMERIC(10, 2) | NOT NULL, CHECK(taxa_zilnica >= 0) | nu putem avea o taxă negativă |
 
 ### 2. Clienti
 
-> Gestionează identitatea clienților și reține care este abonamentul lor actual.
+> Reține numele clienților și care este abonamentul lor actual.
 
 | **Câmp**          |            **Tip Date** | **Constrângeri** | **Notă / Motivație**                 |
-|:------------------|------------------------:|:-----------------|:-------------------------------------|
+|:------------------|--------------------------:|:-----------------|:-------------------------------------|
 | id                |              NUMERIC(8) | PRIMARY KEY      | 7*10<sup>7</sup> utilizatori globali |
 | nume              |             VARCHAR(30) | NOT NULL         |                                      |
 | prenume           |            VARCHAR(100) | NOT NULL         |                                      |
+| id_abonament|              NUMERIC(3) | FOREIGN KEY      |                                      |
+| data_inregistrare|                    DATE | NOT NULL         |                                      |
+
+### 3. Clienti_Informatii
+
+> Gestionează identitatea clienților.
+
+| **Câmp**          |            **Tip Date** | **Constrângeri** | **Notă / Motivație**                 |
+|:------------------|------------------------:|:-----------------|:-------------------------------------|
+| id                |              NUMERIC(8) | PRIMARY KEY, FOREIGN KEY REFERENCES Clienti(id) ||
 | cnp               |                CHAR(13) | NOT NULL, UNIQUE |                                      |
 | telefon           |             VARCHAR(16) | NOT NULL, UNIQUE |                                      |
 | email             |            VARCHAR(254) | NOT NULL, UNIQUE |                                      |
-| id_abonament      |              NUMERIC(1) | FOREIGN KEY      |                                      |
-| data_inregistrare |                    DATE | NOT NULL         |                                      |
 
-### 3. Valute
+
+### 4. Valute
 
 > Nomenclatorul monedelor cu care sistemul poate lucra. Baza este RON.
 
@@ -112,7 +109,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 | cod      |   VARCHAR(3) | NOT NULL,UNIQUE |                      |
 | denumire |  VARCHAR(30) | NOT NULL        |                      | 
 
-### 4. Rate_Conversie
+### 5. Rate_Conversie
 
 > Monitorizează modificările zilnice ale cursurilor de schimb.
 
@@ -126,7 +123,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 ---
 
-### 5. Conturi_Curente
+### 6. Conturi_Curente
 
 > Fiecare client primește un cont curent în RON, cu posibilitatea de a deschide conturi în alte valute.
 
@@ -140,7 +137,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 | status          | VARCHAR2(8)  | NOT NULL, DEFAULT 'ACTIVE', CHECK (status IN ('ACTIVE', 'INACTIVE'))  |
 | data_deschidere | DATE         | NOT NULL, DEFAULT SYSDATE                                           |
 
-### 6. Tipuri_Carduri
+### 7. Tipuri_Carduri
 
 > Definește formele pe care le pot lua cardurile.
 
@@ -150,7 +147,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 | denumire          |    VARCHAR(20) | NOT NULL, UNIQUE                       |                                  |
 | limita_tranzactie | NUMERIC(10, 2) | NOT NULL, CHECK(limita_tranzactie > 0) | în RON, pentru o singură plată   |
 
-### 7. Posibilitati_Carduri_NM
+### 8. Posibilitati_Carduri_NM
 
 > Aceasta este tabela de legătură care rezolvă logica de retrogradare și limitare.
 
@@ -162,7 +159,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 > **Constrângere la nivel de tabel:** `PRIMARY KEY (abonament_id, tip_card_id)` – un abonament are o singură limită pentru fiecare tip de card
 
-### 8. Carduri
+### 9. Carduri
 
 > Tabelul care stochează datele sensibile și starea cardului. Ele sunt direct atașate unui `Cont_Curent`.
 
@@ -180,7 +177,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 > **Constrângere la nivel de tabel:** `CHECK (data_expirare > data_emitere)` – cardul nu poate expira înainte să fie emis (compară două coloane, deci nu poate fi constrângere de coloană)
 
-### 9. Depozite
+### 10. Depozite
 
 > Sunt intrările de fonduri din exterior. Aici ne interesează doar contul în care intră banii (fără să implice un card).
 
@@ -195,13 +192,13 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 | motiv_esuare    |    VARCHAR(64) | NULL                                                 | `NULL` dacă tranzacția a reușit; vezi constrângerea la nivel de tabel                    |
 
 > **Constrângere la nivel de tabel:** `CHECK ((status = 'SUCCESS' AND motiv_esuare IS NULL) OR (status = 'FAIL' AND motiv_esuare IS NOT NULL))` – motivul e obligatoriu doar dacă depozitul a eșuat 
-### 10. Plati
+### 11. Plati
 
 > Sunt pur fictive și implică un card, aplică logica de *split-payment*.
 
 | **Câmp**        |   **Tip Date** | **Constrângeri**                     | **Notă / Motivație**                                                                      |
-|:----------------|---------------:|:----------------------------------------------|:------------------------------------------------------------------------------------------|
-| id              |    NUMERIC(11) | PRIMARY KEY, AUTO_INCREMENT| 7*10<sup>7</sup> utilizatori globali * 3 luni perioadă simulare * 30 zile * 10 plați / zi |
+|:----------------|---------------:|:-------------------------------------------------|:------------------------------------------------------------------------------------------|
+| id              |    NUMERIC(11) | PRIMARY KEY, AUTO_INCREMENT(start: 1100, pas: 1) | 7*10<sup>7</sup> utilizatori globali * 3 luni perioadă simulare * 30 zile * 10 plați / zi |
 | card_id         |    NUMERIC(10) | NOT NULL, FOREIGN KEY REFERENCES Carduri(id)|                                                                                           |
 | valuta_id       |     NUMERIC(1) | NOT NULL, FOREIGN KEY REFERENCES Valute(id)|                                                                                           |
 | suma_totala     | NUMERIC(10, 2) | NOT NULL, CHECK(suma_totala > 0)| Revolut permite până la 10<sup>5</sup> EUR per tranzacție (SEPA instant)                  |
@@ -218,7 +215,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 > - `CHECK (suma_valuta > 0 OR suma_split_RON > 0)`
 > - `CHECK ((suma_split_RON > 0 AND rata_conversie IS NOT NULL) OR (suma_split_RON = 0 AND rata_conversie IS NULL))`
 
-### 11. Transferuri_Interne
+### 12. Transferuri_Interne
 
 > Sunt operațiunile de schimb valutar pe care clientul le face între propriile conturi.
 
@@ -237,7 +234,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 >**Constrângeri la nivel de tabel :**
 > - `CHECK((status ='SUCCESS' AND motiv_esuare IS NULL) OR (status ='FAIL' AND motiv_esuare IS NOT NULL))`
 
-### 12. Transferuri_Externe
+### 13. Transferuri_Externe
 
 > Plăți între clienți diferiți ai aplicației, aplică logica de *split-payment*.
 
@@ -259,7 +256,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 > - `CHECK((status ='SUCCESS' AND motiv_esuare IS NULL) OR (status ='FAIL' AND motiv_esuare IS NOT NULL))`
 > - `CHECK ((suma_debitata_RON > 0 AND rata_conversie IS NOT NULL) OR (suma_debitata_RON = 0 AND rata_conversie IS NULL))`
 
-### 13. Istoric_Plati_Abonamente
+### 14. Istoric_Plati_Abonamente
 
 > Plată care se declanșează recurent și debitează doar contul de RON.
 
@@ -276,7 +273,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 ---
 
-### 14. Beneficii_Abonamente_NM
+### 15. Beneficii_Abonamente_NM
 
 > Pentru fiecare combinație de `Abonament` + `Valută`, care este dobânda la economii și care este rata de generare a punctelor.
 
@@ -289,7 +286,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 ---
 
-### 15. Conturi_Economii
+### 16. Conturi_Economii
 
 | Camp            | Tip de date  | Constrangeri                                                        |
 |-----------------|--------------|---------------------------------------------------------------------|
@@ -300,7 +297,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 | status          | VARCHAR2(8)  | NOT NULL, DEFAULT 'ACTIVE', CHECK (status IN ('ACTIVE', 'INACTIVE'))  |
 | data_deschidere | DATE         | NOT NULL, DEFAULT SYSDATE                                           |
 
-### 16. Tranzactii_Economii
+### 17. Tranzactii_Economii
 
 > Aici înregistrăm mișcările de bani făcute de client, depuneri sau retrageri.
 
@@ -316,7 +313,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 | motiv_esuare     |   VARCHAR(64) | NULL                                                         | `NULL` dacă tranzacția a reușit; vezi constrângerea la nivel de tabel  |
 > **Constrângere la nivel de tabel:** `CHECK ((status = 'SUCCESS' AND motiv_esuare IS NULL) OR (status = 'FAIL' AND motiv_esuare IS NOT NULL))` – motivul e obligatoriu doar dacă tranzacția a eșuat
 
-### 17. Istoric_Dobanzi
+### 18. Istoric_Dobanzi
 
 > Intrări zilnice pentru acordări de dobânzi.
 
@@ -332,7 +329,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 ---
 
-### 18. Portofele_Puncte
+### 19. Portofele_Puncte
 
 > Fiecare client are exact un singur portofel de puncte.
 
@@ -343,7 +340,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 | sold        |  NUMERIC(10) | NOT NULL, CHECK (sold>=0) |                                                   |
 | data_creare |         DATE | NOT NULL                  |                                                   |
 
-### 19. Optiuni_Rascumparare
+### 20. Optiuni_Rascumparare
 
 > Este "magazinul" de unde clienții își pot cheltui punctele.
 
@@ -355,7 +352,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 | cost            |   NUMERIC(10) | NOT NULL, CHECK (cost > 0)             |                                     |
 | stoc_disponibil |   NUMERIC(10) | NOT NULL, CHECK (stoc_disponibil >= 0) |                                     |
 
-### 20. Tranzactii_Puncte
+### 21. Tranzactii_Puncte
 
 > Intrările sunt trimiteri către `Plati` sau `Optiuni_Rascumparare`.
 
@@ -373,7 +370,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 ---
 
-### 21. Campanii_Referral
+### 22. Campanii_Referral
 
 > Definește regulile temporale și financiare ale promoției.
 
@@ -391,7 +388,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 > - `UNIQUE (denumire, data_inceput)` – aceeași campanie se repetă lunar, dar nu poate exista de două ori pentru aceeași dată de început
 > - `CHECK (data_sfarsit > data_inceput AND data_sfarsit <= ADD_MONTHS(data_inceput, 1))` – campania durează cel mult o lună 
 > 
-### 22. Recompense_Referral_NM
+### 23. Recompense_Referral_NM
 
 > Unifică tipul de abonament cu campania.
 
@@ -402,7 +399,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 | id_campanie    |            NUMERIC(3) | FOREIGN KEY             | o recompensa apartine unei singure campanii , dar o campanie poate avea mai multe recompense                 |
 | suma           |            NUMERIC(4) | NOT NULL, CHECK(suma>0) | o recompensa nu poate avea o suma de bani negativa                                                           |
 
-### 23. Invitatii_Referral
+### 24. Invitatii_Referral
 
 > Urmărește exact cine pe cine a invitat și în ce stadiu de completare este.
 
@@ -416,7 +413,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 | data_invitatie   |         DATE | NOT NULL,                                                       |  nu poate fi în viitor; verificat prin trigger-ul `trg_invitatii_referral_BRIU`                                    |
 > **Constrângere la nivel de tabel:** `CHECK (client_invita_id <> client_nou_id)` – un client nu se poate invita pe sine
 
-### 24. Istoric_Referral
+### 25. Istoric_Referral
 
 > Dacă invitația este `Completed`, intrarea în acest tabel este o referință către `Depozite`.
 

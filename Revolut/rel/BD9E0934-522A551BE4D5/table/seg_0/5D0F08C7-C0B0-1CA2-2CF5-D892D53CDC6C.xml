@@ -29,11 +29,11 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="5A4EE93F-C7FF-369B-BF08-2B66DFF729E6" referredColumn="95C2969E-C23D-1678-44BB-DEB09E8E1133"/>
+<colAssociation fkAssociation="A043E84D-9BAF-C742-3D87-6796E0ECB387" referredColumn="7A9DEB2A-92DD-3549-2F6F-EECB6C40DEC0"/>
 </associations>
 </Column>
 <Column name="valuta_id" id="CCE8136E-AA4D-762B-3E84-7A364EF1ED31">
@@ -45,7 +45,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -120,17 +120,6 @@
 <colUsage columnID="BDBEBA48-D466-9F11-43E4-71EFFE148F1C"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="47127126-864C-FE89-7D4D-B6F6A866B528" name="Clienti_Conturi_Economii_fk">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:08:02 UTC</createdTime>
-<generatorID>68FD1729-9DA5-A057-CBB6-853C37B30D3A</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<indexState>Foreign Key</indexState>
-<isSurrogateKey>false</isSurrogateKey>
-<indexColumnUsage>
-<colUsage columnID="2C80185C-43C8-CAA2-EDC4-E4AFA8EE7A9E"/>
-</indexColumnUsage>
-</ind_PK_UK>
 <ind_PK_UK id="6B3494F1-8343-3D98-07F6-1D3746A38808" name="Valute_Conturi_Economii_fk">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
@@ -140,6 +129,17 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="CCE8136E-AA4D-762B-3E84-7A364EF1ED31"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="C6B8DAE9-1291-E868-EAE7-4D61668BD8D6" name="Clienti_Conturi_Economii_fk">
+<createdBy>mihaiadascalitei</createdBy>
+<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<generatorID>68FD1729-9DA5-A057-CBB6-853C37B30D3A</generatorID>
+<ownerDesignName>Revolut</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2C80185C-43C8-CAA2-EDC4-E4AFA8EE7A9E"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

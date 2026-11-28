@@ -29,11 +29,11 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="C9BADC6F-97CD-1CB2-8214-7AD97E75E499" referredColumn="95C2969E-C23D-1678-44BB-DEB09E8E1133"/>
+<colAssociation fkAssociation="DCA1F166-8393-EAF7-8121-13F5FFBF39D0" referredColumn="7A9DEB2A-92DD-3549-2F6F-EECB6C40DEC0"/>
 </associations>
 </Column>
 <Column name="cont_RON_id" id="66990EC8-3161-02C6-FE1F-3BFF7BCC0BF4">
@@ -45,7 +45,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>9</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,9,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -61,7 +61,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -144,7 +144,7 @@
 <colUsage columnID="39C4FC7B-E42A-9C28-7A58-C9E5893E6FE4"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="E17CEBFB-C6F9-7C7D-2589-AFB13A8D8B0A" name="Abonamente_Istoric_Plati_Abonamente_fk">
+<ind_PK_UK id="E17CEBFB-C6F9-7C7D-2589-AFB13A8D8B0A" name="Abonamente_Istoric_PA_fk">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>3C003475-4608-2CDF-C66F-BCEB6A5B81F4</generatorID>
@@ -155,18 +155,7 @@
 <colUsage columnID="39C4FC7B-E42A-9C28-7A58-C9E5893E6FE4"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="0AFCDB6C-DE83-9E03-5513-4FBD9EAF5F0A" name="Clienti_istoric_plati_abonamente_fk">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:08:02 UTC</createdTime>
-<generatorID>DC704E80-4DE9-9B0D-BE36-51064C265BB7</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<indexState>Foreign Key</indexState>
-<isSurrogateKey>false</isSurrogateKey>
-<indexColumnUsage>
-<colUsage columnID="C4BF985F-5F4C-5F2E-D421-1A03917BB227"/>
-</indexColumnUsage>
-</ind_PK_UK>
-<ind_PK_UK id="CDA9DCC9-7222-6F8B-7EAD-67E8CA97786E" name="Conturi_Curente_Istoric_Plati_Abonamente_fk">
+<ind_PK_UK id="CDA9DCC9-7222-6F8B-7EAD-67E8CA97786E" name="Conturi_Curente_I_P_A_fk">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>BD75DE46-BC2A-66F2-72B0-0F028A264181</generatorID>
@@ -175,6 +164,17 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="66990EC8-3161-02C6-FE1F-3BFF7BCC0BF4"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="3A7EB9BF-1DC3-365C-9BB1-5B0AAED3D1B8" name="Clienti_istoric_p_a_fk">
+<createdBy>mihaiadascalitei</createdBy>
+<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<generatorID>DC704E80-4DE9-9B0D-BE36-51064C265BB7</generatorID>
+<ownerDesignName>Revolut</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="C4BF985F-5F4C-5F2E-D421-1A03917BB227"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

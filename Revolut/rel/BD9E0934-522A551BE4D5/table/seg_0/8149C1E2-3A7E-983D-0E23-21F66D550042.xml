@@ -30,11 +30,11 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="C197AB8C-98D4-F7B3-3E07-FBB68509E226" referredColumn="95C2969E-C23D-1678-44BB-DEB09E8E1133"/>
+<colAssociation fkAssociation="C53061CE-8DEB-98B1-F3BE-FAD605C6A0A6" referredColumn="7A9DEB2A-92DD-3549-2F6F-EECB6C40DEC0"/>
 </associations>
 </Column>
 <Column name="client_nou_id" id="F70E4674-61E1-692F-D317-54A308635D85">
@@ -42,15 +42,19 @@
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>75D95B4F-C200-7855-5D3A-5FE4DC900453</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
+<constraintName>invitatii_referral_clienti_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="client_invita_id &lt;&gt; client_nou_id"/>
+</checkConstraint>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="45847F87-7A32-3F77-CBF4-A10E72BC97F9" referredColumn="95C2969E-C23D-1678-44BB-DEB09E8E1133"/>
+<colAssociation fkAssociation="F84E916B-087F-9F17-5A6D-6F101684A146" referredColumn="7A9DEB2A-92DD-3549-2F6F-EECB6C40DEC0"/>
 </associations>
 </Column>
 <Column name="campanie_id" id="6AB3AF60-7132-E809-90EF-7A414E2F291D">
@@ -62,7 +66,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>3</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -123,9 +127,9 @@
 <colUsage columnID="6AB3AF60-7132-E809-90EF-7A414E2F291D"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="397BCC11-32C2-91ED-0002-7E4A0461198A" name="clienti_inv_invita_fk">
+<ind_PK_UK id="196BE1A4-A78D-F424-BB2D-9F2E301DF408" name="clienti_inv_invita_fk">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:08:02 UTC</createdTime>
+<createdTime>2026-11-28 17:13:27 UTC</createdTime>
 <generatorID>79CE133B-A089-4AA9-E40F-8FCA196218E1</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <indexState>Foreign Key</indexState>
@@ -134,9 +138,9 @@
 <colUsage columnID="2F4720A7-7AD5-C0DA-2410-115FC25DBDC3"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="866768A5-E415-3503-E5EA-F3D1573362A4" name="clienti_inv_nou_fk">
+<ind_PK_UK id="2C261D40-9E7D-1AA7-59DB-64CC0A3261AA" name="clienti_inv_nou_fk">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:08:02 UTC</createdTime>
+<createdTime>2026-11-28 17:13:27 UTC</createdTime>
 <generatorID>AF76FF0E-0FEC-B0C6-7EB7-9D211FD3FCD7</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <indexState>Foreign Key</indexState>

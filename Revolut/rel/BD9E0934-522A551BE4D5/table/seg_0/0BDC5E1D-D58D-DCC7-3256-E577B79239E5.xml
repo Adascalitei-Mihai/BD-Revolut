@@ -18,6 +18,8 @@
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>11</dataTypePrecision>
 <ownDataTypeParameters>,11,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<autoIncrementStartWith>1100</autoIncrementStartWith>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 <Column name="card_id" id="6B1D4696-0632-A548-92EF-E98F8610BACE">

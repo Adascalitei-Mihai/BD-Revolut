@@ -1,5 +1,5 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Conturi_Curente_Transferuri_Interne_fkv2" directorySegmentName="seg_0" id="8877B266-B9F7-CFC4-6DD1-A63831D1F72B">
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Conturi_Cur_T_I_fkv2" directorySegmentName="seg_0" id="8877B266-B9F7-CFC4-6DD1-A63831D1F72B">
 <createdBy>teofan</createdBy>
 <createdTime>2026-11-12 09:04:26 UTC</createdTime>
 <ownerDesignName>Revolut</ownerDesignName>

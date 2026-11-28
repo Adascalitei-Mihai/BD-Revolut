@@ -1,5 +1,5 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Clienti_istoric_plati_abonamente_fk" directorySegmentName="seg_0" id="DC704E80-4DE9-9B0D-BE36-51064C265BB7">
+<Relation class="oracle.dbtools.crest.model.design.logical.Relation" name="Clienti_istoric_p_a_fk" directorySegmentName="seg_0" id="DC704E80-4DE9-9B0D-BE36-51064C265BB7">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-12 15:36:21 UTC</createdTime>
 <ownerDesignName>Revolut</ownerDesignName>

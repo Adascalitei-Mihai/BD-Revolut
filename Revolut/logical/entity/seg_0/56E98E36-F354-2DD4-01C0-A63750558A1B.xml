@@ -79,7 +79,7 @@
 <engineerTo>
 <item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="true"/>
 </engineerTo>
-<constraintName>Optiuni_Rascumparare_stoc_disponibil_ck</constraintName>
+<constraintName>stoc_disponibil_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>

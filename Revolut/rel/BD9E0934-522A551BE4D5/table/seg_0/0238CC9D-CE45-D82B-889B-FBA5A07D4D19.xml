@@ -29,7 +29,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>9</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,9,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -135,7 +135,7 @@
 <colUsage columnID="0CADF493-B274-47D4-6A5D-E0DB51817AB7"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="91788453-2B4D-F020-CA15-85C6983ECD5A" name="conturi_economii_istoric_dobanzi_fk">
+<ind_PK_UK id="91788453-2B4D-F020-CA15-85C6983ECD5A" name="conturi_economii_i_d_fk">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>8F271E03-3642-7338-66B7-26F4E1AFB3E3</generatorID>

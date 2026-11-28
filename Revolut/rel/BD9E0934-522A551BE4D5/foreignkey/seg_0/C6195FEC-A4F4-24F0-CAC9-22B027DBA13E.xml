@@ -1,5 +1,5 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="C6195FEC-A4F4-24F0-CAC9-22B027DBA13E" containerWithKeyObject="5AEF7AB2-70F5-DE57-90D7-352EB0BC30AF" localFKIndex="65458D76-4DBB-0A98-C85C-6CE9B4A242C2" name="Abonamente_Beneficii_Abonamente_NM_fk">
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="C6195FEC-A4F4-24F0-CAC9-22B027DBA13E" containerWithKeyObject="5AEF7AB2-70F5-DE57-90D7-352EB0BC30AF" localFKIndex="65458D76-4DBB-0A98-C85C-6CE9B4A242C2" name="Abonamente_Beneficii_fk">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:18:19 UTC</createdTime>
 <generatorID>21A5723F-3175-3B85-B7FE-8ED9F97BF1C7</generatorID>

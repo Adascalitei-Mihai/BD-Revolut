@@ -43,7 +43,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="rata_dobanda_anuala" id="6AF225EB-2FBC-DE74-BDD8-C81811061897">
 <createdBy>teofan</createdBy>
@@ -52,7 +52,7 @@
 <engineerTo>
 <item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="true"/>
 </engineerTo>
-<constraintName>Beneficii_Abonament_NM_rata_dobanda_anuala_ck</constraintName>
+<constraintName>rata_dobanda_anuala_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>

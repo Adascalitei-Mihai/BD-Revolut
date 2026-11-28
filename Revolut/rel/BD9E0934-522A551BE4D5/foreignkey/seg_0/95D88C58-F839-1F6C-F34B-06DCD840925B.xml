@@ -1,5 +1,5 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="95D88C58-F839-1F6C-F34B-06DCD840925B" containerWithKeyObject="99E1CF81-7580-985E-1809-E20FE42DB3F1" localFKIndex="021C5A3C-C607-04B6-8D68-CDA6509AD9C2" name="Conturi_Curente_Transferuri_Interne_fk">
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="95D88C58-F839-1F6C-F34B-06DCD840925B" containerWithKeyObject="99E1CF81-7580-985E-1809-E20FE42DB3F1" localFKIndex="021C5A3C-C607-04B6-8D68-CDA6509AD9C2" name="Conturi_Cur_T_I_fk">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>81190703-AAE2-B1F9-44C8-534F0B4C37F0</generatorID>

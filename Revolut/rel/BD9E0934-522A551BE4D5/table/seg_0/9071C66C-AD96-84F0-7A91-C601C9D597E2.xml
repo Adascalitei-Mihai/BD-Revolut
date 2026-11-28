@@ -29,11 +29,11 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="C94C1BC5-8615-CC67-5F55-068D4CA24A38" referredColumn="95C2969E-C23D-1678-44BB-DEB09E8E1133"/>
+<colAssociation fkAssociation="D2E59747-637A-B3EF-3D6B-5EED28DA0AED" referredColumn="7A9DEB2A-92DD-3549-2F6F-EECB6C40DEC0"/>
 </associations>
 </Column>
 <Column name="valuta_id" id="6D3CD149-4C95-7066-E165-92A6F641F768">
@@ -45,7 +45,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -143,17 +143,6 @@
 <colUsage columnID="E327EE7B-5A37-16CE-0479-DA915BB81E6C"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="7DE7B1DA-35C1-5934-11BB-2F81E6CB296F" name="Clienti_Conturi_Curente_fk">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:08:02 UTC</createdTime>
-<generatorID>CF8843DA-79FD-865C-45C3-6258D779DDDD</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<indexState>Foreign Key</indexState>
-<isSurrogateKey>false</isSurrogateKey>
-<indexColumnUsage>
-<colUsage columnID="CD9386D9-DDFF-B397-A511-B7DE38B3AFDC"/>
-</indexColumnUsage>
-</ind_PK_UK>
 <ind_PK_UK id="2C67CABC-B68B-8471-2748-3FD0198D3558" name="Valute_Conturi_Curente_fk">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
@@ -163,6 +152,17 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="6D3CD149-4C95-7066-E165-92A6F641F768"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="9352740F-96AE-1835-599A-3D8922B9B9D6" name="Clienti_Conturi_Curente_fk">
+<createdBy>mihaiadascalitei</createdBy>
+<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<generatorID>CF8843DA-79FD-865C-45C3-6258D779DDDD</generatorID>
+<ownerDesignName>Revolut</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="CD9386D9-DDFF-B397-A511-B7DE38B3AFDC"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

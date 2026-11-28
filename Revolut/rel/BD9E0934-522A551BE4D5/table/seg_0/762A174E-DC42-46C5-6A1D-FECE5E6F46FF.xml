@@ -67,7 +67,7 @@
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>E7F138BF-1D93-75DF-4A94-30A4DEF3AB1E</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
-<constraintName>Optiuni_Rasc_stoc_ck</constraintName>
+<constraintName>stoc_disponibil_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>

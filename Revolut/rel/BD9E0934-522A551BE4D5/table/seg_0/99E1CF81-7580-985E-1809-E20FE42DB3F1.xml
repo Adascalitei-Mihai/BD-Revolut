@@ -28,7 +28,7 @@
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>2EFFD628-DEFA-9AB8-DECB-3A90221398B8</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
-<constraintName>Transferuri_Interne_suma_trimisa_ck</constraintName>
+<constraintName>suma_trimisa_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
@@ -59,7 +59,7 @@
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>66E54F63-F80F-862F-3BF7-62FFE3E008FB</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
-<constraintName>Transferuri_Interne_suma_primita_ck</constraintName>
+<constraintName>suma_primita_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
@@ -119,7 +119,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>9</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,9,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -135,12 +135,64 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>9</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,9,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
 <colAssociation fkAssociation="76EDD544-1964-C1A6-D779-30BA008B44D3" referredColumn="7DE196EA-04A8-5BA5-4B54-3C409C634B46"/>
 </associations>
+</Column>
+<Column name="Id11" id="5D2CBE30-786E-E92C-7216-1911CC2BC188">
+<createdBy>mihaiadascalitei</createdBy>
+<createdTime>2026-11-28 16:21:18 UTC</createdTime>
+<generatorID>A2FCCB84-826C-66FF-5170-B4AA95223849</generatorID>
+<ownerDesignName>Revolut</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Id12" id="ADC1706D-2E1E-85E4-067F-27187826A133">
+<createdBy>mihaiadascalitei</createdBy>
+<createdTime>2026-11-28 16:21:18 UTC</createdTime>
+<generatorID>BFD7E91A-1465-B179-59D5-8F9F6B58BD3E</generatorID>
+<ownerDesignName>Revolut</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Id111" id="1385632C-88D4-9A08-CB85-9EB110B17F1B">
+<createdBy>mihaiadascalitei</createdBy>
+<createdTime>2026-11-28 17:04:34 UTC</createdTime>
+<generatorID>A2FCCB84-826C-66FF-5170-B4AA95223849</generatorID>
+<ownerDesignName>Revolut</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+</Column>
+<Column name="Id121" id="3146D07E-AAFD-DCD3-7FCA-48184903FE3F">
+<createdBy>mihaiadascalitei</createdBy>
+<createdTime>2026-11-28 17:04:34 UTC</createdTime>
+<generatorID>BFD7E91A-1465-B179-59D5-8F9F6B58BD3E</generatorID>
+<ownerDesignName>Revolut</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
@@ -156,7 +208,7 @@
 <colUsage columnID="D02841DC-3C82-7361-0D51-2ABDCD3AD725"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="021C5A3C-C607-04B6-8D68-CDA6509AD9C2" name="Conturi_Curente_Transferuri_Interne_fk">
+<ind_PK_UK id="021C5A3C-C607-04B6-8D68-CDA6509AD9C2" name="Conturi_Cur_T_I_fk">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>81190703-AAE2-B1F9-44C8-534F0B4C37F0</generatorID>
@@ -167,7 +219,7 @@
 <colUsage columnID="9C5C20FC-A7E4-3B20-0967-CD8E6A8A30BD"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="E6E124BF-46A5-0812-4D5D-819F4FDD76AB" name="Conturi_Curente_Transferuri_Interne_fkv2">
+<ind_PK_UK id="E6E124BF-46A5-0812-4D5D-819F4FDD76AB" name="Conturi_Cur_T_I_fkv2">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>8877B266-B9F7-CFC4-6DD1-A63831D1F72B</generatorID>

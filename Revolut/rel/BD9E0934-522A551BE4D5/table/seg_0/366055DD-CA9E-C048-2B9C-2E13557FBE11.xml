@@ -59,7 +59,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -75,7 +75,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -84,7 +84,7 @@
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
-<ind_PK_UK id="9B2B6B6E-4B6E-BC86-6157-73CBB4A46FB0" name="Istoric_dobanzi_PKv1">
+<ind_PK_UK id="9B2B6B6E-4B6E-BC86-6157-73CBB4A46FB0" name="Istoric_dobanzi_PKv2">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>565DA5FE-456E-03FF-5670-1AA679D80DE5</generatorID>
@@ -97,7 +97,7 @@
 <colUsage columnID="BAF86DBB-9C9B-1081-29A0-FD06B7CBCC42"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="FB69A80C-11D6-8688-4CC0-A40163E70AC2" name="Valute_Rate_Conversie_Destinatie_fk">
+<ind_PK_UK id="FB69A80C-11D6-8688-4CC0-A40163E70AC2" name="Valute_Rate_C_Dest_fk">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>008DE1CE-83A0-D78E-C4D4-A2922190A028</generatorID>

@@ -8,6 +8,22 @@
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>
 <columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
+<Column name="id" id="93E678BF-30DA-6E4E-1E6A-CA8207344081">
+<createdBy>mihaiadascalitei</createdBy>
+<createdTime>2026-11-20 20:08:02 UTC</createdTime>
+<generatorID>20420B78-8D9B-1FB2-2120-210FACBAD220</generatorID>
+<ownerDesignName>Revolut</ownerDesignName>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>8</dataTypePrecision>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
+<previousColumn>false</previousColumn>
+<autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="24DCF057-37DF-C6DF-E410-EFDF0F95A9D7" referredColumn="7A9DEB2A-92DD-3549-2F6F-EECB6C40DEC0"/>
+</associations>
+</Column>
 <Column name="cnp" id="71E2EBBF-8085-5361-4962-A27DA122224B">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
@@ -44,22 +60,6 @@
 <ownDataTypeParameters>254,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="id" id="93E678BF-30DA-6E4E-1E6A-CA8207344081">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:08:02 UTC</createdTime>
-<generatorID>20420B78-8D9B-1FB2-2120-210FACBAD220</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-<previousColumn>false</previousColumn>
-<autoIncrementCycle>false</autoIncrementCycle>
-<associations>
-<colAssociation fkAssociation="86E198E0-1611-155A-5C2E-64276636BEDE" referredColumn="95C2969E-C23D-1678-44BB-DEB09E8E1133"/>
-</associations>
-</Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
 <ind_PK_UK id="E57633CC-D519-71C1-F966-C60FA3686570" name="Clienti_Informatii_PK">
@@ -70,6 +70,9 @@
 <pk>true</pk>
 <indexState>Primary Constraint</indexState>
 <isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="93E678BF-30DA-6E4E-1E6A-CA8207344081"/>
+</indexColumnUsage>
 </ind_PK_UK>
 <ind_PK_UK id="AEF75E9F-FD64-1EA6-12DB-DF93031208C1" name="cnp_UK">
 <createdBy>mihaiadascalitei</createdBy>
@@ -115,9 +118,9 @@
 <colUsage columnID="93E678BF-30DA-6E4E-1E6A-CA8207344081"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="BD3ACE34-BE2B-580A-5C75-932F93BDE1C5" name="Clienti_Clienti_Informatii_fk">
+<ind_PK_UK id="E87AADD3-78AB-66ED-4D19-65C28E727615" name="Clienti_Clienti_Informatii_fk">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:08:02 UTC</createdTime>
+<createdTime>2026-11-28 17:13:27 UTC</createdTime>
 <generatorID>79BFCFAC-EBF7-867B-1D68-26B3770900C3</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <indexState>Foreign Key</indexState>
