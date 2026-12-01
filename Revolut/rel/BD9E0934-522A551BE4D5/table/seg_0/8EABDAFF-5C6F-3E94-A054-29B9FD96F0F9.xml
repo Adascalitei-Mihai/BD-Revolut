@@ -16,9 +16,10 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>3</dataTypePrecision>
-<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<dataTypePrecision>4</dataTypePrecision>
+<ownDataTypeParameters>,4,</ownDataTypeParameters>
 <autoIncrementColumn>true</autoIncrementColumn>
+<autoIncrementStartWith>2200</autoIncrementStartWith>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 <Column name="denumire" id="2CDD671A-B0AA-F507-AD01-F30FF14A898D">

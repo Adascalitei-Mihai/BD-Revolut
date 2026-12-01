@@ -183,15 +183,16 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 | **Câmp**        |   **Tip Date** | **Constrângeri**                                     | **Notă / Motivație**                                                                     |
 |:----------------|---------------:|:-----------------------------------------------------|:-----------------------------------------------------------------------------------------|
-| id              |    NUMERIC(10) | PRIMARY KEY, AUTO_INCREMENT                          | 7*10<sup>7</sup> utilizatori globali * 3 luni perioadă simulare * 10 depozite / lună     |
+| id              |    NUMERIC(10) | PRIMARY KEY, AUTO_INCREMENT(start: 1000, pas: 1)     | 7*10<sup>7</sup> utilizatori globali * 3 luni perioadă simulare * 10 depozite / lună     |
 | cont_id         |     NUMERIC(9) | NOT NULL, FOREIGN KEY REFERENCES Conturi_Curente(id) | contul curent în care intră banii; valuta depozitului este cea a contului                |
 | suma            | NUMERIC(10, 2) | NOT NULL, CHECK(suma > 0)                            | Revolut permite până la 10<sup>5</sup> EUR per tranzacție (SEPA instant); mereu pozitivă |
 | nume_sursa      |   VARCHAR(100) | NOT NULL, CHECK(length(nume_sursa) > 1)              | banca / expeditorul extern; bonusurile referral au sursa `Revolut Referral`              |
 | data_tranzactie |           DATE | NOT NULL                                             | nu poate fi în viitor; verificat prin trigger-ul `trg_depozite_BRIU`                     |
 | status          |     VARCHAR(8) | NOT NULL, CHECK(status IN ('SUCCESS', 'FAIL'))       | `SUCCESS` \ `FAIL`                                                                       |
-| motiv_esuare    |    VARCHAR(64) | NULL                                                 | `NULL` dacă tranzacția a reușit; vezi constrângerea la nivel de tabel                    |
+| motiv_esuare    |    VARCHAR(64) | NULL                                                 | `NULL` dacă depozitul a reușit; vezi constrângerea la nivel de tabel                     |
 
-> **Constrângere la nivel de tabel:** `CHECK ((status = 'SUCCESS' AND motiv_esuare IS NULL) OR (status = 'FAIL' AND motiv_esuare IS NOT NULL))` – motivul e obligatoriu doar dacă depozitul a eșuat 
+> **Constrângere la nivel de tabel:** `CHECK ((status = 'SUCCESS' AND motiv_esuare IS NULL) OR (status = 'FAIL' AND motiv_esuare IS NOT NULL))` – motivul e obligatoriu doar dacă depozitul a eșuat
+
 ### 11. Plati
 
 > Sunt pur fictive și implică un card, aplică logica de *split-payment*.
@@ -374,20 +375,19 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 > Definește regulile temporale și financiare ale promoției.
 
-| **Câmp**       | **Tip Date** | **Constrângeri**                                  | **Notă / Motivație**                                                                 |
-|:---------------|-------------:|:--------------------------------------------------|:-------------------------------------------------------------------------------------|
-| id             |   NUMERIC(3) | PRIMARY KEY, AUTO_INCREMENT                       | o campanie pe lună; 999 este suficient                                               |
+| **Câmp**       | **Tip Date** | **Constrângeri**                                  | **Notă / Motivație**                                                                    |
+|:---------------|-------------:|:--------------------------------------------------|:----------------------------------------------------------------------------------------|
+| id             |   NUMERIC(4) | PRIMARY KEY, AUTO_INCREMENT(start: 2200, pas: 1)  | o campanie pe lună; 4 cifre pentru că numerotarea pornește de la 2200 (100 × #22)       |
 | denumire       | VARCHAR(100) | NOT NULL, CHECK(length(denumire) > 1)             | aceeași campanie se repetă lunar cu același nume; vezi constrângerile la nivel de tabel |
-| data_inceput   |         DATE | NOT NULL                                          |                                                                                      |
-| data_sfarsit   |         DATE | NOT NULL                                          | termenul până la care invitatul face plățile; vezi constrângerile la nivel de tabel   |
-| min_tranzactii |   NUMERIC(1) | NOT NULL, CHECK(min_tranzactii > 0)               | numărul minim de plăți ale invitatului; între 1 și 9                                 |
-| min_suma_ron   |   NUMERIC(2) | NOT NULL, CHECK(min_suma_ron BETWEEN 30 AND 50)   | prag întreg între 30 și 50 RON per plată; proiectul simulează doar piața din România |
-| status         |   VARCHAR(8) | NOT NULL, CHECK(status IN ('ACTIVE', 'INACTIVE')) | `ACTIVE` \ `INACTIVE`                                                                |
+| data_inceput   |         DATE | NOT NULL                                          |                                                                                         |
+| data_sfarsit   |         DATE | NOT NULL                                          | termenul până la care invitatul face plățile; vezi constrângerile la nivel de tabel     |
+| min_tranzactii |   NUMERIC(1) | NOT NULL, CHECK(min_tranzactii > 0)               | numărul minim de plăți ale invitatului; între 1 și 9                                    |
+| min_suma_ron   |   NUMERIC(2) | NOT NULL, CHECK(min_suma_ron BETWEEN 30 AND 50)   | prag întreg între 30 și 50 RON per plată; proiectul simulează doar piața din România    |
+| status         |   VARCHAR(8) | NOT NULL, CHECK(status IN ('ACTIVE', 'INACTIVE')) | `ACTIVE` \ `INACTIVE`                                                                   |
 
 > **Constrângeri la nivel de tabel:**
 > - `UNIQUE (denumire, data_inceput)` – aceeași campanie se repetă lunar, dar nu poate exista de două ori pentru aceeași dată de început
-> - `CHECK (data_sfarsit > data_inceput AND data_sfarsit <= ADD_MONTHS(data_inceput, 1))` – campania durează cel mult o lună 
-> 
+> - `CHECK (data_sfarsit > data_inceput AND data_sfarsit <= ADD_MONTHS(data_inceput, 1))` – campania durează cel mult o lună
 ### 23. Recompense_Referral_NM
 
 > Unifică tipul de abonament cu campania.
@@ -396,7 +396,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 |:---------------|----------------------:|:------------------------|:-------------------------------------------------------------------------------------------------------------|
 | id_recompensa  |            NUMERIC(9) | PRIMARY KEY             |                                                                                                              |
 | id_abonament   |            NUMERIC(1) | FOREIGN KEY             | o recompensa apartine unui singur tip de abonament , dar un tip de abonament poate avea mai multe recompense |
-| id_campanie    |            NUMERIC(3) | FOREIGN KEY             | o recompensa apartine unei singure campanii , dar o campanie poate avea mai multe recompense                 |
+| id_campanie    |            NUMERIC(4) | FOREIGN KEY             | o recompensa apartine unei singure campanii , dar o campanie poate avea mai multe recompense                 |
 | suma           |            NUMERIC(4) | NOT NULL, CHECK(suma>0) | o recompensa nu poate avea o suma de bani negativa                                                           |
 
 ### 24. Invitatii_Referral
@@ -408,7 +408,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 | id               |   NUMERIC(7) | PRIMARY KEY  ,AUTO_INCREMENT                                                    | 10<sup>7</sup> invitații             |
 | client_invita_id |   NUMERIC(8) | NOT NULL, FOREIGN KEY (refera Clienti(id)  )                                                    | 7*10<sup>7</sup> utilizatori globali |
 | client_nou_id    |   NUMERIC(8) | NOT NULL,CHECK(client_invita_id <> client_nou_id),FOREIGN KEY (refera Clienti(id) )             | Un client nu se poate invita pe sine |
-| campanie_id      |   NUMERIC(3) | NOT NULL,FOREIGN KEY (refera Campanii_Referral(id) )                                                    |                                      |
+| campanie_id      |   NUMERIC(4) | NOT NULL,FOREIGN KEY (refera Campanii_Referral(id) )                                                    |                                      |
 | status           |  VARCHAR(10) | NOT NULL, CHECK(status IN ('PENDING', 'COMPLETED', 'EXPIRED'))  | `PENDING` \ `COMPLETED` \ `EXPIRED`  |
 | data_invitatie   |         DATE | NOT NULL,                                                       |  nu poate fi în viitor; verificat prin trigger-ul `trg_invitatii_referral_BRIU`                                    |
 > **Constrângere la nivel de tabel:** `CHECK (client_invita_id <> client_nou_id)` – un client nu se poate invita pe sine
