@@ -529,3 +529,57 @@ SELECT
     CASE WHEN motiv_esuare IS NULL THEN 'SUCCES' ELSE 'FAILED' END AS status,
     motiv_esuare
 FROM verificare;
+
+-- #19 - Portofele_Puncte
+
+INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
+SELECT cl.id, 1500, DATE '2027-01-10'
+FROM Clienti cl
+WHERE cl.nume = 'Popescu' AND cl.prenume = 'Andrei';
+
+INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
+SELECT cl.id, 0, DATE '2027-02-03'
+FROM Clienti cl
+WHERE cl.nume = 'Ionescu' AND cl.prenume = 'Maria';
+
+-- #20 - Optiuni_Rascumparare
+
+INSERT INTO Optiuni_Rascumparare (denumire, descriere, cost, stoc_disponibil)
+VALUES ('Voucher eMAG 50 RON', 'Voucher valabil 6 luni la emag.ro', 5000, 120);
+
+INSERT INTO Optiuni_Rascumparare (denumire, descriere, cost, stoc_disponibil)
+VALUES ('Cafea gratuita', 'O cafea la partenerii Revolut', 800, 500);
+
+INSERT INTO Optiuni_Rascumparare (denumire, descriere, cost, stoc_disponibil)
+VALUES ('Reducere abonament Plus', NULL, 2500, 50);
+
+INSERT INTO Optiuni_Rascumparare (denumire, descriere, cost, stoc_disponibil)
+VALUES ('Casti wireless', 'Casti Bluetooth cu stoc limitat', 25000, 0);
+
+    -- #21 - Tranzactii_Puncte
+
+    -- CASTIGARE: puncte primite pentru o plata (suma pozitiva)
+    INSERT INTO Tranzactii_Puncte
+        (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
+    VALUES (
+        85, 'CASTIGARE', DATE '2027-11-20',
+        (SELECT pp.id FROM Portofele_Puncte pp, Clienti cl
+        WHERE pp.client_id = cl.id AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei'),
+        (SELECT MIN(p.id) FROM Plati p WHERE p.nume_destinatie = 'Mega Image'),
+        NULL
+    );
+
+    -- RASCUMPARARE: puncte cheltuite pe o optiune (suma negativa)
+    INSERT INTO Tranzactii_Puncte
+        (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
+    VALUES (
+        -800, 'RASCUMPARARE', DATE '2027-11-25',
+        (SELECT pp.id FROM Portofele_Puncte pp, Clienti cl
+        WHERE pp.client_id = cl.id AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei'),
+        NULL,
+        (SELECT o.id FROM Optiuni_Rascumparare o WHERE o.denumire = 'Cafea gratuita')
+    );
+
+SELECT t.id, t.tip_operatiune, t.suma, t.data_tranzactie, p.status
+FROM Tranzactii_Puncte t, Plati p
+WHERE t.plata_referinta_id = p.id (+);

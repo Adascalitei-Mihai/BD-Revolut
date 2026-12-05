@@ -336,7 +336,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 | **Câmp**    | **Tip Date** | **Constrângeri**          | **Notă / Motivație**                              |
 |:------------|-------------:|:--------------------------|:--------------------------------------------------|
-| id          |   NUMERIC(8) | PRIMARY KEY, AUTO_INCREMENT (IDENTITY)| 7*10<sup>7</sup> utilizatori globali * 1 portofel |
+| id          |   NUMERIC(8) | PRIMARY KEY, AUTO_INCREMENT (IDENTITY)| 7*10<sup>7</sup> utilizatori globali * 1 portofel , start secventa: 1900|
 | client_id   |  NUMERIC(8) | NOT NULL, UNIQUE, FOREIGN KEY (referă `Clienti.id`)          | Un singur portofel per client; același tip ca `Clienti.id`                     |
 | sold        |  NUMERIC(10) | NOT NULL, CHECK (sold>=0) |                                                   |
 | data_creare |         DATE | NOT NULL                  |                                                   |
@@ -347,7 +347,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 | **Câmp**        |  **Tip Date** | **Constrângeri**                       | **Notă / Motivație**                |
 |:----------------|--------------:|:---------------------------------------|:------------------------------------|
-| id              |   NUMERIC(10) | PRIMARY KEY, AUTO_INCREMENT (IDENTITY)                           |                                     |
+| id              |   NUMERIC(10) | PRIMARY KEY, AUTO_INCREMENT (IDENTITY)                           | Start secventa: 2000                                    |
 | denumire        |  VARCHAR(100) | NOT NULL, UNIQUE                       |                                     |
 | descriere       |  VARCHAR(500) |                                        | NULL dacă opțiunea nu are descriere |
 | cost            |   NUMERIC(10) | NOT NULL, CHECK (cost > 0)             |                                     |
@@ -359,7 +359,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 | **Câmp**                | **Tip Date** | **Constrângeri**                                                  | **Notă / Motivație**                                                                                                       |
 |:------------------------|-------------:|:------------------------------------------------------------------|:---------------------------------------------------------------------------------------------------------------------------|
-| id                      |  NUMERIC(11) | PRIMARY KEY, AUTO_INCREMENT (IDENTITY)                                                      | 7*10<sup>7</sup> utilizatori globali * 3 luni perioadă simulare * 30 zile * 10 plați / zi (1 tranzacție de câștig / plată) |
+| id                      |  NUMERIC(11) | PRIMARY KEY, AUTO_INCREMENT (IDENTITY)                                                      | 7*10<sup>7</sup> utilizatori globali * 3 luni perioadă simulare * 30 zile * 10 plați / zi (1 tranzacție de câștig / plată), Start secventa: 2100|
 | portofel_id             |   NUMERIC(8) | NOT NULL, FOREIGN KEY (referă `Portofele_Puncte.id`)                                                          |                                                                                                                            |
 | suma                    |  NUMERIC(10) | NOT NULL, CHECK (suma <> 0)                                       | număr de puncte, nenul                                                                                                     |
 | tip_operatiune          |  VARCHAR(20) | NOT NULL, CHECK (tip_operatiune IN ('CASTIGARE', 'RASCUMPARARE')) | CASTIGARE \ RASCUMPARARE                                                                                                   |

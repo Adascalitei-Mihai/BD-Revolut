@@ -862,16 +862,6 @@ ALTER TABLE Portofele_Puncte
     ) 
 ;
 
-ALTER TABLE Clienti 
-    ADD CONSTRAINT Clienti_Portofele_Puncte_fkv2 FOREIGN KEY 
-    ( 
-     id_informatii
-    ) 
-    REFERENCES Portofele_Puncte 
-    ( 
-     id
-    ) 
-;
 
 ALTER TABLE Transferuri_externe 
     ADD CONSTRAINT cont_curent_transf_ext_dest_fk FOREIGN KEY 
@@ -1231,7 +1221,7 @@ START WITH 1
     ORDER ;
 
 CREATE SEQUENCE Optiuni_Rascumparare_id_SEQ 
-START WITH 1 
+START WITH 2000
     NOCACHE 
     ORDER ;
 
@@ -1245,7 +1235,7 @@ END;
 /
 
 CREATE SEQUENCE Portofele_Puncte_id_SEQ 
-START WITH 1 
+START WITH 1900
     NOCACHE 
     ORDER ;
 
@@ -1297,7 +1287,7 @@ END;
 /
 
 CREATE SEQUENCE Tranzactii_Puncte_id_SEQ 
-START WITH 1 
+START WITH 2100
     NOCACHE 
     ORDER ;
 
