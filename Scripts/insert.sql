@@ -4,6 +4,45 @@ INSERT INTO Abonamente (denumire, taxa_zilnica) VALUES ('Standard', 0);
 INSERT INTO Abonamente (denumire, taxa_zilnica) VALUES ('Plus', 1);
 INSERT INTO Abonamente (denumire, taxa_zilnica) VALUES ('Metal', 5);
 
+-- #10 - Depozite
+-- (depozitele intra in conturile curente ale clientilor; contul e gasit dupa client + valuta,
+--  deci depinde de inserarile din #2 Clienti, #4 Valute si #6 Conturi_Curente)
+
+-- depozit reusit: salariu in contul RON
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+SELECT cc.id, 5200, 'Salariu - Endava Romania SRL', DATE '2026-10-05', 'SUCCESS', NULL
+FROM Conturi_Curente cc, Clienti cl, Valute v
+WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+  AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON';
+
+-- depozit reusit: bani de la familie, din alta banca
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+SELECT cc.id, 750, 'BCR - Ionescu Elena', DATE '2026-11-02', 'SUCCESS', NULL
+FROM Conturi_Curente cc, Clienti cl, Valute v
+WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+  AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'RON';
+
+-- depozit reusit: transfer din contul propriu de la ING
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+SELECT cc.id, 1200.50, 'ING Bank - Popescu Andrei', DATE '2026-11-15', 'SUCCESS', NULL
+FROM Conturi_Curente cc, Clienti cl, Valute v
+WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+  AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON';
+
+-- depozit esuat: banca sursa a respins transferul (motivul e obligatoriu)
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+SELECT cc.id, 300, 'Banca Transilvania - Ionescu Elena', DATE '2026-11-28', 'FAIL', 'Transfer respins de banca sursa'
+FROM Conturi_Curente cc, Clienti cl, Valute v
+WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+  AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'RON';
+
+-- bonus referral: intra tot ca depozit, cu sursa 'Revolut Referral' (folosit in #25 Istoric_Referral)
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+SELECT cc.id, 50, 'Revolut Referral', DATE '2026-12-01', 'SUCCESS', NULL
+FROM Conturi_Curente cc, Clienti cl, Valute v
+WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+  AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON';
+
 -- #11 - Plati
 -- 11.1
 
@@ -583,3 +622,21 @@ VALUES ('Casti wireless', 'Casti Bluetooth cu stoc limitat', 25000, 0);
 SELECT t.id, t.tip_operatiune, t.suma, t.data_tranzactie, p.status
 FROM Tranzactii_Puncte t, Plati p
 WHERE t.plata_referinta_id = p.id (+);
+
+-- #22 - Campanii_Referral
+-- (aceeasi campanie se repeta lunar; fiecare dureaza cel mult o luna)
+
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Invita un prieten', DATE '2026-10-01', DATE '2026-10-31', 3, 30, 'INACTIVE');
+
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Invita un prieten', DATE '2026-11-01', DATE '2026-11-30', 3, 40, 'INACTIVE');
+
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Black Friday Referral', DATE '2026-11-20', DATE '2026-12-20', 5, 50, 'ACTIVE');
+
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Invita un prieten', DATE '2026-12-01', DATE '2026-12-31', 3, 30, 'ACTIVE');
+
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Invita un prieten', DATE '2027-01-01', DATE '2027-01-31', 3, 30, 'INACTIVE');

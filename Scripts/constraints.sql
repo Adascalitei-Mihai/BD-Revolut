@@ -29,6 +29,86 @@ VALUES ('Gold', 10);
 DELETE FROM Abonamente
 WHERE denumire = 'Standard';
 
+-- #10 - Depozite
+-- (testele presupun depozitele din insert.sql si cel putin un cont curent)
+-- ============================================================
+
+-- 10.1 PK (id duplicat)
+-- Eroare: ORA-00001: unique constraint (DEPOZITE_PK) violated
+INSERT INTO Depozite (id, cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Depozite), (SELECT MIN(id) FROM Conturi_Curente), 100, 'BCR - test', DATE '2026-11-01', 'SUCCESS', NULL);
+
+-- 10.2.1 NN (cont_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (DEPOZITE.CONT_ID)
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES (NULL, 100, 'BCR - test', DATE '2026-11-01', 'SUCCESS', NULL);
+
+-- 10.2.2 NN (suma nul)
+-- Eroare: ORA-01400: cannot insert NULL into (DEPOZITE.SUMA)
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Conturi_Curente), NULL, 'BCR - test', DATE '2026-11-01', 'SUCCESS', NULL);
+
+-- 10.2.3 NN (nume_sursa nul)
+-- Eroare: ORA-01400: cannot insert NULL into (DEPOZITE.NUME_SURSA)
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Conturi_Curente), 100, NULL, DATE '2026-11-01', 'SUCCESS', NULL);
+
+-- 10.2.4 NN (data_tranzactie nul)
+-- Eroare: ORA-01400: cannot insert NULL into (DEPOZITE.DATA_TRANZACTIE)
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Conturi_Curente), 100, 'BCR - test', NULL, 'SUCCESS', NULL);
+
+-- 10.2.5 NN (status nul)
+-- Eroare: ORA-01400: cannot insert NULL into (DEPOZITE.STATUS)
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Conturi_Curente), 100, 'BCR - test', DATE '2026-11-01', NULL, NULL);
+
+-- 10.3.1 CK (suma zero)
+-- Eroare: ORA-02290: check constraint violated (CHECK (suma > 0))
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Conturi_Curente), 0, 'BCR - test', DATE '2026-11-01', 'SUCCESS', NULL);
+
+-- 10.3.2 CK (nume sursa de un caracter)
+-- Eroare: ORA-02290: check constraint (DEPOZITE_NUME_SURSA_CK) violated
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Conturi_Curente), 100, 'X', DATE '2026-11-01', 'SUCCESS', NULL);
+
+-- 10.3.3 CK (status invalid)
+-- Eroare: ORA-02290: check constraint (DEPOZITE_STATUS_CK) violated
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Conturi_Curente), 100, 'BCR - test', DATE '2026-11-01', 'PENDING', NULL);
+
+-- 10.3.4 CK nivel de tabel (depozit reusit, dar cu motiv de esuare)
+-- Eroare: ORA-02290: check constraint (DEPOZITE_MOTIV_ESUARE_CK) violated
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Conturi_Curente), 100, 'BCR - test', DATE '2026-11-01', 'SUCCESS', 'Fonduri insuficiente');
+
+-- 10.3.5 CK nivel de tabel (depozit esuat, fara motiv)
+-- Eroare: ORA-02290: check constraint (DEPOZITE_MOTIV_ESUARE_CK) violated
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Conturi_Curente), 100, 'BCR - test', DATE '2026-11-01', 'FAIL', NULL);
+
+-- 10.4.1 CK data la INSERT (depozit in viitor, trigger-ul trg_depozite_BRIU)
+-- Eroare: ORA-20012: Data invalida: ... nu poate fi in viitor.
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Conturi_Curente), 100, 'BCR - test', SYSDATE + 1, 'SUCCESS', NULL);
+
+-- 10.4.2 CK data la UPDATE (mutarea unui depozit existent in viitor, acelasi trigger)
+-- Eroare: ORA-20012: Data invalida: ... nu poate fi in viitor.
+UPDATE Depozite
+SET data_tranzactie = SYSDATE + 30
+WHERE id = (SELECT MIN(id) FROM Depozite);
+
+-- 10.5.1 FK la INSERT (cont inexistent)
+-- Eroare: ORA-02291: integrity constraint (DEPOZITE_CONT_ID_FK) violated - parent key not found
+INSERT INTO Depozite (cont_id, suma, nume_sursa, data_tranzactie, status, motiv_esuare)
+VALUES (999999999, 100, 'BCR - test', DATE '2026-11-01', 'SUCCESS', NULL);
+
+-- 10.5.2 FK la DELETE (depozitul de bonus e referit in Istoric_Referral)
+-- Eroare: ORA-02292: integrity constraint (DEPOZITE_ISTORIC_REFERRAL_FK) violated - child record found
+DELETE FROM Depozite
+WHERE nume_sursa = 'Revolut Referral';
+
 -- #11 - Plati
 -- 11.1 PK (id duplicat)
 
@@ -413,3 +493,88 @@ WHERE id = (SELECT MIN(portofel_id) FROM Tranzactii_Puncte);
 -- Eroare: ORA-02292: integrity constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.OPTIUNI_RAS_T_P_FK) violated - child record found
 DELETE FROM Optiuni_Rascumparare
 WHERE id = (SELECT MIN(optiune_rascumparare_id) FROM Tranzactii_Puncte);
+
+-- ============================================================
+-- #22 - Campanii_Referral
+-- (testele presupun campaniile din insert.sql)
+-- ============================================================
+
+-- 22.1 PK (id duplicat)
+-- Eroare: ORA-00001: unique constraint (CAMPANII_REFERRAL_PK) violated
+INSERT INTO Campanii_Referral (id, denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ((SELECT MIN(id) FROM Campanii_Referral), 'Campanie test', DATE '2026-09-01', DATE '2026-09-30', 3, 30, 'INACTIVE');
+
+-- 22.2.1 NN (denumire nul)
+-- Eroare: ORA-01400: cannot insert NULL into (CAMPANII_REFERRAL.DENUMIRE)
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES (NULL, DATE '2026-09-01', DATE '2026-09-30', 3, 30, 'INACTIVE');
+
+-- 22.2.2 NN (data_inceput nul)
+-- Eroare: ORA-01400: cannot insert NULL into (CAMPANII_REFERRAL.DATA_INCEPUT)
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Campanie test', NULL, DATE '2026-09-30', 3, 30, 'INACTIVE');
+
+-- 22.2.3 NN (data_sfarsit nul)
+-- Eroare: ORA-01400: cannot insert NULL into (CAMPANII_REFERRAL.DATA_SFARSIT)
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Campanie test', DATE '2026-09-01', NULL, 3, 30, 'INACTIVE');
+
+-- 22.2.4 NN (min_tranzactii nul)
+-- Eroare: ORA-01400: cannot insert NULL into (CAMPANII_REFERRAL.MIN_TRANZACTII)
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Campanie test', DATE '2026-09-01', DATE '2026-09-30', NULL, 30, 'INACTIVE');
+
+-- 22.2.5 NN (min_suma_ron nul)
+-- Eroare: ORA-01400: cannot insert NULL into (CAMPANII_REFERRAL.MIN_SUMA_RON)
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Campanie test', DATE '2026-09-01', DATE '2026-09-30', 3, NULL, 'INACTIVE');
+
+-- 22.2.6 NN (status nul)
+-- Eroare: ORA-01400: cannot insert NULL into (CAMPANII_REFERRAL.STATUS)
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Campanie test', DATE '2026-09-01', DATE '2026-09-30', 3, 30, NULL);
+
+-- 22.3 UK (aceeasi campanie cu aceeasi data de inceput)
+-- Eroare: ORA-00001: unique constraint (CAMPANII_REF_DEN_DATA_UK) violated
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Invita un prieten', DATE '2026-10-01', DATE '2026-10-15', 2, 35, 'INACTIVE');
+
+-- 22.4.1 CK (denumire de un caracter)
+-- Eroare: ORA-02290: check constraint violated (CHECK (length(denumire) > 1))
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('A', DATE '2026-09-01', DATE '2026-09-30', 3, 30, 'INACTIVE');
+
+-- 22.4.2 CK nivel de tabel (se termina inainte sa inceapa)
+-- Eroare: ORA-02290: check constraint (CAMPANII_REFL_DATA_SFARSIT_CK) violated
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Campanie test', DATE '2026-09-30', DATE '2026-09-01', 3, 30, 'INACTIVE');
+
+-- 22.4.3 CK nivel de tabel (dureaza mai mult de o luna)
+-- Eroare: ORA-02290: check constraint (CAMPANII_REFL_DATA_SFARSIT_CK) violated
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Campanie test', DATE '2026-09-01', DATE '2026-10-15', 3, 30, 'INACTIVE');
+
+-- 22.4.4 CK (zero plati minime)
+-- Eroare: ORA-02290: check constraint (CAMPANII_REF_MIN_TRANZACTII_CK) violated
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Campanie test', DATE '2026-09-01', DATE '2026-09-30', 0, 30, 'INACTIVE');
+
+-- 22.4.5 CK (prag sub 30 RON)
+-- Eroare: ORA-02290: check constraint (CAMPANII_REFL_MIN_SUMA_RON_CK) violated
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Campanie test', DATE '2026-09-01', DATE '2026-09-30', 3, 25, 'INACTIVE');
+
+-- 22.4.6 CK (status invalid)
+-- Eroare: ORA-02290: check constraint (CAMPANII_REFERRAL_STATUS_CK) violated
+INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
+VALUES ('Campanie test', DATE '2026-09-01', DATE '2026-09-30', 3, 30, 'PAUSED');
+
+-- 22.5.1 FK la DELETE (campanie cu invitatii)
+-- Eroare: ORA-02292: integrity constraint (CAMPANII_INV_FK) violated - child record found
+DELETE FROM Campanii_Referral
+WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-10-01';
+
+-- 22.5.2 FK la DELETE (campanie cu recompense)
+-- Eroare: ORA-02292: integrity constraint (CAMPANII_RECOMPENSE_FK) violated - child record found
+DELETE FROM Campanii_Referral
+WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-12-01';

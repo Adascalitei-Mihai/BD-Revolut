@@ -1,3 +1,23 @@
+-- #10 - Depozite
+-- Cerinta: "Depozitele sunt fictive, din surse externe, in contul curent activ asociat clientului,
+--           identificat prin valuta aleasa pentru transfer."
+-- Afiseaza fiecare depozit cu clientul si contul (IBAN, valuta) in care a intrat, inclusiv cele esuate.
+
+SELECT
+    cl.nume || ' ' || cl.prenume              AS client,
+    cc.iban,
+    v.Cod                                     AS valuta,
+    d.suma,
+    d.nume_sursa                              AS sursa,
+    TO_CHAR(d.data_tranzactie, 'DD.MM.YYYY')  AS data,
+    d.status,
+    NVL(d.motiv_esuare, '-')                  AS motiv_esuare
+FROM Depozite d, Conturi_Curente cc, Clienti cl, Valute v
+WHERE d.cont_id = cc.id
+  AND cc.client_id = cl.id
+  AND cc.valuta_id = v.Id
+ORDER BY d.data_tranzactie;
+
 -- #11 - Plati
 
 SELECT
@@ -84,3 +104,34 @@ WHERE tp.portofel_id = pp.id
   AND tp.plata_referinta_id = p.id (+)
   AND tp.optiune_rascumparare_id = o.id (+)
 ORDER BY tp.data_tranzactie DESC;
+
+-- #22 - Campanii_Referral (1)
+-- Cerinta: "campanii referral, care ofera bonusuri daca un client nou, invitat de un utilizator existent,
+--           reuseste sa efectueze un numar de plati de minim X RON pana la o anumita data."
+-- Afiseaza fiecare campanie cu perioada, conditia de indeplinit si cate invitatii are (si cate s-au completat).
+
+SELECT
+    c.denumire,
+    TO_CHAR(c.data_inceput, 'DD.MM.YYYY') || ' - ' || TO_CHAR(c.data_sfarsit, 'DD.MM.YYYY') AS perioada,
+    c.min_tranzactii || ' plati de minim ' || c.min_suma_ron || ' RON'                      AS conditie,
+    c.status,
+    COUNT(i.id)                                                                             AS nr_invitatii,
+    SUM(CASE WHEN i.status = 'COMPLETED' THEN 1 ELSE 0 END)                                 AS invitatii_completate
+FROM Campanii_Referral c, Invitatii_Referral i
+WHERE i.campanie_id (+) = c.id
+GROUP BY c.id, c.denumire, c.data_inceput, c.data_sfarsit, c.min_tranzactii, c.min_suma_ron, c.status
+ORDER BY c.data_inceput;
+
+-- #22 - Campanii_Referral (2)
+-- Cerinta: "Valoarea bonusului este data de tipul de abonament al utilizatorului care lanseaza invitatia."
+-- Afiseaza, pentru fiecare campanie, bonusul primit de cel care invita, in functie de abonamentul lui.
+
+SELECT
+    c.denumire,
+    TO_CHAR(c.data_inceput, 'MM.YYYY')  AS luna,
+    a.denumire                          AS abonament,
+    r.suma                              AS bonus_ron
+FROM Campanii_Referral c, Recompense_Referral_NM r, Abonamente a
+WHERE r.id_campanie = c.id
+  AND r.id_abonament = a.id
+ORDER BY c.data_inceput, r.suma;
