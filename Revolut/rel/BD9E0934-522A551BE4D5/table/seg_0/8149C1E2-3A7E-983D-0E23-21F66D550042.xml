@@ -19,6 +19,7 @@
 <dataTypePrecision>7</dataTypePrecision>
 <ownDataTypeParameters>,7,</ownDataTypeParameters>
 <autoIncrementColumn>true</autoIncrementColumn>
+<autoIncrementStartWith>2400</autoIncrementStartWith>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 <Column name="client_invita_id" id="2F4720A7-7AD5-C0DA-2410-115FC25DBDC3">
@@ -30,7 +31,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,8,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -50,7 +51,7 @@
 <checkConstraint>
 <implementationDef dbType="Generic Constraint" definition="client_invita_id &lt;&gt; client_nou_id"/>
 </checkConstraint>
-<ownDataTypeParameters>,8,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -150,12 +151,4 @@
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>
-<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
-<tableCheckConstraint name="invitatii_referral_clienti_ck" directorySegmentName="seg_0" id="5EF0D097-B014-7ADD-ECDA-14352220783B">
-<createdBy>Luiza Paslaru</createdBy>
-<createdTime>2026-11-25 20:15:59 UTC</createdTime>
-<ownerDesignName>Revolut</ownerDesignName>
-<rule><![CDATA[client_invita_id <> client_nou_id]]></rule>
-</tableCheckConstraint>
-</tableCheckConstraints>
 </Table>
