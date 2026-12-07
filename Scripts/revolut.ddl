@@ -46,7 +46,7 @@ CREATE TABLE Beneficii_Abonament_NM
 
 ALTER TABLE Beneficii_Abonament_NM 
     ADD CONSTRAINT rata_dobanda_anuala_ck 
-    CHECK (rata_dobanda >= 0) 
+    CHECK (rata_dobanda_anuala >= 0) 
 ;
 
 ALTER TABLE Beneficii_Abonament_NM 
@@ -631,7 +631,7 @@ ALTER TABLE Transferuri_Interne
 
 ALTER TABLE Transferuri_Interne 
     ADD 
-    CHECK (CHECK ((status = 'SUCCESS' AND motiv_esuare IS NULL) OR (status = 'FAIL' AND motiv_esuare IS NOT NULL))) 
+    CHECK ((status = 'SUCCESS' AND motiv_esuare IS NULL) OR (status = 'FAIL' AND motiv_esuare IS NOT NULL))
 ;
 
 ALTER TABLE Transferuri_Interne 
@@ -723,7 +723,7 @@ ALTER TABLE Valute
 ALTER TABLE Beneficii_Abonament_NM 
     ADD CONSTRAINT Abonamente_Beneficii_fk FOREIGN KEY 
     ( 
-     valuta_id
+     abonament_id
     ) 
     REFERENCES Abonamente 
     ( 
@@ -1119,7 +1119,7 @@ ALTER TABLE Posibilitati_Carduri_NM
 ALTER TABLE Beneficii_Abonament_NM 
     ADD CONSTRAINT Valute_Ben_A_NM_fk FOREIGN KEY 
     ( 
-     abonament_id
+     valuta_id
     ) 
     REFERENCES Valute 
     ( 

@@ -787,6 +787,58 @@ VALUES (
 DELETE FROM Invitatii_Referral
 WHERE id = (SELECT MIN(invitatie_id) FROM Istoric_Referral);
 
+-- #25 - Istoric_Referral
+
+-- 25.1 PK (id duplicat)
+-- Eroare: ORA-00001: unique constraint (ISTORIC_REFERRAL_PK) violated
+INSERT INTO Istoric_Referral (id, suma, data_tranzactie, depozit_referinta_id, invitatie_id)
+VALUES (
+    (SELECT MIN(id) FROM Istoric_Referral),
+    50, DATE '2026-12-01',
+    (SELECT MIN(id) FROM Depozite WHERE nume_sursa = 'Revolut Referral'),
+    (SELECT MIN(id) FROM Invitatii_Referral WHERE status = 'COMPLETED')
+);
+
+-- 25.2.1 NN (suma nula)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_REFERRAL.SUMA)
+INSERT INTO Istoric_Referral (id, suma, data_tranzactie, depozit_referinta_id, invitatie_id)
+VALUES (
+    Istoric_Referral_id_SEQ.NEXTVAL,
+    NULL, DATE '2026-12-01',
+    (SELECT MIN(id) FROM Depozite WHERE nume_sursa = 'Revolut Referral'),
+    (SELECT MIN(id) FROM Invitatii_Referral WHERE status = 'COMPLETED')
+);
+
+-- 25.2.2 NN (data_tranzactie nula)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_REFERRAL.DATA_TRANZACTIE)
+INSERT INTO Istoric_Referral (id, suma, data_tranzactie, depozit_referinta_id, invitatie_id)
+VALUES (
+    Istoric_Referral_id_SEQ.NEXTVAL,
+    50, NULL,
+    (SELECT MIN(id) FROM Depozite WHERE nume_sursa = 'Revolut Referral'),
+    (SELECT MIN(id) FROM Invitatii_Referral WHERE status = 'COMPLETED')
+);
+
+-- 25.2.3 NN (depozit_referinta_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_REFERRAL.DEPOZIT_REFERINTA_ID)
+INSERT INTO Istoric_Referral (id, suma, data_tranzactie, depozit_referinta_id, invitatie_id)
+VALUES (
+    Istoric_Referral_id_SEQ.NEXTVAL,
+    50, DATE '2026-12-01',
+    NULL,
+    (SELECT MIN(id) FROM Invitatii_Referral WHERE status = 'COMPLETED')
+);
+
+-- 25.3 CK (suma = 0)
+-- Eroare: ORA-02290: check constraint (ISTORIC_REFERRAL_SUMA_CK) violated
+INSERT INTO Istoric_Referral (id, suma, data_tranzactie, depozit_referinta_id, invitatie_id)
+VALUES (
+    Istoric_Referral_id_SEQ.NEXTVAL,
+    0, DATE '2026-12-01',
+    (SELECT MIN(id) FROM Depozite WHERE nume_sursa = 'Revolut Referral'),
+    (SELECT MIN(id) FROM Invitatii_Referral WHERE status = 'COMPLETED')
+);
+
 -- #4 - Valute
 
 -- 4.1 PK (Id duplicat)
@@ -814,8 +866,70 @@ VALUES ('RON', 'Alt leu');
 DELETE FROM Valute
 WHERE Cod = 'RON';
 
--- #13 - Transferuri_externe
+-- #8 - Beneficii_Abonament_NM
 
+-- 8.1 PK (pereche duplicata abonament_id, valuta_id)
+-- Eroare: ORA-00001: unique constraint (BENEFICII_ABONAMENT_NM_PK) violated
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Standard'),
+    (SELECT Id FROM Valute WHERE Cod = 'RON'),
+    0.0150, 1.00
+);
+
+-- 8.2.1 NN (abonament_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (BENEFICII_ABONAMENT_NM.ABONAMENT_ID)
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES (NULL, (SELECT Id FROM Valute WHERE Cod = 'RON'), 0.0200, 1.00);
+
+-- 8.2.2 NN (valuta_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (BENEFICII_ABONAMENT_NM.VALUTA_ID)
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES ((SELECT id FROM Abonamente WHERE denumire = 'Standard'), NULL, 0.0200, 1.00);
+
+-- 8.2.3 NN (rata_dobanda_anuala nula)
+-- Eroare: ORA-01400: cannot insert NULL into (BENEFICII_ABONAMENT_NM.RATA_DOBANDA_ANUALA)
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Standard'),
+    (SELECT Id FROM Valute WHERE Cod = 'GBP'),
+    NULL, 1.00
+);
+
+-- 8.2.4 NN (multiplicator_puncte nul)
+-- Eroare: ORA-01400: cannot insert NULL into (BENEFICII_ABONAMENT_NM.MULTIPLICATOR_PUNCTE)
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Standard'),
+    (SELECT Id FROM Valute WHERE Cod = 'GBP'),
+    0.0200, NULL
+);
+
+-- 8.3 CK (rata_dobanda_anuala negativa)
+-- Eroare: ORA-02290: check constraint (RATA_DOBANDA_ANUALA_CK) violated
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Standard'),
+    (SELECT Id FROM Valute WHERE Cod = 'GBP'),
+    -0.0100, 1.00
+);
+
+-- 8.4.1 FK la INSERT (abonament_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (ABONAMENTE_BENEFICII_FK) violated - parent key not found
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES (999, (SELECT Id FROM Valute WHERE Cod = 'RON'), 0.0200, 1.00);
+
+-- 8.4.2 FK la INSERT (valuta_id inexistenta)
+-- Eroare: ORA-02291: integrity constraint (VALUTE_BEN_A_NM_FK) violated - parent key not found
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES ((SELECT id FROM Abonamente WHERE denumire = 'Standard'), 999, 0.0200, 1.00);
+
+-- 8.4.3 FK la DELETE (valuta USD referita in Beneficii_Abonament_NM)
+-- Eroare: ORA-02292: integrity constraint (VALUTE_BEN_A_NM_FK) violated - child record found
+DELETE FROM Valute
+WHERE Cod = 'USD';
+
+-- #13 - Transferuri_externe
 
 -- 13.1 PK (Id duplicat)
 -- Eroare: ORA-00001: unique constraint (TRANSFERURI_EXTERNE_PK) violated
@@ -1032,6 +1146,177 @@ VALUES (
     (SELECT MIN(id) FROM Conturi_Curente),
     999999999,
     100, 100, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- #12 - Transferuri_Interne
+
+-- 12.1 PK (id duplicat)
+-- Eroare: ORA-00001: unique constraint (TRANSFERURI_INTERNE_PK) violated
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Transferuri_Interne),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MAX(id) FROM Conturi_Curente),
+    100, 0.20, 20, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 12.2.1 NN (cont_sursa_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (TRANSFERURI_INTERNE.CONT_SURSA_ID)
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    NULL, (SELECT MAX(id) FROM Conturi_Curente),
+    100, 0.20, 20, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 12.2.2 NN (cont_destinatie_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (TRANSFERURI_INTERNE.CONT_DESTINATIE_ID)
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT MIN(id) FROM Conturi_Curente), NULL,
+    100, 0.20, 20, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 12.2.3 NN (suma_trimisa nula)
+-- Eroare: ORA-01400: cannot insert NULL into (TRANSFERURI_INTERNE.SUMA_TRIMISA)
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MAX(id) FROM Conturi_Curente),
+    NULL, 0.20, 20, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 12.2.4 NN (suma_primita nula)
+-- Eroare: ORA-01400: cannot insert NULL into (TRANSFERURI_INTERNE.SUMA_PRIMITA)
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MAX(id) FROM Conturi_Curente),
+    100, 0.20, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 12.2.5 NN (data_tranzactie nula)
+-- Eroare: ORA-01400: cannot insert NULL into (TRANSFERURI_INTERNE.DATA_TRANZACTIE)
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MAX(id) FROM Conturi_Curente),
+    100, 0.20, 20, NULL, 'SUCCESS', NULL
+);
+
+-- 12.2.6 NN (status nul)
+-- Eroare: ORA-01400: cannot insert NULL into (TRANSFERURI_INTERNE.STATUS)
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MAX(id) FROM Conturi_Curente),
+    100, 0.20, 20, DATE '2026-11-10', NULL, NULL
+);
+
+-- 12.3.1 CK (suma_trimisa = 0)
+-- Eroare: ORA-02290: check constraint (SUMA_TRIMISA_CK) violated
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MAX(id) FROM Conturi_Curente),
+    0, 0.20, 20, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 12.3.2 CK (suma_primita = 0)
+-- Eroare: ORA-02290: check constraint (SUMA_PRIMITA_CK) violated
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MAX(id) FROM Conturi_Curente),
+    100, 0.20, 0, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 12.3.3 CK (status invalid)
+-- Eroare: ORA-02290: check constraint violated
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MAX(id) FROM Conturi_Curente),
+    100, 0.20, 20, DATE '2026-11-10', 'PENDING', NULL
+);
+
+-- 12.3.4 CK nivel de tabel (status SUCCESS cu motiv_esuare)
+-- Eroare: ORA-02290: check constraint violated
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MAX(id) FROM Conturi_Curente),
+    100, 0.20, 20, DATE '2026-11-10', 'SUCCESS', 'Fonduri insuficiente'
+);
+
+-- 12.3.5 CK nivel de tabel (status FAIL fara motiv_esuare)
+-- Eroare: ORA-02290: check constraint violated
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MAX(id) FROM Conturi_Curente),
+    100, 0.20, 20, DATE '2026-11-10', 'FAIL', NULL
+);
+
+-- 12.4.1 FK (cont_sursa_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CONTURI_CUR_T_I_FK) violated - parent key not found
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    999999999, (SELECT MAX(id) FROM Conturi_Curente),
+    100, 0.20, 20, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 12.4.2 FK (cont_destinatie_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CONTURI_CUR_T_I_FKV2) violated - parent key not found
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+VALUES (
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT MIN(id) FROM Conturi_Curente), 999999999,
+    100, 0.20, 20, DATE '2026-11-10', 'SUCCESS', NULL
 );
 
 -- Teste izolate pentru conturi. Dupa DDL si seed, rulati doar blocul de mai jos

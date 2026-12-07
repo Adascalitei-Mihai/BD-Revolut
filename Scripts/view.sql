@@ -191,6 +191,33 @@ WHERE i.client_invita_id = ci.id
   AND ci.id_abonament = a.id (+)
 ORDER BY i.data_invitatie;
 
+-- #25 - Istoric_Referral
+-- Afiseaza bonusurile de referral acordate, depozitul asociat, campania si clientii implicati.
+
+SELECT
+    ir.id                                      AS id_istoric,
+    cl_dest.nume || ' ' || cl_dest.prenume     AS beneficiar_bonus,
+    NVL(cl_nou.nume || ' ' || cl_nou.prenume, '-') AS client_invitat,
+    NVL(c.denumire, '-')                       AS campanie,
+    ir.suma                                    AS suma_bonus_ron,
+    d.nume_sursa                               AS sursa_depozit,
+    d.status                                   AS status_depozit,
+    TO_CHAR(ir.data_tranzactie, 'DD.MM.YYYY')  AS data_acordare
+FROM Istoric_Referral ir,
+     Depozite d,
+     Conturi_Curente cc,
+     Clienti cl_dest,
+     Invitatii_Referral inv,
+     Clienti cl_nou,
+     Campanii_Referral c
+WHERE ir.depozit_referinta_id = d.id
+  AND d.cont_id = cc.id
+  AND cc.client_id = cl_dest.id
+  AND ir.invitatie_id = inv.id (+)
+  AND inv.client_nou_id = cl_nou.id (+)
+  AND inv.campanie_id = c.id (+)
+ORDER BY ir.data_tranzactie DESC;
+
 -- #4 - Valute
 -- Afiseaza toate valutele disponibile in sistem, ordonate dupa cod.
 
@@ -200,6 +227,20 @@ SELECT
     v.Denumire
 FROM Valute v
 ORDER BY v.Cod;
+
+-- #8 - Beneficii_Abonament_NM
+-- Afiseaza dobanda anuala si multiplicatorul de puncte pentru fiecare pereche abonament - valuta.
+
+SELECT
+    a.denumire                                         AS abonament,
+    a.taxa_zilnica                                     AS taxa_zilnica_ron,
+    v.Cod                                              AS valuta,
+    TO_CHAR(b.rata_dobanda_anuala * 100, '0.00') || '%' AS dobanda_anuala,
+    b.multiplicator_puncte || 'x'                      AS multiplicator_puncte
+FROM Beneficii_Abonament_NM b, Abonamente a, Valute v
+WHERE b.abonament_id = a.id
+  AND b.valuta_id = v.Id
+ORDER BY a.taxa_zilnica, v.Cod;
 
 -- #13 - Transferuri_externe
 -- Afiseaza transferurile externe impreuna cu clientul expeditor, valuta, conturile implicate,
@@ -230,6 +271,39 @@ WHERE te.Client_sursa_valuta_id = cc_val.id
   AND cc_val.client_id = cl.id
   AND cc_val.valuta_id = v.Id
 ORDER BY te.Data_tranzactie DESC;
+
+-- #12 - Transferuri_Interne
+-- Afiseaza transferurile interne intre conturile curente (schimburi valutare / mutari intre conturi),
+-- verificand ca ambele conturi apartin aceluiasi client.
+
+SELECT
+    cl_s.nume || ' ' || cl_s.prenume            AS client,
+    cc_s.iban                                   AS iban_sursa,
+    v_s.Cod                                     AS valuta_sursa,
+    ti.suma_trimisa,
+    NVL(TO_CHAR(ti.rata_conversie), '-')        AS rata_conversie,
+    cc_d.iban                                   AS iban_destinatie,
+    v_d.Cod                                     AS valuta_destinatie,
+    ti.suma_primita,
+    ti.status,
+    NVL(ti.motiv_esuare, '-')                   AS motiv_esuare,
+    TO_CHAR(ti.data_tranzactie, 'DD.MM.YYYY')   AS data_tranzactie,
+    CASE
+        WHEN cc_s.client_id = cc_d.client_id THEN 'DA'
+        ELSE 'NU'
+    END                                         AS acelasi_client
+FROM Transferuri_Interne ti,
+     Conturi_Curente cc_s,
+     Conturi_Curente cc_d,
+     Clienti cl_s,
+     Valute v_s,
+     Valute v_d
+WHERE ti.cont_sursa_id = cc_s.id
+  AND ti.cont_destinatie_id = cc_d.id
+  AND cc_s.client_id = cl_s.id
+  AND cc_s.valuta_id = v_s.Id
+  AND cc_d.valuta_id = v_d.Id
+ORDER BY ti.data_tranzactie DESC;
 
 -- #6 - Conturi_Curente
 -- Afiseaza conturile pe client si valuta, inclusiv conturile inactive.

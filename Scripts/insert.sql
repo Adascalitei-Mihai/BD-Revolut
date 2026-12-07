@@ -861,12 +861,71 @@ VALUES (
     'PENDING', DATE '2026-12-04'
 );
 
+-- #25 - Istoric_Referral
+
+INSERT INTO Istoric_Referral (id, suma, data_tranzactie, depozit_referinta_id, invitatie_id)
+VALUES (
+    Istoric_Referral_id_SEQ.NEXTVAL,
+    50,
+    DATE '2026-12-01',
+    (SELECT id FROM Depozite WHERE nume_sursa = 'Revolut Referral'),
+    (SELECT i.id FROM Invitatii_Referral i, Clienti ci, Clienti cn
+     WHERE i.client_invita_id = ci.id AND i.client_nou_id = cn.id
+       AND ci.nume = 'Popescu' AND ci.prenume = 'Andrei'
+       AND cn.nume = 'Ionescu' AND cn.prenume = 'Maria'
+       AND i.status = 'COMPLETED')
+);
+
 -- #4 - Valute
 
 INSERT INTO Valute (Cod, Denumire) VALUES ('RON', 'Leu romanesc');
 INSERT INTO Valute (Cod, Denumire) VALUES ('EUR', 'Euro');
 INSERT INTO Valute (Cod, Denumire) VALUES ('GBP', 'Lira sterlina');
 INSERT INTO Valute (Cod, Denumire) VALUES ('USD', 'Dolar american');
+
+-- #8 - Beneficii_Abonament_NM
+
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Standard'),
+    (SELECT Id FROM Valute WHERE Cod = 'RON'),
+    0.0200, 1.00
+);
+
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Standard'),
+    (SELECT Id FROM Valute WHERE Cod = 'EUR'),
+    0.0100, 1.00
+);
+
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Plus'),
+    (SELECT Id FROM Valute WHERE Cod = 'RON'),
+    0.0325, 1.50
+);
+
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Plus'),
+    (SELECT Id FROM Valute WHERE Cod = 'EUR'),
+    0.0175, 1.50
+);
+
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Metal'),
+    (SELECT Id FROM Valute WHERE Cod = 'RON'),
+    0.0450, 2.00
+);
+
+INSERT INTO Beneficii_Abonament_NM (abonament_id, valuta_id, rata_dobanda_anuala, multiplicator_puncte)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Metal'),
+    (SELECT Id FROM Valute WHERE Cod = 'USD'),
+    0.0350, 2.00
+);
 
 -- #13 - Transferuri_externe
 -- 13.1 transfer reusit, integral din contul in valuta (fara split / conversie)
@@ -925,3 +984,54 @@ SELECT
        AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'EUR'),
     50, 0, 0, NULL, DATE '2026-11-15', 'FAIL', 'Fonduri insuficiente'
 FROM dual;
+
+-- #12 - Transferuri_Interne
+
+-- 12.1 schimb valutar reusit RON -> EUR (Popescu Andrei)
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+SELECT
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON'),
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'EUR'),
+    500, 0.200000, 100, DATE '2026-11-08', 'SUCCESS', NULL
+FROM dual;
+
+-- 12.2 schimb valutar reusit EUR -> RON (Ionescu Maria)
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+SELECT
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'EUR'),
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'RON'),
+    50, 4.980000, 249, DATE '2026-11-14', 'SUCCESS', NULL
+FROM dual;
+
+-- 12.3 transfer intern esuat catre contul inactiv GBP (Ionescu Maria)
+INSERT INTO Transferuri_Interne (
+    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    suma_primita, data_tranzactie, status, motiv_esuare
+)
+SELECT
+    Transferuri_Interne_id_SEQ.NEXTVAL,
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'RON'),
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'GBP'),
+    200, 0.170000, 34, DATE '2026-11-19', 'FAIL', 'Cont destinatie inactiv'
+FROM dual;
+
