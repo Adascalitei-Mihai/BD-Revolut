@@ -190,3 +190,43 @@ WHERE i.client_invita_id = ci.id
   AND i.campanie_id = c.id
   AND ci.id_abonament = a.id (+)
 ORDER BY i.data_invitatie;
+
+-- #4 - Valute
+-- Afiseaza toate valutele disponibile in sistem, ordonate dupa cod.
+
+SELECT
+    v.Id,
+    v.Cod,
+    v.Denumire
+FROM Valute v
+ORDER BY v.Cod;
+
+-- #13 - Transferuri_externe
+-- Afiseaza transferurile externe impreuna cu clientul expeditor, valuta, conturile implicate,
+-- sumele debitate, rata de conversie, statusul si motivul de esuare (daca exista).
+
+SELECT
+    cl.nume || ' ' || cl.prenume                AS client_expeditor,
+    v.Cod                                       AS valuta,
+    te.Suma_totala,
+    te.Suma_debitata_valuta,
+    te.Suma_debitata_RON,
+    NVL(TO_CHAR(te.Rata_conversie), '-')        AS rata_conversie,
+    cc_val.iban                                 AS iban_sursa_valuta,
+    cc_ron.iban                                 AS iban_sursa_ron,
+    cc_dest.iban                                AS iban_destinatie,
+    TO_CHAR(te.Data_tranzactie, 'DD.MM.YYYY')   AS data_tranzactie,
+    te.Status,
+    NVL(te.Motiv_esuare, '-')                   AS motiv_esuare
+FROM Transferuri_externe te,
+     Conturi_Curente cc_val,
+     Conturi_Curente cc_ron,
+     Conturi_Curente cc_dest,
+     Clienti cl,
+     Valute v
+WHERE te.Client_sursa_valuta_id = cc_val.id
+  AND te.Client_sursa_RON_id = cc_ron.id
+  AND te.Cont_destinatie_id = cc_dest.id
+  AND cc_val.client_id = cl.id
+  AND cc_val.valuta_id = v.Id
+ORDER BY te.Data_tranzactie DESC;
