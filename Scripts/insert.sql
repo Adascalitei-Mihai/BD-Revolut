@@ -784,7 +784,66 @@ VALUES (
 );
 
 -- #4 - Valute
+
 INSERT INTO Valute (Cod, Denumire) VALUES ('RON', 'Leu romanesc');
 INSERT INTO Valute (Cod, Denumire) VALUES ('EUR', 'Euro');
 INSERT INTO Valute (Cod, Denumire) VALUES ('GBP', 'Lira sterlina');
 INSERT INTO Valute (Cod, Denumire) VALUES ('USD', 'Dolar american');
+
+-- #13 - Transferuri_externe
+-- 13.1 transfer reusit, integral din contul in valuta (fara split / conversie)
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+SELECT
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'EUR'),
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON'),
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'EUR'),
+    100, 100, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+FROM dual;
+
+-- 13.2 transfer reusit cu split (partial din valuta, restul convertit din RON)
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+SELECT
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'EUR'),
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON'),
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'EUR'),
+    250, 150, 500, 5.00, DATE '2026-11-12', 'SUCCESS', NULL
+FROM dual;
+
+-- 13.3 transfer esuat (status FAIL si motiv_esuare completat)
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+SELECT
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'EUR'),
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON'),
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'EUR'),
+    50, 0, 0, NULL, DATE '2026-11-15', 'FAIL', 'Fonduri insuficiente'
+FROM dual;
