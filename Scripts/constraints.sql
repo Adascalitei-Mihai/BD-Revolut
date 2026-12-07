@@ -786,3 +786,250 @@ VALUES (
 
 DELETE FROM Invitatii_Referral
 WHERE id = (SELECT MIN(invitatie_id) FROM Istoric_Referral);
+
+-- #4 - Valute
+
+-- 4.1 PK (Id duplicat)
+-- Eroare: ORA-00001: unique constraint (VALUTE_PK) violated
+INSERT INTO Valute (Id, Cod, Denumire)
+VALUES ((SELECT MIN(Id) FROM Valute), 'CHF', 'Franc elvetian');
+
+-- 4.2.1 NN (Cod nul)
+-- Eroare: ORA-01400: cannot insert NULL into ("...". "VALUTE"."COD")
+INSERT INTO Valute (Cod, Denumire)
+VALUES (NULL, 'Franc elvetian');
+
+-- 4.2.2 NN (Denumire nula)
+-- Eroare: ORA-01400: cannot insert NULL into ("...". "VALUTE"."DENUMIRE")
+INSERT INTO Valute (Cod, Denumire)
+VALUES ('CHF', NULL);
+
+-- 4.3 UK (Cod duplicat)
+-- Eroare: ORA-00001: unique constraint (VALUTE_COD_UK) violated
+INSERT INTO Valute (Cod, Denumire)
+VALUES ('RON', 'Alt leu');
+
+-- 4.4 FK la DELETE (valuta referita in Conturi_Curente)
+-- Eroare: ORA-02292: integrity constraint (VALUTE_CONTURI_CURENTE_FK) violated - child record found
+DELETE FROM Valute
+WHERE Cod = 'RON';
+
+-- #13 - Transferuri_externe
+
+
+-- 13.1 PK (Id duplicat)
+-- Eroare: ORA-00001: unique constraint (TRANSFERURI_EXTERNE_PK) violated
+INSERT INTO Transferuri_externe (
+    Id, Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(Id) FROM Transferuri_externe),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    100, 100, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 13.2.1 NN (Client_sursa_valuta_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into ("...". "TRANSFERURI_EXTERNE"."CLIENT_SURSA_VALUTA_ID")
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    NULL,
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    100, 100, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 13.2.2 NN (Client_sursa_RON_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into ("...". "TRANSFERURI_EXTERNE"."CLIENT_SURSA_RON_ID")
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente),
+    NULL,
+    (SELECT MIN(id) FROM Conturi_Curente),
+    100, 100, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 13.2.3 NN (Cont_destinatie_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into ("...". "TRANSFERURI_EXTERNE"."CONT_DESTINATIE_ID")
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    NULL,
+    100, 100, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 13.2.4 NN (Suma_totala nula)
+-- Eroare: ORA-01400: cannot insert NULL into ("...". "TRANSFERURI_EXTERNE"."SUMA_TOTALA")
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    NULL, 100, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 13.2.5 NN (Data_tranzactie nula)
+-- Eroare: ORA-01400: cannot insert NULL into ("...". "TRANSFERURI_EXTERNE"."DATA_TRANZACTIE")
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    100, 100, 0, NULL, NULL, 'SUCCESS', NULL
+);
+
+-- 13.2.6 NN (Status nul)
+-- Eroare: ORA-01400: cannot insert NULL into ("...". "TRANSFERURI_EXTERNE"."STATUS")
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    100, 100, 0, NULL, DATE '2026-11-10', NULL, NULL
+);
+
+-- 13.3.1 CK (Suma_totala = 0)
+-- Eroare: ORA-02290: check constraint (TR_EXT_SUMA_T_CK) violated
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    0, 0, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 13.3.2 CK (Suma_debitata_valuta negativa)
+-- Eroare: ORA-02290: check constraint (TR_EXT_SUMA_D_V_CK) violated
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    100, -10, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 13.3.3 CK (Suma_debitata_RON negativa)
+-- Eroare: ORA-02290: check constraint (TR_EXT_SUMA_R_CK) violated
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    100, 100, -5, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 13.3.4 CK (Status invalid)
+-- Eroare: ORA-02290: check constraint (TR_EXT_STATUS_CK) violated
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    100, 100, 0, NULL, DATE '2026-11-10', 'PENDING', NULL
+);
+
+-- 13.4.1 CK date la adaugare (Data_tranzactie in viitor, trigger trg_transferuri_externe_BRIU)
+-- Eroare: ORA-20013: Data invalida: ... nu poate fi in viitor.
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    100, 100, 0, NULL, SYSDATE + 1, 'SUCCESS', NULL
+);
+
+-- 13.4.2 CK date la modificare (Data_tranzactie in viitor, acelasi trigger)
+-- Eroare: ORA-20013: Data invalida: ... nu poate fi in viitor.
+UPDATE Transferuri_externe
+SET Data_tranzactie = SYSDATE + 30
+WHERE Id = (SELECT MIN(Id) FROM Transferuri_externe);
+
+-- 13.5.1 FK (Client_sursa_valuta_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CONT_CURENT_TRANSF_EXT_VAL_FK) violated - parent key not found
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    999999999,
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    100, 100, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 13.5.2 FK (Client_sursa_RON_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CONT_CURENT_TRANSF_EXT_RON_FK) violated - parent key not found
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente),
+    999999999,
+    (SELECT MIN(id) FROM Conturi_Curente),
+    100, 100, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
+
+-- 13.5.3 FK (Cont_destinatie_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CONT_CURENT_TRANSF_EXT_DEST_FK) violated - parent key not found
+INSERT INTO Transferuri_externe (
+    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
+    Data_tranzactie, Status, Motiv_esuare
+)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    999999999,
+    100, 100, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
+);
