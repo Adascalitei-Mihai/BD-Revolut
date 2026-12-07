@@ -306,7 +306,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 |:-----------------|---------------:|:-------------------------------------------------------------|:--------------------------------------------------------------------------------|
 | id               |    NUMERIC(10) | PRIMARY KEY, AUTO_INCREMENT(start: 1700, pas: 1)             | numerotarea pornește de la 1700 (100 × #17)                                     |
 | cont_curent_id   |     NUMERIC(9) | NOT NULL, FOREIGN KEY REFERENCES Conturi_Curente(id)         | contul curent din care pleacă sau în care vin banii                             |
-| cont_economii_id |     NUMERIC(9) | NOT NULL, FOREIGN KEY REFERENCES Conturi_Economii(id)        | contul de economii; conform temei, al aceluiași client și în aceeași valută     |
+| cont_economii_id |     NUMERIC(9) | NOT NULL, FOREIGN KEY REFERENCES Conturi_Economii(id)        | contul de economii;  al aceluiași client și în aceeași valută     |
 | suma             | NUMERIC(10, 2) | NOT NULL, CHECK(suma > 0)                                    | mereu pozitivă; sensul banilor e dat de `tip_operatiune`                        |
 | tip_operatiune   |    VARCHAR(10) | NOT NULL, CHECK(tip_operatiune IN ('DEPUNERE', 'RETRAGERE')) | `DEPUNERE` (curent → economii) \ `RETRAGERE` (economii → curent)                |
 | status           |     VARCHAR(8) | NOT NULL, CHECK(status IN ('SUCCESS', 'FAIL'))               | `SUCCESS` \ `FAIL`                                                              |
