@@ -55,6 +55,35 @@ SELECT
 FROM Plati p
 ORDER BY p.data_tranzactie DESC;
 
+-- #17 - Tranzactii_Economii
+-- Cerinta: "orice client poate avea un cont de economii (maxim unul per valuta). Acesta este flexibil,
+--           utilizatorul putand adauga sau retrage fonduri oricand [...] tranzactiile se fac doar intre
+--           contul curent si cel de economii de acelasi tip, asociate aceluiasi client."
+-- Afiseaza fiecare transfer intre contul curent si cel de economii, cu clientul, valuta si sensul banilor.
+
+SELECT
+    cl.nume || ' ' || cl.prenume                AS client,
+    v.Cod                                       AS valuta,
+    t.tip_operatiune                            AS operatiune,
+    CASE t.tip_operatiune
+        WHEN 'DEPUNERE' THEN 'curent -> economii'
+        ELSE 'economii -> curent'
+    END                                         AS sens,
+    t.suma,
+    t.status,
+    NVL(t.motiv_esuare, '-')                    AS motiv_esuare,
+    TO_CHAR(t.data_tranzactie, 'DD.MM.YYYY')    AS data,
+    CASE
+        WHEN cc.client_id = ce.client_id AND cc.valuta_id = ce.valuta_id THEN 'DA'
+        ELSE 'NU'
+    END                                         AS acelasi_client_si_valuta
+FROM Tranzactii_Economii t, Conturi_Curente cc, Conturi_Economii ce, Clienti cl, Valute v
+WHERE t.cont_curent_id = cc.id
+  AND t.cont_economii_id = ce.id
+  AND cc.client_id = cl.id
+  AND cc.valuta_id = v.Id
+ORDER BY t.data_tranzactie;
+
 -- #19 - Portofele_Puncte
 -- Cerinta: "Sistemul atribuie puncte de loialitate fiecarui client, salvate intr-un portofel unic."
 -- Afiseaza soldul de puncte al fiecarui client, impreuna cu abonamentul acestuia.
@@ -135,3 +164,29 @@ FROM Campanii_Referral c, Recompense_Referral_NM r, Abonamente a
 WHERE r.id_campanie = c.id
   AND r.id_abonament = a.id
 ORDER BY c.data_inceput, r.suma;
+
+-- #24 - Invitatii_Referral
+-- Cerinta: "campanii referral, care ofera bonusuri (depozite) daca un client nou, invitat de un utilizator
+--           existent, reuseste sa efectueze un numar de plati de minim X RON pana la o anumita data.
+--           Valoarea bonusului este data de tipul de abonament al utilizatorului care lanseaza invitatia."
+-- Afiseaza fiecare invitatie cu cine invita, pe cine, campania, statusul si bonusul in functie de abonament.
+
+SELECT
+    ci.nume || ' ' || ci.prenume                                                AS invita,
+    cn.nume || ' ' || cn.prenume                                                AS invitat,
+    c.denumire                                                                  AS campanie,
+    TO_CHAR(c.data_inceput, 'DD.MM.YYYY') || ' - ' || TO_CHAR(c.data_sfarsit, 'DD.MM.YYYY') AS perioada,
+    c.min_tranzactii || ' plati de minim ' || c.min_suma_ron || ' RON'          AS conditie,
+    TO_CHAR(i.data_invitatie, 'DD.MM.YYYY')                                     AS data_invitatie,
+    i.status,
+    NVL(a.denumire, '-')                                                        AS abonament_invitator,
+    NVL(TO_CHAR((SELECT MAX(r.suma)
+                 FROM Recompense_Referral_NM r
+                 WHERE r.id_campanie = c.id
+                   AND r.id_abonament = ci.id_abonament)), '-')                 AS bonus_ron
+FROM Invitatii_Referral i, Clienti ci, Clienti cn, Campanii_Referral c, Abonamente a
+WHERE i.client_invita_id = ci.id
+  AND i.client_nou_id = cn.id
+  AND i.campanie_id = c.id
+  AND ci.id_abonament = a.id (+)
+ORDER BY i.data_invitatie;

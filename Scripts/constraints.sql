@@ -266,6 +266,111 @@ INSERT INTO Plati (
     DATE '2027-11-20', 'SUCCES', NULL
 );
 
+-- #17 - Tranzactii_Economii
+-- 17.1 PK (id duplicat)
+-- Eroare: ORA-00001: unique constraint (TRANZACTII_ECONOMII_PK) violated
+
+INSERT INTO Tranzactii_Economii (id, cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Tranzactii_Economii),
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Conturi_Economii),
+    100, 'DEPUNERE', 'SUCCESS', DATE '2026-11-01', NULL
+);
+
+-- 17.2 NN (suma nula)
+-- Eroare: ORA-01400: cannot insert NULL into (TRANZACTII_ECONOMII.SUMA)
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Conturi_Economii),
+    NULL, 'DEPUNERE', 'SUCCESS', DATE '2026-11-01', NULL
+);
+
+-- 17.3.1 CK (suma = 0)
+-- Eroare: ORA-02290: check constraint (TRANZACTII_ECONOMII_SUMA_CK) violated
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Conturi_Economii),
+    0, 'DEPUNERE', 'SUCCESS', DATE '2026-11-01', NULL
+);
+
+-- 17.3.2 CK (tip_operatiune invalid)
+-- Eroare: ORA-02290: check constraint (TRANZACTII_ECONOMII_TIP_CK) violated
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Conturi_Economii),
+    100, 'TRANSFER', 'SUCCESS', DATE '2026-11-01', NULL
+);
+
+-- 17.3.3 CK (status invalid)
+-- Eroare: ORA-02290: check constraint (TRANZACTII_ECONOMII_MOTIV_CK) violated
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Conturi_Economii),
+    100, 'DEPUNERE', 'PENDING', DATE '2026-11-01', NULL
+);
+
+-- 17.3.4 CK nivel de tabel (status SUCCESS cu motiv_esuare)
+-- Eroare: ORA-02290: check constraint (TRANZACTII_ECONOMII_MOTIV_CK) violated
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Conturi_Economii),
+    100, 'DEPUNERE', 'SUCCESS', DATE '2026-11-01', 'Fonduri insuficiente'
+);
+
+-- 17.3.5 CK nivel de tabel (status FAIL fara motiv_esuare)
+-- Eroare: ORA-02290: check constraint (TRANZACTII_ECONOMII_MOTIV_CK) violated
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Conturi_Economii),
+    100, 'DEPUNERE', 'FAIL', DATE '2026-11-01', NULL
+);
+
+-- 17.3.6 CK date la adaugare (data_tranzactie in viitor)
+-- Eroare: ORA-20010: Data invalida: 01.01.2030 00:00:00 nu poate fi mai mare decat data curenta.
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Conturi_Economii),
+    100, 'DEPUNERE', 'SUCCESS', DATE '2030-01-01', NULL
+);
+
+-- 17.3.7 CK date la modificare (data_tranzactie in viitor)
+-- Eroare: ORA-20010: Data invalida: 01.01.2030 00:00:00 nu poate fi mai mare decat data curenta.
+
+UPDATE Tranzactii_Economii
+SET data_tranzactie = DATE '2030-01-01'
+WHERE id = (SELECT MIN(id) FROM Tranzactii_Economii);
+
+-- 17.4.1 FK (cont_curent_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CONTURI_CUR_TRANZ_EC_FK) violated - parent key not found
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    999999999, (SELECT MIN(id) FROM Conturi_Economii),
+    100, 'DEPUNERE', 'SUCCESS', DATE '2026-11-01', NULL
+);
+
+-- 17.4.2 FK (cont_economii_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CONTURI_ECON_TRANZ_EC_FK) violated - parent key not found
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Curente), 999999999,
+    100, 'DEPUNERE', 'SUCCESS', DATE '2026-11-01', NULL
+);
+
+-- 17.4.3 FK la stergere (cont de economii care are tranzactii)
+-- Eroare: ORA-02292: integrity constraint (CONTURI_ECON_TRANZ_EC_FK) violated - child record found
+
+DELETE FROM Conturi_Economii
+WHERE id = (SELECT MIN(cont_economii_id) FROM Tranzactii_Economii);
+
 -- ============================================================
 -- #19 - Portofele_Puncte
 -- (testele presupun un client 'Georgescu Radu' FARA portofel si
@@ -578,3 +683,106 @@ WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-10-01';
 -- Eroare: ORA-02292: integrity constraint (CAMPANII_RECOMPENSE_FK) violated - child record found
 DELETE FROM Campanii_Referral
 WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-12-01';
+
+-- #24 - Invitatii_Referral
+-- 24.1 PK (id duplicat)
+-- Eroare: ORA-00001: unique constraint (INVITATII_REFERRAL_PK) violated
+
+INSERT INTO Invitatii_Referral (id, client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT MIN(id) FROM Invitatii_Referral),
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT id FROM Clienti WHERE nume = 'Stan' AND prenume = 'Elena'),
+    (SELECT MIN(id) FROM Campanii_Referral),
+    'PENDING', DATE '2026-11-01'
+);
+
+-- 24.2 NN (client_nou_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (INVITATII_REFERRAL.CLIENT_NOU_ID)
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    NULL,
+    (SELECT MIN(id) FROM Campanii_Referral),
+    'PENDING', DATE '2026-11-01'
+);
+
+-- 24.3.1 CK nivel de tabel (clientul se invita pe sine)
+-- Eroare: ORA-02290: check constraint (INVITATII_REFERRAL_CLIENTI_CK) violated
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT MIN(id) FROM Campanii_Referral),
+    'PENDING', DATE '2026-11-01'
+);
+
+-- 24.3.2 CK (status invalid)
+-- Eroare: ORA-02290: check constraint (INVITATII_REFERRAL_STATUS_CK) violated
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT id FROM Clienti WHERE nume = 'Stan' AND prenume = 'Elena'),
+    (SELECT MIN(id) FROM Campanii_Referral),
+    'ACCEPTED', DATE '2026-11-01'
+);
+
+-- 24.3.3 CK date la adaugare (data_invitatie in viitor)
+-- Eroare: ORA-20011: Data invalida: 01.01.2030 00:00:00 nu poate fi mai mare decat data curenta.
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT id FROM Clienti WHERE nume = 'Stan' AND prenume = 'Elena'),
+    (SELECT MIN(id) FROM Campanii_Referral),
+    'PENDING', DATE '2030-01-01'
+);
+
+-- 24.3.4 CK date la modificare (data_invitatie in viitor)
+-- Eroare: ORA-20011: Data invalida: 01.01.2030 00:00:00 nu poate fi mai mare decat data curenta.
+
+UPDATE Invitatii_Referral
+SET data_invitatie = DATE '2030-01-01'
+WHERE id = (SELECT MIN(id) FROM Invitatii_Referral);
+
+-- 24.4.1 FK (client_invita_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CLIENTI_INV_INVITA_FK) violated - parent key not found
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    99999999,
+    (SELECT id FROM Clienti WHERE nume = 'Stan' AND prenume = 'Elena'),
+    (SELECT MIN(id) FROM Campanii_Referral),
+    'PENDING', DATE '2026-11-01'
+);
+
+-- 24.4.2 FK (client_nou_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CLIENTI_INV_NOU_FK) violated - parent key not found
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    99999999,
+    (SELECT MIN(id) FROM Campanii_Referral),
+    'PENDING', DATE '2026-11-01'
+);
+
+-- 24.4.3 FK (campanie_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CAMPANII_INV_FK) violated - parent key not found
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT id FROM Clienti WHERE nume = 'Stan' AND prenume = 'Elena'),
+    9999,
+    'PENDING', DATE '2026-11-01'
+);
+
+-- 24.4.4 FK la stergere (invitatie referita in Istoric_Referral)
+-- Eroare: ORA-02292: integrity constraint (ISTORIC_REFERRAL_INV_R_FK) violated - child record found
+
+DELETE FROM Invitatii_Referral
+WHERE id = (SELECT MIN(invitatie_id) FROM Istoric_Referral);

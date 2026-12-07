@@ -569,6 +569,86 @@ SELECT
     motiv_esuare
 FROM verificare;
 
+-- #17 - Tranzactii_Economii
+
+-- 17.1 depunere reusita (RON)
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON'),
+    (SELECT ce.id FROM Conturi_Economii ce, Clienti cl, Valute v
+     WHERE ce.client_id = cl.id AND ce.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON'),
+    1000, 'DEPUNERE', 'SUCCESS', DATE '2026-10-10', NULL
+);
+
+-- 17.2 retragere reusita (RON)
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON'),
+    (SELECT ce.id FROM Conturi_Economii ce, Clienti cl, Valute v
+     WHERE ce.client_id = cl.id AND ce.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON'),
+    200, 'RETRAGERE', 'SUCCESS', DATE '2026-11-03', NULL
+);
+
+-- 17.3 depunere reusita (RON)
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'RON'),
+    (SELECT ce.id FROM Conturi_Economii ce, Clienti cl, Valute v
+     WHERE ce.client_id = cl.id AND ce.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'RON'),
+    300, 'DEPUNERE', 'SUCCESS', DATE '2026-11-15', NULL
+);
+
+-- 17.4 depunere esuata (RON)
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'RON'),
+    (SELECT ce.id FROM Conturi_Economii ce, Clienti cl, Valute v
+     WHERE ce.client_id = cl.id AND ce.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'RON'),
+    5000, 'DEPUNERE', 'FAIL', DATE '2026-11-29', 'Fonduri insuficiente in contul curent'
+);
+
+-- 17.5 depunere reusita (EUR)
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'EUR'),
+    (SELECT ce.id FROM Conturi_Economii ce, Clienti cl, Valute v
+     WHERE ce.client_id = cl.id AND ce.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'EUR'),
+    150, 'DEPUNERE', 'SUCCESS', DATE '2026-12-01', NULL
+);
+
+-- 17.6 retragere esuata (EUR)
+
+INSERT INTO Tranzactii_Economii (cont_curent_id, cont_economii_id, suma, tip_operatiune, status, data_tranzactie, motiv_esuare)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'EUR'),
+    (SELECT ce.id FROM Conturi_Economii ce, Clienti cl, Valute v
+     WHERE ce.client_id = cl.id AND ce.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'EUR'),
+    400, 'RETRAGERE', 'FAIL', DATE '2026-12-04', 'Fonduri insuficiente in contul de economii'
+);
+
 -- #19 - Portofele_Puncte
 
 INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
@@ -640,6 +720,69 @@ VALUES ('Invita un prieten', DATE '2026-12-01', DATE '2026-12-31', 3, 30, 'ACTIV
 
 INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
 VALUES ('Invita un prieten', DATE '2027-01-01', DATE '2027-01-31', 3, 30, 'INACTIVE');
+
+-- #24 - Invitatii_Referral
+
+-- 24.1 invitatie completata (campania din octombrie)
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT id FROM Clienti WHERE nume = 'Ionescu' AND prenume = 'Maria'),
+    (SELECT id FROM Campanii_Referral WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-10-01'),
+    'COMPLETED', DATE '2026-10-03'
+);
+
+-- 24.2 invitatie expirata (campania din octombrie)
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT id FROM Clienti WHERE nume = 'Georgescu' AND prenume = 'Radu'),
+    (SELECT id FROM Campanii_Referral WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-10-01'),
+    'EXPIRED', DATE '2026-10-20'
+);
+
+-- 24.3 invitatie completata (campania din noiembrie)
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Ionescu' AND prenume = 'Maria'),
+    (SELECT id FROM Clienti WHERE nume = 'Stan' AND prenume = 'Elena'),
+    (SELECT id FROM Campanii_Referral WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-11-01'),
+    'COMPLETED', DATE '2026-11-10'
+);
+
+-- 24.4 invitatie expirata (campania din noiembrie)
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Ionescu' AND prenume = 'Maria'),
+    (SELECT id FROM Clienti WHERE nume = 'Moldovan' AND prenume = 'Victor'),
+    (SELECT id FROM Campanii_Referral WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-11-01'),
+    'EXPIRED', DATE '2026-11-18'
+);
+
+-- 24.5 invitatie in asteptare (Black Friday)
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT id FROM Clienti WHERE nume = 'Dumitrescu' AND prenume = 'Ana'),
+    (SELECT id FROM Campanii_Referral WHERE denumire = 'Black Friday Referral' AND data_inceput = DATE '2026-11-20'),
+    'PENDING', DATE '2026-11-25'
+);
+
+-- 24.6 invitatie in asteptare (campania din decembrie)
+
+INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Ionescu' AND prenume = 'Maria'),
+    (SELECT id FROM Clienti WHERE nume = 'Ilie' AND prenume = 'Sorina'),
+    (SELECT id FROM Campanii_Referral WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-12-01'),
+    'PENDING', DATE '2026-12-04'
+);
+
 -- #4 - Valute
 INSERT INTO Valute (Cod, Denumire) VALUES ('RON', 'Leu romanesc');
 INSERT INTO Valute (Cod, Denumire) VALUES ('EUR', 'Euro');
