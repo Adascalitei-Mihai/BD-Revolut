@@ -300,18 +300,19 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 ### 17. Tranzactii_Economii
 
-> Aici înregistrăm mișcările de bani făcute de client, depuneri sau retrageri.
+> Aici înregistrăm mișcările de bani făcute de client între contul curent și contul de economii: depuneri sau retrageri.
 
-| **Câmp**         |  **Tip Date** | **Constrângeri**                                            | **Notă / Motivație**                         |
-|:-----------------|--------------:|:------------------------------------------------------------|:---------------------------------------------|
-| id               |   NUMERIC(10) | PRIMARY KEY ,AUTO_INCREMENT                                                     |                                              |
-| cont_curent_id   |    NUMERIC(9) | NOT NULL, FOREIGN KEY (refera Conturi_Curente(id) )                                                    |                                              |
-| cont_economii_id |    NUMERIC(9) | NOT NULL,FOREIGN KEY (refera Conturi_Economii(id) )                                                   |                                              |
-| suma             | NUMERIC(10,2) | NOT NULL, CHECK(suma > 0)                                   | mereu pozitiva                               |
-| tip_operatiune   |   VARCHAR(10) | NOT NULL,CHECK(tip_operatiune IN ('DEPUNERE', 'RETRAGERE')) | `DEPUNERE` \ `RETRAGERE`                     |
-| status           |    VARCHAR(8) | NOT NULL,CHECK(status IN ('SUCCESS', 'FAIL'))               | `SUCCESS` \ `FAIL`                           |
-| data_tranzactie  |          DATE | NOT NULL                                                    |  nu poate fi in viitor,verificat prin trigger-ul `trg_tranzactii_economii_BRIU`                                            |
-| motiv_esuare     |   VARCHAR(64) | NULL                                                         | `NULL` dacă tranzacția a reușit; vezi constrângerea la nivel de tabel  |
+| **Câmp**         |   **Tip Date** | **Constrângeri**                                             | **Notă / Motivație**                                                            |
+|:-----------------|---------------:|:-------------------------------------------------------------|:--------------------------------------------------------------------------------|
+| id               |    NUMERIC(10) | PRIMARY KEY, AUTO_INCREMENT(start: 1700, pas: 1)             | numerotarea pornește de la 1700 (100 × #17)                                     |
+| cont_curent_id   |     NUMERIC(9) | NOT NULL, FOREIGN KEY REFERENCES Conturi_Curente(id)         | contul curent din care pleacă sau în care vin banii                             |
+| cont_economii_id |     NUMERIC(9) | NOT NULL, FOREIGN KEY REFERENCES Conturi_Economii(id)        | contul de economii; conform temei, al aceluiași client și în aceeași valută     |
+| suma             | NUMERIC(10, 2) | NOT NULL, CHECK(suma > 0)                                    | mereu pozitivă; sensul banilor e dat de `tip_operatiune`                        |
+| tip_operatiune   |    VARCHAR(10) | NOT NULL, CHECK(tip_operatiune IN ('DEPUNERE', 'RETRAGERE')) | `DEPUNERE` (curent → economii) \ `RETRAGERE` (economii → curent)                |
+| status           |     VARCHAR(8) | NOT NULL, CHECK(status IN ('SUCCESS', 'FAIL'))               | `SUCCESS` \ `FAIL`                                                              |
+| data_tranzactie  |           DATE | NOT NULL                                                     | nu poate fi în viitor; verificat prin trigger-ul `trg_tranzactii_economii_BRIU` |
+| motiv_esuare     |    VARCHAR(64) | NULL                                                         | `NULL` dacă tranzacția a reușit; vezi constrângerea la nivel de tabel           |
+
 > **Constrângere la nivel de tabel:** `CHECK ((status = 'SUCCESS' AND motiv_esuare IS NULL) OR (status = 'FAIL' AND motiv_esuare IS NOT NULL))` – motivul e obligatoriu doar dacă tranzacția a eșuat
 
 ### 18. Istoric_Dobanzi
@@ -403,14 +404,15 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 > Urmărește exact cine pe cine a invitat și în ce stadiu de completare este.
 
-| **Câmp**         | **Tip Date** | **Constrângeri**                                                | **Notă / Motivație**                 |
-|:-----------------|-------------:|:----------------------------------------------------------------|:-------------------------------------|
-| id               |   NUMERIC(7) | PRIMARY KEY  ,AUTO_INCREMENT                                                    | 10<sup>7</sup> invitații             |
-| client_invita_id |   NUMERIC(8) | NOT NULL, FOREIGN KEY (refera Clienti(id)  )                                                    | 7*10<sup>7</sup> utilizatori globali |
-| client_nou_id    |   NUMERIC(8) | NOT NULL,CHECK(client_invita_id <> client_nou_id),FOREIGN KEY (refera Clienti(id) )             | Un client nu se poate invita pe sine |
-| campanie_id      |   NUMERIC(4) | NOT NULL,FOREIGN KEY (refera Campanii_Referral(id) )                                                    |                                      |
-| status           |  VARCHAR(10) | NOT NULL, CHECK(status IN ('PENDING', 'COMPLETED', 'EXPIRED'))  | `PENDING` \ `COMPLETED` \ `EXPIRED`  |
-| data_invitatie   |         DATE | NOT NULL,                                                       |  nu poate fi în viitor; verificat prin trigger-ul `trg_invitatii_referral_BRIU`                                    |
+| **Câmp**         | **Tip Date** | **Constrângeri**                                               | **Notă / Motivație**                                                           |
+|:-----------------|-------------:|:---------------------------------------------------------------|:-------------------------------------------------------------------------------|
+| id               |   NUMERIC(7) | PRIMARY KEY, AUTO_INCREMENT(start: 2400, pas: 1)               | 10<sup>7</sup> invitații; numerotarea pornește de la 2400 (100 × #24)          |
+| client_invita_id |   NUMERIC(8) | NOT NULL, FOREIGN KEY REFERENCES Clienti(id)                   | clientul existent care trimite invitația; 7*10<sup>7</sup> utilizatori globali |
+| client_nou_id    |   NUMERIC(8) | NOT NULL, FOREIGN KEY REFERENCES Clienti(id)                   | clientul invitat; vezi constrângerea la nivel de tabel                         |
+| campanie_id      |   NUMERIC(4) | NOT NULL, FOREIGN KEY REFERENCES Campanii_Referral(id)         | campania în care a fost trimisă invitația                                      |
+| status           |  VARCHAR(10) | NOT NULL, CHECK(status IN ('PENDING', 'COMPLETED', 'EXPIRED')) | `PENDING` \ `COMPLETED` \ `EXPIRED`                                            |
+| data_invitatie   |         DATE | NOT NULL                                                       | nu poate fi în viitor; verificat prin trigger-ul `trg_invitatii_referral_BRIU` |
+
 > **Constrângere la nivel de tabel:** `CHECK (client_invita_id <> client_nou_id)` – un client nu se poate invita pe sine
 
 ### 25. Istoric_Referral
