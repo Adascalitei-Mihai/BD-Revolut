@@ -640,3 +640,8 @@ VALUES ('Invita un prieten', DATE '2026-12-01', DATE '2026-12-31', 3, 30, 'ACTIV
 
 INSERT INTO Campanii_Referral (denumire, data_inceput, data_sfarsit, min_tranzactii, min_suma_ron, status)
 VALUES ('Invita un prieten', DATE '2027-01-01', DATE '2027-01-31', 3, 30, 'INACTIVE');
+-- #4 - Valute
+INSERT INTO Valute (Cod, Denumire) VALUES ('RON', 'Leu romanesc');
+INSERT INTO Valute (Cod, Denumire) VALUES ('EUR', 'Euro');
+INSERT INTO Valute (Cod, Denumire) VALUES ('GBP', 'Lira sterlina');
+INSERT INTO Valute (Cod, Denumire) VALUES ('USD', 'Dolar american');
