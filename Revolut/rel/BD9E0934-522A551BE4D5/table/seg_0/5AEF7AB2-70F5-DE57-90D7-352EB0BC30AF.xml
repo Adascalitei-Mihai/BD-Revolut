@@ -21,10 +21,11 @@
 <previousColumn>false</previousColumn>
 <autoIncrementColumn>true</autoIncrementColumn>
 <identityColumn>true</identityColumn>
+<autoIncrementStartWith>1500</autoIncrementStartWith>
 <autoIncrementCycle>false</autoIncrementCycle>
 <autoIncrementGenerateTrigger>false</autoIncrementGenerateTrigger>
 <associations>
-<colAssociation fkAssociation="A85AAA19-E422-60A4-A051-C210BCDB594A" referredColumn="5897949F-A362-31F2-1F96-E7B6FE3A69D5"/>
+<colAssociation fkAssociation="C6195FEC-A4F4-24F0-CAC9-22B027DBA13E" referredColumn="0815EAE7-F3EB-EC65-5913-7B902E3D1FFF"/>
 </associations>
 </Column>
 <Column name="valuta_id" id="3CDCF698-BC98-1B44-5DFB-26A946099062">
@@ -37,10 +38,9 @@
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>1</dataTypePrecision>
 <ownDataTypeParameters>,1,</ownDataTypeParameters>
-<previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="C6195FEC-A4F4-24F0-CAC9-22B027DBA13E" referredColumn="0815EAE7-F3EB-EC65-5913-7B902E3D1FFF"/>
+<colAssociation fkAssociation="A85AAA19-E422-60A4-A051-C210BCDB594A" referredColumn="5897949F-A362-31F2-1F96-E7B6FE3A69D5"/>
 </associations>
 </Column>
 <Column name="rata_dobanda_anuala" id="2BB09205-8D0A-FA18-44A6-17F8345BE12B">
@@ -55,7 +55,7 @@
 <dataTypePrecision>5</dataTypePrecision>
 <dataTypeScale>4</dataTypeScale>
 <checkConstraint>
-<implementationDef dbType="Generic Constraint" definition="rata_dobanda &gt;= 0"/>
+<implementationDef dbType="Generic Constraint" definition="rata_dobanda_anuala &gt;= 0"/>
 </checkConstraint>
 <ownDataTypeParameters>,5,4</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
@@ -95,7 +95,7 @@
 <indexState>Foreign Key</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
-<colUsage columnID="3CDCF698-BC98-1B44-5DFB-26A946099062"/>
+<colUsage columnID="B57C7F99-3942-7260-EE6E-7355F8C5ADC0"/>
 </indexColumnUsage>
 </ind_PK_UK>
 <ind_PK_UK id="D6154B28-5E1D-021C-78E2-13D08D889C0E" name="Valute_Ben_A_NM_fk">
@@ -106,7 +106,7 @@
 <indexState>Foreign Key</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
-<colUsage columnID="B57C7F99-3942-7260-EE6E-7355F8C5ADC0"/>
+<colUsage columnID="3CDCF698-BC98-1B44-5DFB-26A946099062"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

@@ -103,7 +103,7 @@
 <logicalDatatype>LOGDT024</logicalDatatype>
 <dataTypeSize>8</dataTypeSize>
 <checkConstraint>
-<implementationDef dbType="Generic Constraint" definition="CHECK ((status = &apos;SUCCESS&apos; AND motiv_esuare IS NULL) OR (status = &apos;FAIL&apos; AND motiv_esuare IS NOT NULL))"/>
+<implementationDef dbType="Generic Constraint" definition="((status = &apos;SUCCESS&apos; AND motiv_esuare IS NULL) OR (status = &apos;FAIL&apos; AND motiv_esuare IS NOT NULL))"/>
 </checkConstraint>
 <ownDataTypeParameters>8,,</ownDataTypeParameters>
 </Attribute>
@@ -149,7 +149,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="cont_destinatie_id" id="E4B17540-9863-05DE-ECDD-0659A9DDA3CA">
 <createdBy>teofan</createdBy>
@@ -164,7 +164,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>9</dataTypePrecision>
-<ownDataTypeParameters>,9,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="Id12" id="BFD7E91A-1465-B179-59D5-8F9F6B58BD3E">
 <createdBy>teofan</createdBy>
