@@ -55,8 +55,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="iban" id="EC8A78F8-3662-075F-94DC-A613AC4E84BC">
 <createdBy>mihaiadascalitei</createdBy>
@@ -85,15 +85,10 @@
 <dataTypePrecision>15</dataTypePrecision>
 <dataTypeScale>2</dataTypeScale>
 <checkConstraint>
-<implementationDef dbType="Oracle Database 12cR2" definition="sold&gt;=0"/>
+<implementationDef dbType="Generic Constraint" definition="sold &gt;= 0"/>
 </checkConstraint>
 <defaultValue>0</defaultValue>
 <ownDataTypeParameters>,15,2</ownDataTypeParameters>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-</rangeDef>
-</listOfRanges>
 </Attribute>
 <Attribute name="status" id="67C6F703-2A63-7FA9-7679-F82FFF88675D">
 <createdBy>mihaiadascalitei</createdBy>
@@ -121,7 +116,6 @@
 <engineerTo>
 <item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="true"/>
 </engineerTo>
-<constraintName>Conturi_Curente_data_deschidere_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT007</logicalDatatype>
@@ -154,6 +148,18 @@
 <newElementsIDs>EC8A78F8-3662-075F-94DC-A613AC4E84BC</newElementsIDs>
 <usedAttributes>
 <attributeRef>EC8A78F8-3662-075F-94DC-A613AC4E84BC</attributeRef>
+</usedAttributes>
+</identifier>
+<identifier id="93456F41-55A9-4EBB-AFBC-2950970FFF96" name="CC_client_valuta_uk">
+<ownerDesignName>Revolut</ownerDesignName>
+<shouldEngineer>false</shouldEngineer>
+<engineerTo>
+<item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="false"/>
+</engineerTo>
+<newElementsIDs>3C4EDB37-ADE4-A55E-F8C7-C0BD8F40D026,39BCF687-6F78-E951-A332-1C1B1BC0B95C</newElementsIDs>
+<usedAttributes>
+<attributeRef>3C4EDB37-ADE4-A55E-F8C7-C0BD8F40D026</attributeRef>
+<attributeRef>39BCF687-6F78-E951-A332-1C1B1BC0B95C</attributeRef>
 </usedAttributes>
 </identifier>
 </identifiers>

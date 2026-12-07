@@ -230,3 +230,25 @@ WHERE te.Client_sursa_valuta_id = cc_val.id
   AND cc_val.client_id = cl.id
   AND cc_val.valuta_id = v.Id
 ORDER BY te.Data_tranzactie DESC;
+
+-- #6 - Conturi_Curente
+-- Afiseaza conturile pe client si valuta, inclusiv conturile inactive.
+CREATE OR REPLACE VIEW v_Conturi_Curente AS
+SELECT c.id AS cont_id, c.client_id,
+       cl.nume || ' ' || cl.prenume AS client,
+       v.cod AS valuta, c.iban,
+       c.sold, c.status, c.data_deschidere
+FROM Conturi_Curente c
+JOIN Clienti cl ON cl.id = c.client_id
+JOIN Valute v ON v.id = c.valuta_id;
+
+-- #16 - Conturi_Economii
+-- Afiseaza conturile pe client si valuta, inclusiv conturile inactive.
+CREATE OR REPLACE VIEW v_Conturi_Economii AS
+SELECT c.id AS cont_id, c.client_id,
+       cl.nume || ' ' || cl.prenume AS client,
+       v.cod AS valuta,
+       c.sold, c.status, c.data_deschidere
+FROM Conturi_Economii c
+JOIN Clienti cl ON cl.id = c.client_id
+JOIN Valute v ON v.id = c.valuta_id;

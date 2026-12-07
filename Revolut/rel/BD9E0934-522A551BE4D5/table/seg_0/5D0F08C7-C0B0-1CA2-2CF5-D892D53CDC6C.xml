@@ -18,6 +18,10 @@
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>9</dataTypePrecision>
 <ownDataTypeParameters>,9,</ownDataTypeParameters>
+<autoIncrementColumn>true</autoIncrementColumn>
+<autoIncrementStartWith>1600</autoIncrementStartWith>
+<autoIncrementMinValue>1</autoIncrementMinValue>
+<autoIncrementMaxValue>999999999</autoIncrementMaxValue>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 <Column name="client_id" id="2C80185C-43C8-CAA2-EDC4-E4AFA8EE7A9E">
@@ -44,8 +48,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -64,16 +68,11 @@
 <dataTypePrecision>15</dataTypePrecision>
 <dataTypeScale>2</dataTypeScale>
 <checkConstraint>
-<implementationDef dbType="Oracle Database 12cR2" definition="sold&gt;=0"/>
+<implementationDef dbType="Generic Constraint" definition="sold &gt;= 0"/>
 </checkConstraint>
 <defaultValue>0</defaultValue>
 <ownDataTypeParameters>,15,2</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-</rangeDef>
-</listOfRanges>
 </Column>
 <Column name="status" id="F254A47D-2353-DEEB-E067-13ACDA69B1B6">
 <createdBy>mihaiadascalitei</createdBy>
@@ -98,7 +97,6 @@
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>0ECB4768-6DAD-0099-C13A-A81AB659F98B</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
-<constraintName>Conturi_Economii_data_deschidere_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT007</logicalDatatype>
@@ -140,6 +138,16 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="2C80185C-43C8-CAA2-EDC4-E4AFA8EE7A9E"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="050C3F2D-C434-44CA-A8E4-3C5A5B78CCF5" name="CE_client_valuta_uk">
+<generatorID>29DD5300-F55E-41EE-A2D1-D6BC45A43C25</generatorID>
+<ownerDesignName>Revolut</ownerDesignName>
+<indexState>Unique Constraint</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="2C80185C-43C8-CAA2-EDC4-E4AFA8EE7A9E"/>
+<colUsage columnID="CCE8136E-AA4D-762B-3E84-7A364EF1ED31"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

@@ -4,6 +4,54 @@ INSERT INTO Abonamente (denumire, taxa_zilnica) VALUES ('Standard', 0);
 INSERT INTO Abonamente (denumire, taxa_zilnica) VALUES ('Plus', 1);
 INSERT INTO Abonamente (denumire, taxa_zilnica) VALUES ('Metal', 5);
 
+-- Ordine de rulare pentru datele de test: #1, seed-ul Clienti_Informatii si Clienti,
+-- apoi #4 Valute (mai jos), #6 si #16. Rulati #9 Carduri si #5 Rate_Conversie
+-- inainte de #11 Plati. Executati fiecare sectiune o singura data.
+-- Numele complete trebuie sa identifice cate un singur client. O subinterogare
+-- scalara cu mai multi clienti esueaza, iar un client lipsa incalca NOT NULL.
+
+-- #6 - Conturi_Curente
+
+INSERT INTO Conturi_Curente (client_id, valuta_id, iban, sold, status, data_deschidere)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT id FROM Valute WHERE cod = 'RON'),
+    'RO08TEST0000000000000001',
+    6850, 'ACTIVE', DATE '2026-10-01'
+);
+
+INSERT INTO Conturi_Curente (client_id, valuta_id, iban, sold, status, data_deschidere)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT id FROM Valute WHERE cod = 'EUR'),
+    'RO78TEST0000000000000002',
+    150, 'ACTIVE', DATE '2026-10-01'
+);
+
+INSERT INTO Conturi_Curente (client_id, valuta_id, iban, sold, status, data_deschidere)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Ionescu' AND prenume = 'Maria'),
+    (SELECT id FROM Valute WHERE cod = 'RON'),
+    'RO51TEST0000000000000003',
+    1250, 'ACTIVE', DATE '2026-10-04'
+);
+
+INSERT INTO Conturi_Curente (client_id, valuta_id, iban, sold, status, data_deschidere)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Ionescu' AND prenume = 'Maria'),
+    (SELECT id FROM Valute WHERE cod = 'EUR'),
+    'RO24TEST0000000000000004',
+    320, 'ACTIVE', DATE '2026-10-04'
+);
+
+INSERT INTO Conturi_Curente (client_id, valuta_id, iban, sold, status, data_deschidere)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Ionescu' AND prenume = 'Maria'),
+    (SELECT id FROM Valute WHERE cod = 'GBP'),
+    'RO94TEST0000000000000005',
+    0, 'INACTIVE', DATE '2026-11-01'
+);
+
 -- #10 - Depozite
 -- (depozitele intra in conturile curente ale clientilor; contul e gasit dupa client + valuta,
 --  deci depinde de inserarile din #2 Clienti, #4 Valute si #6 Conturi_Curente)
@@ -568,6 +616,36 @@ SELECT
     CASE WHEN motiv_esuare IS NULL THEN 'SUCCES' ELSE 'FAILED' END AS status,
     motiv_esuare
 FROM verificare;
+
+-- #16 - Conturi_Economii
+
+INSERT INTO Conturi_Economii (client_id, valuta_id, sold, status, data_deschidere)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT id FROM Valute WHERE cod = 'RON'),
+    1000, 'ACTIVE', DATE '2026-10-06'
+);
+
+INSERT INTO Conturi_Economii (client_id, valuta_id, sold, status, data_deschidere)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
+    (SELECT id FROM Valute WHERE cod = 'EUR'),
+    200, 'ACTIVE', DATE '2026-11-30'
+);
+
+INSERT INTO Conturi_Economii (client_id, valuta_id, sold, status, data_deschidere)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Ionescu' AND prenume = 'Maria'),
+    (SELECT id FROM Valute WHERE cod = 'RON'),
+    350, 'ACTIVE', DATE '2026-11-03'
+);
+
+INSERT INTO Conturi_Economii (client_id, valuta_id, sold, status, data_deschidere)
+VALUES (
+    (SELECT id FROM Clienti WHERE nume = 'Ionescu' AND prenume = 'Maria'),
+    (SELECT id FROM Valute WHERE cod = 'EUR'),
+    0, 'INACTIVE', DATE '2026-11-16'
+);
 
 -- #17 - Tranzactii_Economii
 

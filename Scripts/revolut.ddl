@@ -190,59 +190,65 @@ ALTER TABLE Clienti_Informatii
 ALTER TABLE Clienti_Informatii 
     ADD CONSTRAINT email_UK UNIQUE ( email ) ;
 
-CREATE TABLE Conturi_Curente 
-    ( 
-     id              NUMBER (9)  NOT NULL , 
-     client_id       NUMBER (8)  NOT NULL , 
-     valuta_id       NUMBER (1)  NOT NULL , 
-     iban            VARCHAR2 (34)  NOT NULL , 
-     sold            NUMBER (15,2) DEFAULT 0  NOT NULL , 
-     status          VARCHAR2 (8) DEFAULT 'ACTIVE'  NOT NULL , 
-     data_deschidere DATE DEFAULT SYSDATE  NOT NULL 
-    ) 
-    LOGGING 
+CREATE TABLE Conturi_Curente
+    (
+     id              NUMBER (9) ,
+     client_id       NUMBER (8)  NOT NULL ,
+     valuta_id       NUMBER (3)  NOT NULL ,
+     iban            VARCHAR2 (34)  NOT NULL ,
+     sold            NUMBER (15,2) DEFAULT 0  NOT NULL ,
+     status          VARCHAR2 (8) DEFAULT 'ACTIVE'  NOT NULL ,
+     data_deschidere DATE DEFAULT SYSDATE  NOT NULL
+    )
+    LOGGING
 ;
 
-ALTER TABLE Conturi_Curente 
-    ADD CONSTRAINT Conturi_Curente_sold_ck 
-    CHECK (sold = 0) 
+ALTER TABLE Conturi_Curente
+    ADD CONSTRAINT Conturi_Curente_sold_ck
+    CHECK ( sold >= 0)
 ;
 
-ALTER TABLE Conturi_Curente 
-    ADD CONSTRAINT Conturi_Curente_status_ck 
-    CHECK (status IN ('ACTIVE', 'INACTIVE')) 
+ALTER TABLE Conturi_Curente
+    ADD CONSTRAINT Conturi_Curente_status_ck
+    CHECK ( status IN ('ACTIVE', 'INACTIVE'))
 ;
 
-ALTER TABLE Conturi_Curente 
+ALTER TABLE Conturi_Curente
     ADD CONSTRAINT Conturi_Curente_PK PRIMARY KEY ( id ) ;
 
-ALTER TABLE Conturi_Curente 
+ALTER TABLE Conturi_Curente
     ADD CONSTRAINT Conturi_Curente_iban_uk UNIQUE ( iban ) ;
 
-CREATE TABLE Conturi_Economii 
-    ( 
-     id              NUMBER (9)  NOT NULL , 
-     client_id       NUMBER (8)  NOT NULL , 
-     valuta_id       NUMBER (1)  NOT NULL , 
-     sold            NUMBER (15,2) DEFAULT 0  NOT NULL , 
-     status          VARCHAR2 (8) DEFAULT 'ACTIVE'  NOT NULL , 
-     data_deschidere DATE DEFAULT SYSDATE  NOT NULL 
-    ) 
-    LOGGING 
+ALTER TABLE Conturi_Curente
+    ADD CONSTRAINT CC_client_valuta_uk UNIQUE ( client_id , valuta_id ) ;
+
+CREATE TABLE Conturi_Economii
+    (
+     id              NUMBER (9) ,
+     client_id       NUMBER (8)  NOT NULL ,
+     valuta_id       NUMBER (3)  NOT NULL ,
+     sold            NUMBER (15,2) DEFAULT 0  NOT NULL ,
+     status          VARCHAR2 (8) DEFAULT 'ACTIVE'  NOT NULL ,
+     data_deschidere DATE DEFAULT SYSDATE  NOT NULL
+    )
+    LOGGING
 ;
 
-ALTER TABLE Conturi_Economii 
-    ADD CONSTRAINT Conturi_Economii_sold_ck 
-    CHECK (sold = 0) 
+ALTER TABLE Conturi_Economii
+    ADD CONSTRAINT Conturi_Economii_sold_ck
+    CHECK ( sold >= 0)
 ;
 
-ALTER TABLE Conturi_Economii 
-    ADD CONSTRAINT Conturi_Economii_status_ck 
-    CHECK (status IN ('ACTIVE', 'INACTIVE')) 
+ALTER TABLE Conturi_Economii
+    ADD CONSTRAINT Conturi_Economii_status_ck
+    CHECK ( status IN ('ACTIVE', 'INACTIVE'))
 ;
 
-ALTER TABLE Conturi_Economii 
+ALTER TABLE Conturi_Economii
     ADD CONSTRAINT Conturi_Economii_PK PRIMARY KEY ( id ) ;
+
+ALTER TABLE Conturi_Economii
+    ADD CONSTRAINT CE_client_valuta_uk UNIQUE ( client_id , valuta_id ) ;
 
 CREATE TABLE Depozite 
     ( 
@@ -1299,6 +1305,34 @@ BEGIN
 END;
 /
 
+CREATE SEQUENCE Conturi_Curente_id_SEQ
+START WITH 600
+    MINVALUE 1
+    MAXVALUE 999999999 ;
+
+CREATE OR REPLACE TRIGGER Conturi_Curente_id_TRG
+BEFORE INSERT ON Conturi_Curente
+FOR EACH ROW
+WHEN (NEW.id IS NULL)
+BEGIN
+    :NEW.id := Conturi_Curente_id_SEQ.NEXTVAL;
+END;
+/
+
+CREATE SEQUENCE Conturi_Economii_id_SEQ
+START WITH 1600
+    MINVALUE 1
+    MAXVALUE 999999999 ;
+
+CREATE OR REPLACE TRIGGER Conturi_Economii_id_TRG
+BEFORE INSERT ON Conturi_Economii
+FOR EACH ROW
+WHEN (NEW.id IS NULL)
+BEGIN
+    :NEW.id := Conturi_Economii_id_SEQ.NEXTVAL;
+END;
+/
+
 CREATE SEQUENCE Depozite_id_SEQ 
 START WITH 1000 
     NOCACHE 
@@ -1462,14 +1496,14 @@ END;
 -- 
 -- CREATE TABLE                            25
 -- CREATE INDEX                             2
--- ALTER TABLE                            131
+-- ALTER TABLE                            133
 -- CREATE VIEW                              0
 -- ALTER VIEW                               0
 -- CREATE PACKAGE                           0
 -- CREATE PACKAGE BODY                      0
 -- CREATE PROCEDURE                         0
 -- CREATE FUNCTION                          0
--- CREATE TRIGGER                          17
+-- CREATE TRIGGER                          22
 -- ALTER TRIGGER                            0
 -- CREATE COLLECTION TYPE                   0
 -- CREATE STRUCTURED TYPE                   0
@@ -1482,7 +1516,7 @@ END;
 -- CREATE DISK GROUP                        0
 -- CREATE ROLE                              0
 -- CREATE ROLLBACK SEGMENT                  0
--- CREATE SEQUENCE                         16
+-- CREATE SEQUENCE                         18
 -- CREATE MATERIALIZED VIEW                 0
 -- CREATE MATERIALIZED VIEW LOG             0
 -- CREATE SYNONYM                           0

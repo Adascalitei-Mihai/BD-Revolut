@@ -1033,3 +1033,83 @@ VALUES (
     999999999,
     100, 100, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
 );
+
+-- Teste izolate pentru conturi. Dupa DDL si seed, rulati doar blocul de mai jos
+-- intr-o schema de test. Fiecare modificare este anulata prin ROLLBACK TO.
+-- #6 - Conturi_Curente
+-- #16 - Conturi_Economii
+/*
+SET SERVEROUTPUT ON
+DECLARE
+    PROCEDURE expect_error(p_sql VARCHAR2, p_code NUMBER, p_constraint VARCHAR2 DEFAULT NULL) IS
+    BEGIN
+        SAVEPOINT account_check;
+        BEGIN
+            EXECUTE IMMEDIATE p_sql;
+        EXCEPTION
+            WHEN OTHERS THEN
+                IF SQLCODE <> p_code OR
+                   (p_constraint IS NOT NULL AND INSTR(UPPER(SQLERRM), UPPER(p_constraint) || ')') = 0)
+                THEN
+                    ROLLBACK TO account_check;
+                    RAISE;
+                END IF;
+                ROLLBACK TO account_check;
+                RETURN;
+        END;
+        ROLLBACK TO account_check;
+        RAISE_APPLICATION_ERROR(-20901, 'Lipseste eroarea asteptata: ' || p_sql);
+    END;
+
+    PROCEDURE check_accounts(p_table VARCHAR2, p_pair_uk VARCHAR2) IS
+        l_row VARCHAR2(200);
+        l_update VARCHAR2(100);
+        l_count NUMBER;
+    BEGIN
+        EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM ' || p_table INTO l_count;
+        IF l_count < 2 THEN
+            RAISE_APPLICATION_ERROR(-20902, 'Sunt necesare cel putin doua conturi in ' || p_table);
+        END IF;
+
+        l_row := ' WHERE id = (SELECT MIN(id) FROM ' || p_table || ')';
+        l_update := 'UPDATE ' || p_table || ' SET ';
+        SAVEPOINT account_positive;
+        BEGIN
+            EXECUTE IMMEDIATE l_update || 'sold = 42.50, status = ''INACTIVE''' || l_row;
+            IF SQL%ROWCOUNT <> 1 THEN
+                RAISE_APPLICATION_ERROR(-20903, 'Nu s-a actualizat contul de test.');
+            END IF;
+        EXCEPTION
+            WHEN OTHERS THEN
+                ROLLBACK TO account_positive;
+                RAISE;
+        END;
+        ROLLBACK TO account_positive;
+
+        expect_error(l_update || 'sold = -1' || l_row, -2290, p_table || '_sold_ck');
+        expect_error(l_update || 'status = ''PENDING''' || l_row, -2290, p_table || '_status_ck');
+        expect_error(l_update || 'client_id = -1' || l_row, -2291, 'Clienti_' || p_table || '_fk');
+        expect_error(l_update || 'valuta_id = -1' || l_row, -2291, 'Valute_' || p_table || '_fk');
+        expect_error(l_update || 'client_id = NULL' || l_row, -1407);
+        expect_error(l_update || 'valuta_id = NULL' || l_row, -1407);
+        expect_error(l_update || 'sold = NULL' || l_row, -1407);
+        expect_error(l_update || 'status = NULL' || l_row, -1407);
+        expect_error(l_update || 'data_deschidere = NULL' || l_row, -1407);
+        expect_error(l_update || '(client_id, valuta_id) = (SELECT client_id, valuta_id FROM ' ||
+                     p_table || ' WHERE id = (SELECT MAX(id) FROM ' || p_table || '))' || l_row,
+                     -1, p_pair_uk);
+
+        IF p_table = 'Conturi_Curente' THEN
+            expect_error(l_update || 'iban = (SELECT iban FROM Conturi_Curente ' ||
+                         'WHERE id = (SELECT MAX(id) FROM Conturi_Curente))' || l_row,
+                         -1, 'Conturi_Curente_iban_uk');
+            expect_error(l_update || 'iban = NULL' || l_row, -1407);
+        END IF;
+        DBMS_OUTPUT.PUT_LINE(p_table || ': verificari OK');
+    END;
+BEGIN
+    check_accounts('Conturi_Curente', 'CC_client_valuta_uk');
+    check_accounts('Conturi_Economii', 'CE_client_valuta_uk');
+END;
+/
+*/

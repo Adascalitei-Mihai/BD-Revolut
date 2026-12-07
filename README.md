@@ -125,17 +125,22 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 ### 6. Conturi_Curente
 
-> Fiecare client primește un cont curent în RON, cu posibilitatea de a deschide conturi în alte valute.
+> Fiecare client primește un cont curent în RON și poate deschide conturi în alte valute. Contul curent este folosit pentru carduri, depozite, transferuri și plata abonamentelor.
 
-| Camp            | Tip de date  | Constrangeri                                                        |
-|-----------------|--------------|---------------------------------------------------------------------|
-| id              | NUMBER(9)    | PRIMARY KEY                                                         |
-| client_id       | NUMBER(8)    | NOT NULL, FOREIGN KEY                                               |
-| valuta_id       | NUMBER(1)    | NOT NULL, FOREIGN KEY                                               |
-| iban            | VARCHAR2(34) | NOT NULL, UNIQUE                                                    |
-| sold            | NUMBER(15,2) | NOT NULL, DEFAULT 0, CHECK (sold >= 0)                               |
-| status          | VARCHAR2(8)  | NOT NULL, DEFAULT 'ACTIVE', CHECK (status IN ('ACTIVE', 'INACTIVE'))  |
-| data_deschidere | DATE         | NOT NULL, DEFAULT SYSDATE                                           |
+| Câmp | Tip Oracle | Chei, constrângeri și valori implicite |
+| --- | --- | --- |
+| `id` | `NUMBER(9)` | Cheie primară. Generare automată de la `600` |
+| `client_id` | `NUMBER(8)` | `NOT NULL`, FK către `Clienti(id)` |
+| `valuta_id` | `NUMBER(3)` | `NOT NULL`, FK către `Valute(id)` |
+| `iban` | `VARCHAR2(34)` | `NOT NULL`, `UNIQUE` |
+| `sold` | `NUMBER(15,2)` | `NOT NULL`, `DEFAULT 0`, `CHECK (sold >= 0)` |
+| `status` | `VARCHAR2(8)` | `NOT NULL`, `DEFAULT 'ACTIVE'`, `CHECK (status IN ('ACTIVE', 'INACTIVE'))` |
+| `data_deschidere` | `DATE` | `NOT NULL`, `DEFAULT SYSDATE` |
+
+- `CC_client_valuta_uk` permite cel mult un cont curent pentru fiecare pereche `(client_id, valuta_id)`, indiferent de status.
+- Fiecare cont are exact un client și o valută. Un client sau o valută poate avea zero, unul sau mai multe conturi curente.
+- `Carduri`, `Depozite`, `Transferuri_Interne`, `Transferuri_Externe`, `istoric_plati_abonamente` și `Tranzactii_Economii` referă cheia primară a contului. Plățile cu cardul sunt legate de cont prin `Carduri`.
+- În Oracle 11g, o secvență cu `START WITH 600` și un trigger de inserare generează ID-ul când acesta lipsește.
 
 ### 7. Tipuri_Carduri
 
@@ -289,14 +294,21 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 ### 16. Conturi_Economii
 
-| Camp            | Tip de date  | Constrangeri                                                        |
-|-----------------|--------------|---------------------------------------------------------------------|
-| id              | NUMBER(9)    | PRIMARY KEY                                                         |
-| client_id       | NUMBER(8)    | NOT NULL, FOREIGN KEY                                               |
-| valuta_id       | NUMBER(1)    | NOT NULL, FOREIGN KEY                                               |
-| sold            | NUMBER(15,2) | NOT NULL, DEFAULT 0, CHECK (sold >= 0)                               |
-| status          | VARCHAR2(8)  | NOT NULL, DEFAULT 'ACTIVE', CHECK (status IN ('ACTIVE', 'INACTIVE'))  |
-| data_deschidere | DATE         | NOT NULL, DEFAULT SYSDATE                                           |
+> Clientul poate deschide un cont de economii pentru fiecare valută. Depunerile și retragerile de economii se fac între contul curent și cel de economii ale aceluiași client, în aceeași valută.
+
+| Câmp | Tip Oracle | Chei, constrângeri și valori implicite |
+| --- | --- | --- |
+| `id` | `NUMBER(9)` | Cheie primară. Generare automată de la `1600` |
+| `client_id` | `NUMBER(8)` | `NOT NULL`, FK către `Clienti(id)` |
+| `valuta_id` | `NUMBER(3)` | `NOT NULL`, FK către `Valute(id)` |
+| `sold` | `NUMBER(15,2)` | `NOT NULL`, `DEFAULT 0`, `CHECK (sold >= 0)` |
+| `status` | `VARCHAR2(8)` | `NOT NULL`, `DEFAULT 'ACTIVE'`, `CHECK (status IN ('ACTIVE', 'INACTIVE'))` |
+| `data_deschidere` | `DATE` | `NOT NULL`, `DEFAULT SYSDATE` |
+
+- `CE_client_valuta_uk` permite cel mult un cont de economii pentru fiecare pereche `(client_id, valuta_id)`, indiferent de status.
+- Fiecare cont are exact un client și o valută. Un client sau o valută poate avea zero, unul sau mai multe conturi de economii.
+- `Tranzactii_Economii` și `istoric_dobanzi` referă cheia primară a contului.
+- În Oracle 11g, o secvență cu `START WITH 1600` și un trigger de inserare generează ID-ul când acesta lipsește.
 
 ### 17. Tranzactii_Economii
 
