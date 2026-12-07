@@ -122,25 +122,6 @@
 <ownDataTypeParameters>,10,2</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="Rata_conversie" id="C17C545F-6447-0FAC-7543-77A5C8A89F75">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:08:02 UTC</createdTime>
-<generatorID>14886303-E92F-34E2-7E73-CEECB9528382</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>10</dataTypePrecision>
-<checkConstraint>
-<implementationDef dbType="Generic Constraint" definition="CHECK ((Suma_debitata_RON &gt; 0 AND Rata_conversie1 IS NOT NULL) OR (Suma_debitata_RON = 0 AND Rata_conversie1 IS NULL))`"/>
-</checkConstraint>
-<ownDataTypeParameters>,10,</ownDataTypeParameters>
-<previousColumn>false</previousColumn>
-<autoIncrementCycle>false</autoIncrementCycle>
-<associations>
-<colAssociation fkAssociation="AA8B24B9-8162-C98B-2314-A378D17C990A" referredColumn="062CAA21-319C-60F7-8A10-4DD3BFFBFFC9"/>
-</associations>
-</Column>
 <Column name="Data_tranzactie" id="1596FD3A-30CE-B02A-6EDE-DD00F059404F">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
@@ -157,12 +138,13 @@
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>C01CD693-C200-C888-546F-E7AF1EC067F2</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
+<constraintName>tr_ext_status_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT024</logicalDatatype>
 <dataTypeSize>8</dataTypeSize>
 <checkConstraint>
-<implementationDef dbType="Generic Constraint" definition="CHECK ((Status = &apos;SUCCESS&apos; AND Motiv_esuare IS NULL) OR (Status = &apos;FAIL&apos; AND Motiv_esuare IS NOT NULL))"/>
+<implementationDef dbType="Generic Constraint" definition="(Status = &apos;SUCCESS&apos; AND Motiv_esuare IS NULL) OR (Status = &apos;FAIL&apos; AND Motiv_esuare IS NOT NULL)"/>
 </checkConstraint>
 <listOfValues>
 <valueDef value="FAIL" description=""/>
@@ -184,21 +166,18 @@
 <ownDataTypeParameters>64,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="valuta_sursa_id" id="FF897A9B-46E9-C8BF-6FE1-C111D5B03D46">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:08:02 UTC</createdTime>
-<generatorID>1692ED12-22AD-0CE8-2D90-B8A1EAAEB0DE</generatorID>
+<Column name="Rata_conversie" id="16ABC167-B410-5FEB-3626-313EE21D309B">
+<createdBy>ioana-alexandramarinkas</createdBy>
+<createdTime>2026-12-07 07:44:10 UTC</createdTime>
 <ownerDesignName>Revolut</ownerDesignName>
+<nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-<previousColumn>false</previousColumn>
+<dataTypePrecision>10</dataTypePrecision>
+<dataTypeScale>6</dataTypeScale>
+<ownDataTypeParameters>,10,6</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
-<associations>
-<colAssociation fkAssociation="AA8B24B9-8162-C98B-2314-A378D17C990A" referredColumn="BAF86DBB-9C9B-1081-29A0-FD06B7CBCC42"/>
-</associations>
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
@@ -245,18 +224,6 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="0D4B5B98-674A-8F1C-75B7-284DC4914F6D"/>
-</indexColumnUsage>
-</ind_PK_UK>
-<ind_PK_UK id="8DDC3F02-5431-AFAE-4FDA-0FA377B2DD41" name="rata_conversie_transf_ext_fk">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:08:02 UTC</createdTime>
-<generatorID>0B820918-A75A-1437-4D27-DE8ADB47B3AF</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<indexState>Foreign Key</indexState>
-<isSurrogateKey>false</isSurrogateKey>
-<indexColumnUsage>
-<colUsage columnID="C17C545F-6447-0FAC-7543-77A5C8A89F75"/>
-<colUsage columnID="FF897A9B-46E9-C8BF-6FE1-C111D5B03D46"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>
