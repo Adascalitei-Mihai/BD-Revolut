@@ -730,12 +730,12 @@ VALUES (
 -- #19 - Portofele_Puncte
 
 INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
-SELECT cl.id, 1500, DATE '2027-01-10'
+SELECT cl.id, 1500, DATE '2026-01-10'
 FROM Clienti cl
 WHERE cl.nume = 'Popescu' AND cl.prenume = 'Andrei';
 
 INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
-SELECT cl.id, 0, DATE '2027-02-03'
+SELECT cl.id, 0, DATE '2026-02-03'
 FROM Clienti cl
 WHERE cl.nume = 'Ionescu' AND cl.prenume = 'Maria';
 
@@ -759,7 +759,7 @@ VALUES ('Casti wireless', 'Casti Bluetooth cu stoc limitat', 25000, 0);
     INSERT INTO Tranzactii_Puncte
         (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
     VALUES (
-        85, 'CASTIGARE', DATE '2027-11-20',
+        85, 'CASTIGARE', DATE '2026-11-20',
         (SELECT pp.id FROM Portofele_Puncte pp, Clienti cl
         WHERE pp.client_id = cl.id AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei'),
         (SELECT MIN(p.id) FROM Plati p WHERE p.nume_destinatie = 'Mega Image'),
@@ -770,16 +770,18 @@ VALUES ('Casti wireless', 'Casti Bluetooth cu stoc limitat', 25000, 0);
     INSERT INTO Tranzactii_Puncte
         (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
     VALUES (
-        -800, 'RASCUMPARARE', DATE '2027-11-25',
+        -800, 'RASCUMPARARE', DATE '2026-11-25',
         (SELECT pp.id FROM Portofele_Puncte pp, Clienti cl
         WHERE pp.client_id = cl.id AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei'),
         NULL,
         (SELECT o.id FROM Optiuni_Rascumparare o WHERE o.denumire = 'Cafea gratuita')
     );
 
-SELECT t.id, t.tip_operatiune, t.suma, t.data_tranzactie, p.status
-FROM Tranzactii_Puncte t, Plati p
-WHERE t.plata_referinta_id = p.id (+);
+SELECT 'Portofele_Puncte' AS tabel, COUNT(*) AS randuri FROM Portofele_Puncte
+UNION ALL
+SELECT 'Optiuni_Rascumparare', COUNT(*) FROM Optiuni_Rascumparare
+UNION ALL
+SELECT 'Tranzactii_Puncte', COUNT(*) FROM Tranzactii_Puncte;
 
 -- #22 - Campanii_Referral
 -- (aceeasi campanie se repeta lunar; fiecare dureaza cel mult o luna)

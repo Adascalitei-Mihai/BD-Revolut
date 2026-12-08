@@ -382,17 +382,17 @@ WHERE id = (SELECT MIN(cont_economii_id) FROM Tranzactii_Economii);
 INSERT INTO Portofele_Puncte (id, client_id, sold, data_creare)
 VALUES ((SELECT MIN(id) FROM Portofele_Puncte),
         (SELECT id FROM Clienti WHERE nume = 'Georgescu' AND prenume = 'Radu'),
-        100, DATE '2027-03-01');
+        100, DATE '2026-03-01');
 
 -- 19.2.1 NN (client_id nul)
 -- Eroare: ORA-01400: cannot insert NULL into ("COSTIN_DANIEL_MIH_SCHEMA_P5DB1"."PORTOFELE_PUNCTE"."CLIENT_ID")
 INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
-VALUES (NULL, 100, DATE '2027-03-01');
+VALUES (NULL, 100, DATE '2026-03-01');
 
 -- 19.2.2 NN (sold nul)
 -- Eroare: ORA-01400: cannot insert NULL into ("COSTIN_DANIEL_MIH_SCHEMA_P5DB1"."PORTOFELE_PUNCTE"."SOLD")
 INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
-SELECT cl.id, NULL, DATE '2027-03-01'
+SELECT cl.id, NULL, DATE '2026-03-01'
 FROM Clienti cl
 WHERE cl.nume = 'Georgescu' AND cl.prenume = 'Radu';
 
@@ -406,26 +406,39 @@ WHERE cl.nume = 'Georgescu' AND cl.prenume = 'Radu';
 -- 19.3 UK (client cu portofel deja existent)
 -- Eroare: ORA-00001: unique constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.PORTOFELE_PUNCTE_CLIENT_ID_UK) violated on table COSTIN_DANIEL_MIH_SCHEMA_P5DB1.PORTOFELE_PUNCTE columns (CLIENT_ID)
 INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
-SELECT cl.id, 100, DATE '2027-03-01'
+SELECT cl.id, 100, DATE '2026-03-01'
 FROM Clienti cl
 WHERE cl.nume = 'Popescu' AND cl.prenume = 'Andrei';
 
 -- 19.4 CK (sold negativ)
 -- Eroare: ORA-02290: check constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.PORTOFELE_PUNCTE_SOLD_CK) violated
 INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
-SELECT cl.id, -10, DATE '2027-03-01'
+SELECT cl.id, -10, DATE '2026-03-01'
 FROM Clienti cl
 WHERE cl.nume = 'Georgescu' AND cl.prenume = 'Radu';
 
 -- 19.5.1 FK la INSERT (client inexistent)
 -- Eroare: ORA-02291: integrity constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.CLIENTI_PORTOFELE_PUNCTE_FK) violated - parent key not found
 INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
-VALUES (99999999, 100, DATE '2027-03-01');
+VALUES (99999999, 100, DATE '2026-03-01');
 
 -- 19.5.2 FK la DELETE (client cu portofel)
 -- Eroare: ORA-02292: integrity constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.CLIENTI_PORTOFELE_PUNCTE_FK) violated - child record found
 DELETE FROM Clienti
 WHERE nume = 'Popescu' AND prenume = 'Andrei';
+
+-- 19.6.1 CK data la INSERT (portofel creat in viitor, trigger-ul trg_portofele_puncte_BRIU)
+-- 19.6.1: -- Eroare: ORA-20001: Data invalida: 09.12.2026 13:43:42 nu poate fi in viitor.
+INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
+SELECT cl.id, 100, SYSDATE + 1
+FROM Clienti cl
+WHERE cl.nume = 'Georgescu' AND cl.prenume = 'Radu';
+
+-- 19.6.2 CK data la UPDATE (mutarea unui portofel existent in viitor, acelasi trigger)
+-- 19.6.2: -- Eroare: ORA-20001: Data invalida: 07.01.2027 13:43:42 nu poate fi in viitor.
+UPDATE Portofele_Puncte
+SET data_creare = SYSDATE + 30
+WHERE id = (SELECT MIN(id) FROM Portofele_Puncte);
 
 -- ============================================================
 -- #20 - Optiuni_Rascumparare
@@ -480,21 +493,21 @@ WHERE denumire = 'Cafea gratuita';
 INSERT INTO Tranzactii_Puncte
     (id, suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
 VALUES ((SELECT MIN(id) FROM Tranzactii_Puncte),
-        50, 'CASTIGARE', DATE '2027-02-01',
+        50, 'CASTIGARE', DATE '2026-02-01',
         (SELECT MIN(id) FROM Portofele_Puncte), (SELECT MIN(id) FROM Plati), NULL);
 
 -- 21.2.1 NN (suma nula)
 -- Eroare: ORA-01400: cannot insert NULL into ("COSTIN_DANIEL_MIH_SCHEMA_P5DB1"."TRANZACTII_PUNCTE"."SUMA")
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (NULL, 'CASTIGARE', DATE '2027-02-01',
+VALUES (NULL, 'CASTIGARE', DATE '2026-02-01',
         (SELECT MIN(id) FROM Portofele_Puncte), (SELECT MIN(id) FROM Plati), NULL);
 
 -- 21.2.2 NN (tip_operatiune nul)
 -- Eroare: ORA-01400: cannot insert NULL into ("COSTIN_DANIEL_MIH_SCHEMA_P5DB1"."TRANZACTII_PUNCTE"."TIP_OPERATIUNE")
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (50, NULL, DATE '2027-02-01',
+VALUES (50, NULL, DATE '2026-02-01',
         (SELECT MIN(id) FROM Portofele_Puncte), (SELECT MIN(id) FROM Plati), NULL);
 
 -- 21.2.3 NN (data_tranzactie nula)
@@ -508,14 +521,14 @@ VALUES (50, 'CASTIGARE', NULL,
 -- Eroare: ORA-01400: cannot insert NULL into ("COSTIN_DANIEL_MIH_SCHEMA_P5DB1"."TRANZACTII_PUNCTE"."PORTOFEL_ID")
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (50, 'CASTIGARE', DATE '2027-02-01',
+VALUES (50, 'CASTIGARE', DATE '2026-02-01',
         NULL, (SELECT MIN(id) FROM Plati), NULL);
 
 -- 21.3 CK (suma = 0)
 -- Eroare: ORA-02290: check constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.TRANZACTII_PUNCTE_SUMA_CK) violated
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (0, 'CASTIGARE', DATE '2027-02-01',
+VALUES (0, 'CASTIGARE', DATE '2026-02-01',
         (SELECT MIN(id) FROM Portofele_Puncte), (SELECT MIN(id) FROM Plati), NULL);
 
 -- 21.4.1 CK (tip_operatiune invalid, constrangerile active)
@@ -523,7 +536,7 @@ VALUES (0, 'CASTIGARE', DATE '2027-02-01',
 -- Eroare: ORA-02290: check constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.TRANZACTII_PUNCTE_TIP_REF_CK) violated
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (50, 'BONUS', DATE '2027-02-01',
+VALUES (50, 'BONUS', DATE '2026-02-01',
         (SELECT MIN(id) FROM Portofele_Puncte), (SELECT MIN(id) FROM Plati), NULL);
 
 -- 21.4.2 CK (tip_operatiune invalid, doar tip_operatiune_ck activ)
@@ -533,7 +546,7 @@ ALTER TABLE Tranzactii_Puncte DISABLE CONSTRAINT Tranzactii_Puncte_tip_ref_ck;
 -- Eroare: ORA-02290: check constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.TIP_OPERATIUNE_CK) violated
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (50, 'BONUS', DATE '2027-02-01',
+VALUES (50, 'BONUS', DATE '2026-02-01',
         (SELECT MIN(id) FROM Portofele_Puncte), (SELECT MIN(id) FROM Plati), NULL);
 
 ALTER TABLE Tranzactii_Puncte ENABLE CONSTRAINT Tranzactii_Puncte_tip_ref_ck;
@@ -542,14 +555,14 @@ ALTER TABLE Tranzactii_Puncte ENABLE CONSTRAINT Tranzactii_Puncte_tip_ref_ck;
 -- Eroare: ORA-02290: check constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.TRANZACTII_PUNCTE_TIP_REF_CK) violated
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (50, 'CASTIGARE', DATE '2027-02-01',
+VALUES (50, 'CASTIGARE', DATE '2026-02-01',
         (SELECT MIN(id) FROM Portofele_Puncte), NULL, NULL);
 
 -- 21.5.2 CK nivel de tabel (CASTIGARE cu plata si optiune)
 -- Eroare: ORA-02290: check constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.TRANZACTII_PUNCTE_TIP_REF_CK) violated
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (50, 'CASTIGARE', DATE '2027-02-01',
+VALUES (50, 'CASTIGARE', DATE '2026-02-01',
         (SELECT MIN(id) FROM Portofele_Puncte), (SELECT MIN(id) FROM Plati),
         (SELECT MIN(id) FROM Optiuni_Rascumparare));
 
@@ -557,14 +570,14 @@ VALUES (50, 'CASTIGARE', DATE '2027-02-01',
 -- Eroare: ORA-02290: check constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.TRANZACTII_PUNCTE_TIP_REF_CK) violated
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (-50, 'RASCUMPARARE', DATE '2027-02-01',
+VALUES (-50, 'RASCUMPARARE', DATE '2026-02-01',
         (SELECT MIN(id) FROM Portofele_Puncte), NULL, NULL);
 
 -- 21.5.4 CK nivel de tabel (RASCUMPARARE cu plata si optiune)
 -- Eroare: ORA-02290: check constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.TRANZACTII_PUNCTE_TIP_REF_CK) violated
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (-50, 'RASCUMPARARE', DATE '2027-02-01',
+VALUES (-50, 'RASCUMPARARE', DATE '2026-02-01',
         (SELECT MIN(id) FROM Portofele_Puncte), (SELECT MIN(id) FROM Plati),
         (SELECT MIN(id) FROM Optiuni_Rascumparare));
 
@@ -572,21 +585,21 @@ VALUES (-50, 'RASCUMPARARE', DATE '2027-02-01',
 -- Eroare: ORA-02291: integrity constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.PORTOFELE_PCT_T_P_FK) violated - parent key not found
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (50, 'CASTIGARE', DATE '2027-02-01',
+VALUES (50, 'CASTIGARE', DATE '2026-02-01',
         99999999, (SELECT MIN(id) FROM Plati), NULL);
 
 -- 21.6.2 FK la INSERT (plata inexistenta)
 -- Eroare: ORA-02291: integrity constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.PLATI_TRANZACTII_PUNCTE_FK) violated - parent key not found
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (50, 'CASTIGARE', DATE '2027-02-01',
+VALUES (50, 'CASTIGARE', DATE '2026-02-01',
         (SELECT MIN(id) FROM Portofele_Puncte), 99999999999, NULL);
 
 -- 21.6.3 FK la INSERT (optiune inexistenta)
 -- Eroare: ORA-02291: integrity constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.OPTIUNI_RAS_T_P_FK) violated - parent key not found
 INSERT INTO Tranzactii_Puncte
     (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-VALUES (-50, 'RASCUMPARARE', DATE '2027-02-01',
+VALUES (-50, 'RASCUMPARARE', DATE '2026-02-01',
         (SELECT MIN(id) FROM Portofele_Puncte), NULL, 9999999999);
 
 -- 21.6.4 FK la DELETE (portofel cu tranzactii)
@@ -598,6 +611,21 @@ WHERE id = (SELECT MIN(portofel_id) FROM Tranzactii_Puncte);
 -- Eroare: ORA-02292: integrity constraint (COSTIN_DANIEL_MIH_SCHEMA_P5DB1.OPTIUNI_RAS_T_P_FK) violated - child record found
 DELETE FROM Optiuni_Rascumparare
 WHERE id = (SELECT MIN(optiune_rascumparare_id) FROM Tranzactii_Puncte);
+
+-- 21.7.1 CK data la INSERT (tranzactie in viitor, trigger-ul trg_tranzactii_puncte_BRIU)
+-- 21.7.1: -- Eroare: ORA-20002: Data invalida: 09.12.2026 13:43:42 nu poate fi in viitor.
+INSERT INTO Tranzactii_Puncte
+    (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
+VALUES (50, 'CASTIGARE', SYSDATE + 1,
+        (SELECT MIN(id) FROM Portofele_Puncte), (SELECT MIN(id) FROM Plati), NULL);
+
+-- 21.7.2 CK data la UPDATE (mutarea unei tranzactii existente in viitor, acelasi trigger)
+-- 21.7.2: -- Eroare: ORA-20002: Data invalida: 07.01.2027 13:43:42 nu poate fi in viitor.
+UPDATE Tranzactii_Puncte
+SET data_tranzactie = SYSDATE + 30
+WHERE id = (SELECT MIN(id) FROM Tranzactii_Puncte);
+
+SELECT trigger_name, status FROM user_triggers WHERE trigger_name LIKE '%BRIU%';
 
 -- ============================================================
 -- #22 - Campanii_Referral
