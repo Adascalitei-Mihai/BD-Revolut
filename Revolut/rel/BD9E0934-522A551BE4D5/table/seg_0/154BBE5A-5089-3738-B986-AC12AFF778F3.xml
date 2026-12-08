@@ -19,6 +19,7 @@
 <dataTypePrecision>10</dataTypePrecision>
 <ownDataTypeParameters>,10,</ownDataTypeParameters>
 <autoIncrementColumn>true</autoIncrementColumn>
+<autoIncrementStartWith>3500</autoIncrementStartWith>
 <autoIncrementCycle>false</autoIncrementCycle>
 <autoIncrementGenerateTrigger>false</autoIncrementGenerateTrigger>
 </Column>
@@ -82,12 +83,6 @@
 <dataTypeScale>2</dataTypeScale>
 <ownDataTypeParameters>,10,2</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-<description>suma&gt;0</description>
-</rangeDef>
-</listOfRanges>
 </Column>
 <Column name="data_tranzactiei" id="92DAA671-18A5-182D-F718-834462C39817">
 <createdBy>mihaiadascalitei</createdBy>
@@ -142,8 +137,6 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="97871D5A-BEA3-1344-C2E2-F5A5525ED447"/>
-<colUsage columnID="66990EC8-3161-02C6-FE1F-3BFF7BCC0BF4"/>
-<colUsage columnID="39C4FC7B-E42A-9C28-7A58-C9E5893E6FE4"/>
 </indexColumnUsage>
 </ind_PK_UK>
 <ind_PK_UK id="E17CEBFB-C6F9-7C7D-2589-AFB13A8D8B0A" name="Abonamente_Istoric_PA_fk">

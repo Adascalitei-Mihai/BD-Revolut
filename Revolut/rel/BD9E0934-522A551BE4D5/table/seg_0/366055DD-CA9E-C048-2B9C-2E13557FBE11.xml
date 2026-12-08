@@ -19,6 +19,7 @@
 <dataTypePrecision>9</dataTypePrecision>
 <ownDataTypeParameters>,9,</ownDataTypeParameters>
 <autoIncrementColumn>true</autoIncrementColumn>
+<autoIncrementStartWith>4000</autoIncrementStartWith>
 <autoIncrementCycle>false</autoIncrementCycle>
 <autoIncrementGenerateTrigger>false</autoIncrementGenerateTrigger>
 </Column>
@@ -32,14 +33,11 @@
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>15</dataTypePrecision>
 <dataTypeScale>6</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="rata_schimb &gt; 0"/>
+</checkConstraint>
 <ownDataTypeParameters>,15,6</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-<description>rata_schimb&gt;0</description>
-</rangeDef>
-</listOfRanges>
 </Column>
 <Column name="data_actualizare" id="F20E6164-C501-BB9E-34CF-24DC3724FBFD">
 <createdBy>mihaiadascalitei</createdBy>
@@ -96,7 +94,6 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="062CAA21-319C-60F7-8A10-4DD3BFFBFFC9"/>
-<colUsage columnID="BAF86DBB-9C9B-1081-29A0-FD06B7CBCC42"/>
 </indexColumnUsage>
 </ind_PK_UK>
 <ind_PK_UK id="FB69A80C-11D6-8688-4CC0-A40163E70AC2" name="Valute_Rate_C_Dest_fk">

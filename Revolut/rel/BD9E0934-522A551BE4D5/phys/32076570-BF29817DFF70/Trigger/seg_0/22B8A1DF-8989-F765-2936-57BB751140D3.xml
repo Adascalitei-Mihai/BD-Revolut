@@ -5,10 +5,10 @@
 <ownerDesignName>Revolut</ownerDesignName>
 <actions>INSERT, UPDATE</actions>
 <body><![CDATA[BEGIN
-  IF( :new.data_tranzactie > SYSDATE )
+  IF( :new.data_tranzactiei > SYSDATE )
   THEN
     RAISE_APPLICATION_ERROR( -20001,
-      'Data invalida: ' || TO_CHAR( :new.data_tranzactie, 'DD.MM.YYYY HH24:MI:SS' ) || ' nu poate fi mai mare decat data curenta.' );
+      'Data invalida: ' || TO_CHAR( :new.data_tranzactiei, 'DD.MM.YYYY HH24:MI:SS' ) || ' nu poate fi mai mare decat data curenta.' );
   END IF;
 END;]]></body>
 <triggerTime>BEFORE</triggerTime>
