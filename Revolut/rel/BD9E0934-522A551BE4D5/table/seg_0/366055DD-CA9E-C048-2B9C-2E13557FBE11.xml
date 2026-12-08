@@ -21,7 +21,6 @@
 <autoIncrementColumn>true</autoIncrementColumn>
 <autoIncrementStartWith>4000</autoIncrementStartWith>
 <autoIncrementCycle>false</autoIncrementCycle>
-<autoIncrementGenerateTrigger>false</autoIncrementGenerateTrigger>
 </Column>
 <Column name="rata_schimb" id="FE40E5B1-9F24-7B09-579D-B08E7034E0FB">
 <createdBy>mihaiadascalitei</createdBy>

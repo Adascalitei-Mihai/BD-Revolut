@@ -21,7 +21,6 @@
 <autoIncrementColumn>true</autoIncrementColumn>
 <autoIncrementStartWith>3500</autoIncrementStartWith>
 <autoIncrementCycle>false</autoIncrementCycle>
-<autoIncrementGenerateTrigger>false</autoIncrementGenerateTrigger>
 </Column>
 <Column name="client_id" id="C4BF985F-5F4C-5F2E-D421-1A03917BB227">
 <createdBy>mihaiadascalitei</createdBy>
