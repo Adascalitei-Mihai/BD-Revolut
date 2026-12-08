@@ -20,6 +20,7 @@
 <ownDataTypeParameters>,3,</ownDataTypeParameters>
 <autoIncrementColumn>true</autoIncrementColumn>
 <identityColumn>true</identityColumn>
+<autoIncrementStartWith>400</autoIncrementStartWith>
 <autoIncrementCycle>false</autoIncrementCycle>
 <autoIncrementGenerateTrigger>false</autoIncrementGenerateTrigger>
 </Column>
