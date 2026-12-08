@@ -1426,3 +1426,353 @@ BEGIN
 END;
 /
 */
+-- 5.1 PK (id duplicat)
+-- Eroare: ORA-00001: unique constraint (ISTORIC_DOBANZI_PKV2) violated
+INSERT INTO rate_conversie (id, rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+VALUES (
+    (SELECT MIN(id) FROM rate_conversie),
+    4.980000, DATE '2026-12-01',
+    (SELECT Id FROM Valute WHERE Cod = 'EUR'),
+    (SELECT Id FROM Valute WHERE Cod = 'RON')
+);
+
+-- 5.2.1 NN (rata_schimb nula)
+-- Eroare: ORA-01400: cannot insert NULL into (RATE_CONVERSIE.RATA_SCHIMB)
+INSERT INTO rate_conversie (rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+VALUES (
+    NULL, DATE '2026-12-01',
+    (SELECT Id FROM Valute WHERE Cod = 'EUR'),
+    (SELECT Id FROM Valute WHERE Cod = 'RON')
+);
+
+-- 5.2.2 NN (data_actualizare nula)
+-- Eroare: ORA-01400: cannot insert NULL into (RATE_CONVERSIE.DATA_ACTUALIZARE)
+INSERT INTO rate_conversie (rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+VALUES (
+    4.980000, NULL,
+    (SELECT Id FROM Valute WHERE Cod = 'EUR'),
+    (SELECT Id FROM Valute WHERE Cod = 'RON')
+);
+
+-- 5.2.3 NN (valuta_sursa_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (RATE_CONVERSIE.VALUTA_SURSA_ID)
+INSERT INTO rate_conversie (rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+VALUES (
+    4.980000, DATE '2026-12-01',
+    NULL,
+    (SELECT Id FROM Valute WHERE Cod = 'RON')
+);
+
+-- 5.2.4 NN (valuta_destinatie_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (RATE_CONVERSIE.VALUTA_DESTINATIE_ID)
+INSERT INTO rate_conversie (rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+VALUES (
+    4.980000, DATE '2026-12-01',
+    (SELECT Id FROM Valute WHERE Cod = 'EUR'),
+    NULL
+);
+
+-- 5.3 CK (rata_schimb = 0)
+-- Eroare: ORA-02290: check constraint violated (CHECK (rata_schimb > 0))
+INSERT INTO rate_conversie (rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+VALUES (
+    0, DATE '2026-12-01',
+    (SELECT Id FROM Valute WHERE Cod = 'EUR'),
+    (SELECT Id FROM Valute WHERE Cod = 'RON')
+);
+
+-- 5.4.1 CK date la INSERT (data_actualizare in viitor, trigger trg_rate_conversie_BRIU)
+-- Eroare: ORA-20001: Data invalida: ... nu poate fi mai mare decat data curenta.
+INSERT INTO rate_conversie (rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+VALUES (
+    4.980000, SYSDATE + 1,
+    (SELECT Id FROM Valute WHERE Cod = 'EUR'),
+    (SELECT Id FROM Valute WHERE Cod = 'RON')
+);
+
+-- 5.4.2 CK date la UPDATE (mutarea unei rate existente in viitor, acelasi trigger)
+-- Eroare: ORA-20001: Data invalida: ... nu poate fi mai mare decat data curenta.
+UPDATE rate_conversie
+SET data_actualizare = SYSDATE + 30
+WHERE id = (SELECT MIN(id) FROM rate_conversie);
+
+-- 5.5.1 FK la INSERT (valuta_sursa_id inexistenta)
+-- Eroare: ORA-02291: integrity constraint (VALUTE_RATE_CONVERSIE_SURSA_FK) violated - parent key not found
+INSERT INTO rate_conversie (rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+VALUES (
+    4.980000, DATE '2026-12-01',
+    999,
+    (SELECT Id FROM Valute WHERE Cod = 'RON')
+);
+
+-- 5.5.2 FK la INSERT (valuta_destinatie_id inexistenta)
+-- Eroare: ORA-02291: integrity constraint (VALUTE_RATE_C_DEST_FK) violated - parent key not found
+INSERT INTO rate_conversie (rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+VALUES (
+    4.980000, DATE '2026-12-01',
+    (SELECT Id FROM Valute WHERE Cod = 'EUR'),
+    999
+);
+
+-- 5.5.3 FK la DELETE (valuta EUR referita in rate_conversie)
+-- Eroare: ORA-02292: integrity constraint (VALUTE_RATE_CONVERSIE_SURSA_FK) violated - child record found
+DELETE FROM Valute
+WHERE Cod = 'EUR';
+
+-- 7.1 PK (id duplicat)
+-- Eroare: ORA-00001: unique constraint (ISTORIC_PLATI_ABONAMENTE_PK) violated
+INSERT INTO istoric_plati_abonamente (id, client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM istoric_plati_abonamente),
+    (SELECT MIN(id) FROM Clienti),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Abonamente),
+    0, DATE '2026-12-01', 'SUCCES', NULL
+);
+
+-- 7.2.1 NN (client_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_PLATI_ABONAMENTE.CLIENT_ID)
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    NULL,
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Abonamente),
+    0, DATE '2026-12-01', 'SUCCES', NULL
+);
+
+-- 7.2.2 NN (cont_RON_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_PLATI_ABONAMENTE.CONT_RON_ID)
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Clienti),
+    NULL,
+    (SELECT MIN(id) FROM Abonamente),
+    0, DATE '2026-12-01', 'SUCCES', NULL
+);
+
+-- 7.2.3 NN (abonament_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_PLATI_ABONAMENTE.ABONAMENT_ID)
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Clienti),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    NULL,
+    0, DATE '2026-12-01', 'SUCCES', NULL
+);
+
+-- 7.2.4 NN (suma nula)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_PLATI_ABONAMENTE.SUMA)
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Clienti),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Abonamente),
+    NULL, DATE '2026-12-01', 'SUCCES', NULL
+);
+
+-- 7.2.5 NN (data_tranzactiei nula)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_PLATI_ABONAMENTE.DATA_TRANZACTIEI)
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Clienti),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Abonamente),
+    0, NULL, 'SUCCES', NULL
+);
+
+-- 7.2.6 NN (status nul)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_PLATI_ABONAMENTE.STATUS)
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Clienti),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Abonamente),
+    0, DATE '2026-12-01', NULL, NULL
+);
+
+-- 7.3.1 CK (suma negativa)
+-- Eroare: ORA-02290: check constraint violated (CHECK (suma >= 0))
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Clienti),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Abonamente),
+    -10, DATE '2026-12-01', 'SUCCES', NULL
+);
+
+-- 7.3.2 CK (status invalid)
+-- Eroare: ORA-02290: check constraint violated (CHECK (status IN ('FAILED', 'PENDING', 'SUCCES')))
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Clienti),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Abonamente),
+    0, DATE '2026-12-01', 'ANULATA', NULL
+);
+
+-- 7.4.1 CK date la INSERT (data_tranzactiei in viitor, trigger trg_istoric_plati_abonamente_BRIU)
+-- Eroare: ORA-20001: Data invalida: ... nu poate fi mai mare decat data curenta.
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Clienti),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Abonamente),
+    0, SYSDATE + 1, 'SUCCES', NULL
+);
+
+-- 7.4.2 CK date la UPDATE (mutarea unei plati existente in viitor, acelasi trigger)
+-- Eroare: ORA-20001: Data invalida: ... nu poate fi mai mare decat data curenta.
+UPDATE istoric_plati_abonamente
+SET data_tranzactiei = SYSDATE + 30
+WHERE id = (SELECT MIN(id) FROM istoric_plati_abonamente);
+
+-- 7.5.1 FK la INSERT (client_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CLIENTI_ISTORIC_P_A_FK) violated - parent key not found
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    99999999,
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Abonamente),
+    0, DATE '2026-12-01', 'SUCCES', NULL
+);
+
+-- 7.5.2 FK la INSERT (cont_RON_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CONTURI_CURENTE_I_P_A_FK) violated - parent key not found
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Clienti),
+    999999999,
+    (SELECT MIN(id) FROM Abonamente),
+    0, DATE '2026-12-01', 'SUCCES', NULL
+);
+
+-- 7.5.3 FK la INSERT (abonament_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (ABONAMENTE_ISTORIC_PA_FK) violated - parent key not found
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM Clienti),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    999,
+    0, DATE '2026-12-01', 'SUCCES', NULL
+);
+
+-- 7.5.4 FK la DELETE (abonament Metal referit in istoric_plati_abonamente)
+-- Eroare: ORA-02292: integrity constraint (ABONAMENTE_ISTORIC_PA_FK) violated - child record found
+DELETE FROM Abonamente
+WHERE denumire = 'Metal';
+
+-- 18.1 PK (id duplicat)
+-- Eroare: ORA-00001: unique constraint (ISTORIC_DOBANZI_PK) violated
+INSERT INTO istoric_dobanzi (id, cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    (SELECT MIN(id) FROM istoric_dobanzi),
+    (SELECT MIN(id) FROM Conturi_Economii),
+    1000, 0.000050, 0.05, 'SUCCES', DATE '2026-12-01'
+);
+
+-- 18.2.1 NN (cont_economii_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_DOBANZI.CONT_ECONOMII_ID)
+INSERT INTO istoric_dobanzi (cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    NULL,
+    1000, 0.000050, 0.05, 'SUCCES', DATE '2026-12-01'
+);
+
+-- 18.2.2 NN (sold_initial nul)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_DOBANZI.SOLD_INITIAL)
+INSERT INTO istoric_dobanzi (cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Economii),
+    NULL, 0.000050, 0.05, 'SUCCES', DATE '2026-12-01'
+);
+
+-- 18.2.3 NN (rata_dobanda_zilnica nula)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_DOBANZI.RATA_DOBANDA_ZILNICA)
+INSERT INTO istoric_dobanzi (cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Economii),
+    1000, NULL, 0.05, 'SUCCES', DATE '2026-12-01'
+);
+
+-- 18.2.4 NN (suma_generata nula)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_DOBANZI.SUMA_GENERATA)
+INSERT INTO istoric_dobanzi (cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Economii),
+    1000, 0.000050, NULL, 'SUCCES', DATE '2026-12-01'
+);
+
+-- 18.2.5 NN (status nul)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_DOBANZI.STATUS)
+INSERT INTO istoric_dobanzi (cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Economii),
+    1000, 0.000050, 0.05, NULL, DATE '2026-12-01'
+);
+
+-- 18.2.6 NN (data_acordare nula)
+-- Eroare: ORA-01400: cannot insert NULL into (ISTORIC_DOBANZI.DATA_ACORDARE)
+INSERT INTO istoric_dobanzi (cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Economii),
+    1000, 0.000050, 0.05, 'SUCCES', NULL
+);
+
+-- 18.3.1 CK (sold_initial negativ)
+-- Eroare: ORA-02290: check constraint (ISTORIC_DOBANZI_SOLD_CK) violated
+INSERT INTO istoric_dobanzi (cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Economii),
+    -500, 0.000050, 0.05, 'SUCCES', DATE '2026-12-01'
+);
+
+-- 18.3.2 CK (rata_dobanda_zilnica negativa)
+-- Eroare: ORA-02290: check constraint violated (CHECK (rata_dobanda_zilnica >= 0))
+INSERT INTO istoric_dobanzi (cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Economii),
+    1000, -0.000050, 0.05, 'SUCCES', DATE '2026-12-01'
+);
+
+-- 18.3.3 CK (suma_generata negativa)
+-- Eroare: ORA-02290: check constraint violated (CHECK (suma_generata >= 0))
+INSERT INTO istoric_dobanzi (cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Economii),
+    1000, 0.000050, -0.05, 'SUCCES', DATE '2026-12-01'
+);
+
+-- 18.3.4 CK (status invalid)
+-- Eroare: ORA-02290: check constraint violated (CHECK (status IN ('FAILED', 'PENDING', 'SUCCES')))
+INSERT INTO istoric_dobanzi (cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Economii),
+    1000, 0.000050, 0.05, 'ANULATA', DATE '2026-12-01'
+);
+
+-- 18.4.1 CK date la INSERT (data_acordare in viitor, trigger Trg9)
+-- Eroare: ORA-20001: Data invalida: ... nu poate fi mai mare decat data curenta.
+INSERT INTO istoric_dobanzi (cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    (SELECT MIN(id) FROM Conturi_Economii),
+    1000, 0.000050, 0.05, 'SUCCES', SYSDATE + 1
+);
+
+-- 18.4.2 CK date la UPDATE (mutarea unei dobanzi existente in viitor, acelasi trigger)
+-- Eroare: ORA-20001: Data invalida: ... nu poate fi mai mare decat data curenta.
+UPDATE istoric_dobanzi
+SET data_acordare = SYSDATE + 30
+WHERE id = (SELECT MIN(id) FROM istoric_dobanzi);
+
+-- 18.5.1 FK la INSERT (cont_economii_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (CONTURI_ECONOMII_I_D_FK) violated - parent key not found
+INSERT INTO istoric_dobanzi (cont_economii_id, sold_initial, rata_dobanda_zilnica, suma_generata, status, data_acordare)
+VALUES (
+    999999999,
+    1000, 0.000050, 0.05, 'SUCCES', DATE '2026-12-01'
+);
+
+-- 18.5.2 FK la DELETE (cont de economii referit in istoric_dobanzi)
+-- Eroare: ORA-02292: integrity constraint (CONTURI_ECONOMII_I_D_FK) violated - child record found
+DELETE FROM Conturi_Economii
+WHERE id = (SELECT MIN(cont_economii_id) FROM istoric_dobanzi);
