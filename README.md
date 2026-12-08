@@ -8,7 +8,7 @@
 | **Nume**                       | **Grupă** | **Email**                                    |                                                                    Task-uri                                                                     |
 |:-------------------------------|:---------:|:---------------------------------------------|:-----------------------------------------------------------------------------------------------------------------------------------------------:|
 | **Adăscăliței Cristian-Mihai** |   1307A   | cristian-mihai.adascalitei@student.tuiasi.ro |[Abonamente](#1-Abonamente) + [Plati](#11-Plati) & Design|
-| **Brumă Cristian**             |   1306B   | cristian.bruma3@student.tuiasi.ro            |[Carduri](#9-Carduri) + [Tipuri carduri](#7-Tipuri_Carduri) + [Posibilitati carduri](#8-Posibilitati_Carduri_NM)|
+| **Brumă Cristian**             |   1306B   | cristian.bruma3@student.tuiasi.ro            |[Tipuri carduri](#7-tipuri_carduri) + [Posibilitati carduri](#8-posibilitati_carduri_nm) + [Carduri](#9-carduri)|
 | **Enache Teodora-Iasmina**     |   1309B   | teodora-iasmina.enache@student.tuiasi.ro     |[Conturi curente](#6-Conturi_Curente) + [Conturi de economii](#16-Conturi_Economii)|
 | **Ferariu Ioan-Andrei**        |   1306A   | ioan-andrei.ferariu@student.tuiasi.ro        |[Clienti](#2-clienti) + [Clienti Informatii](#3-clienti_informatii) + [Recompense_referral](#23-recompense_referral_nm)|
 | **Marinkaș Ioana-Alexandra**   |   1307A   | ioana-alexandra.marinkas@student.tuiasi.ro   |[Transferuri Externe](#13-transferuri_externe) + [Valute](#4-valute)|
@@ -144,43 +144,51 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 ### 7. Tipuri_Carduri
 
-> Definește formele pe care le pot lua cardurile.
+> Nomenclatorul formelor pe care le poate lua un card: fizic (`Standard`, `Plus`, `Metal`) sau virtual (`Virtual`, `Virtual unic` – de unică folosință). Tipul cardului limitează valoarea maximă a unei singure plăți.
 
-| **Câmp**          |   **Tip Date** | **Constrângeri**                       | **Notă / Motivație**             |
-|:------------------|---------------:|:---------------------------------------|:---------------------------------|
-| id                |     NUMERIC(1) | PRIMARY KEY, AUTO_INCREMENT            |                                  |
-| denumire          |    VARCHAR(20) | NOT NULL, UNIQUE                       |                                  |
-| limita_tranzactie | NUMERIC(10, 2) | NOT NULL, CHECK(limita_tranzactie > 0) | în RON, pentru o singură plată   |
+| **Câmp**          |   **Tip Date** | **Constrângeri**                                | **Notă / Motivație**                                      |
+|:------------------|---------------:|:------------------------------------------------|:----------------------------------------------------------|
+| id                |     NUMERIC(3) | PRIMARY KEY, AUTO_INCREMENT(start: 700, pas: 1) | numerotarea pornește de la 700 (100 × #7), deci 3 cifre   |
+| denumire          |    VARCHAR(20) | NOT NULL, UNIQUE                                | ex: `Standard`, `Metal`, `Virtual unic`                   |
+| limita_tranzactie | NUMERIC(10, 2) | NOT NULL, CHECK(limita_tranzactie > 0)          | în RON, pentru o singură plată                            |
+
+- Un tip de card poate fi folosit de zero, unul sau mai multe `Carduri` și apare în `Posibilitati_Carduri_NM` pentru fiecare abonament care îl permite.
 
 ### 8. Posibilitati_Carduri_NM
 
-> Aceasta este tabela de legătură care rezolvă logica de retrogradare și limitare.
+> Tabela de legătură N:M dintre `Abonamente` și `Tipuri_Carduri`, care rezolvă logica de limitare și retrogradare: pentru fiecare abonament spune ce tipuri de card sunt permise și câte carduri utilizabile din fiecare tip poate avea un client. Dacă perechea lipsește, tipul nu este permis (ex: un client `Standard` nu poate avea card `Metal`).
 
-| **Câmp**            | **Tip Date** | **Constrângeri**                                                  | **Notă / Motivație**                  |
-|:--------------------|-------------:|:------------------------------------------------------------------|:--------------------------------------|
-| abonament_id        |   NUMERIC(1) | NOT NULL, FOREIGN KEY REFERENCES Abonamente(id)                   |                                       |
-| tip_card_id         |   NUMERIC(1) | NOT NULL, FOREIGN KEY REFERENCES Tipuri_Carduri(id)               |                                       |
-| max_carduri_permise |   NUMERIC(2) | NOT NULL, CHECK(max_carduri_permise BETWEEN 1 AND 20)             | max 20 pentru cel mai scump abonament |
+| **Câmp**            | **Tip Date** | **Constrângeri**                                      | **Notă / Motivație**                                   |
+|:--------------------|-------------:|:------------------------------------------------------|:-------------------------------------------------------|
+| abonament_id        |   NUMERIC(3) | NOT NULL, FOREIGN KEY REFERENCES Abonamente(id)       | același tip ca `Abonamente.id`, care pornește de la 100 |
+| tip_card_id         |   NUMERIC(3) | NOT NULL, FOREIGN KEY REFERENCES Tipuri_Carduri(id)   | același tip ca `Tipuri_Carduri.id`                     |
+| max_carduri_permise |   NUMERIC(2) | NOT NULL, CHECK(max_carduri_permise BETWEEN 1 AND 20) | max 20 pentru cel mai scump abonament                  |
 
 > **Constrângere la nivel de tabel:** `PRIMARY KEY (abonament_id, tip_card_id)` – un abonament are o singură limită pentru fiecare tip de card
 
+- Relațiile cu `Abonamente` și `Tipuri_Carduri` sunt identificatoare: cele două chei străine formează împreună cheia primară.
+- La limită se numără doar cardurile utilizabile (`ACTIVE` și neexpirate). La retrogradarea abonamentului, cardurile de tipuri nepermise și cele peste limită trec pe `INACTIVE`. Regula se verifică cu interogarea `#9 - Carduri (2)` din `Scripts/view.sql`.
+
 ### 9. Carduri
 
-> Tabelul care stochează datele sensibile și starea cardului. Ele sunt direct atașate unui `Cont_Curent`.
+> Datele de identificare și starea fiecărui card. Un card este atașat unui singur cont curent (`Conturi_Curente`), iar plățile cu el se fac în valuta acelui cont.
 
-| **Câmp**      | **Tip Date** | **Constrângeri**                                                | **Notă / Motivație**                                          |
-|:--------------|-------------:|:----------------------------------------------------------------|:--------------------------------------------------------------|
-| id            |  NUMERIC(10) | PRIMARY KEY, AUTO_INCREMENT                                     | 7*10<sup>7</sup> utilizatori globali * 20 carduri max         |
-| cont_id       |   NUMERIC(9) | NOT NULL, FOREIGN KEY REFERENCES Conturi_Curente(id)            |                                                               |
-| tip_card_id   |   NUMERIC(1) | NOT NULL, FOREIGN KEY REFERENCES Tipuri_Carduri(id)             |                                                               |
-| numar_card    |     CHAR(16) | NOT NULL, UNIQUE, CHECK(REGEXP_LIKE(numar_card, '^[0-9]{16}$')) | exact 16 cifre; text, nu facem calcule pe el                  |
-| data_expirare |         DATE | NOT NULL                                                        | vezi constrângerea la nivel de tabel                          |
-| cvv           |      CHAR(3) | NOT NULL, CHECK(REGEXP_LIKE(cvv, '^[0-9]{3}$'))                 | exact 3 cifre; text ca să păstrăm zerourile din față (`047`)  |
-| pin           |      CHAR(4) | NOT NULL, CHECK(REGEXP_LIKE(pin, '^[0-9]{4}$'))                 | exact 4 cifre; text ca să păstrăm zerourile din față (`0815`) |
-| status        |   VARCHAR(8) | NOT NULL, DEFAULT 'ACTIVE', CHECK(status IN ('ACTIVE', 'INACTIVE')) | `ACTIVE` \ `INACTIVE`                                     |
-| data_emitere  |         DATE | NOT NULL, DEFAULT SYSDATE                                       |                                                               |
+| **Câmp**      | **Tip Date** | **Constrângeri**                                                    | **Notă / Motivație**                                                                  |
+|:--------------|-------------:|:--------------------------------------------------------------------|:--------------------------------------------------------------------------------------|
+| id            |  NUMERIC(10) | PRIMARY KEY, AUTO_INCREMENT(start: 900, pas: 1)                     | 7*10<sup>7</sup> utilizatori globali * 20 carduri max; pornește de la 900 (100 × #9) |
+| cont_id       |   NUMERIC(9) | NOT NULL, FOREIGN KEY REFERENCES Conturi_Curente(id)                | contul curent de care este atașat cardul                                              |
+| tip_card_id   |   NUMERIC(3) | NOT NULL, FOREIGN KEY REFERENCES Tipuri_Carduri(id)                 | același tip ca `Tipuri_Carduri.id`                                                    |
+| numar_card    |     CHAR(16) | NOT NULL, UNIQUE, CHECK(REGEXP_LIKE(numar_card, '^[0-9]{16}$'))     | exact 16 cifre; text, nu facem calcule pe el                                          |
+| data_expirare |         DATE | NOT NULL                                                            | pe card apare doar luna (`MM/YY`), așa că salvăm ultima zi a lunii                    |
+| cvv           |      CHAR(3) | NOT NULL, CHECK(REGEXP_LIKE(cvv, '^[0-9]{3}$'))                     | exact 3 cifre; text ca să păstrăm zerourile din față (`047`)                          |
+| pin           |      CHAR(4) | NOT NULL, CHECK(REGEXP_LIKE(pin, '^[0-9]{4}$'))                     | exact 4 cifre; text ca să păstrăm zerourile din față (`0815`)                         |
+| status        |   VARCHAR(8) | NOT NULL, DEFAULT 'ACTIVE', CHECK(status IN ('ACTIVE', 'INACTIVE')) | `INACTIVE` = card dezactivat (ex: după retrogradarea abonamentului)                   |
+| data_emitere  |         DATE | NOT NULL, DEFAULT SYSDATE                                           | nu poate fi în viitor; verificat prin trigger-ul `trg_carduri_BRIU`                   |
 
-> **Constrângere la nivel de tabel:** `CHECK (data_expirare > data_emitere)` – cardul nu poate expira înainte să fie emis (compară două coloane, deci nu poate fi constrângere de coloană)
+> **Constrângere la nivel de tabel:** `CHECK (data_expirare > data_emitere)` (`Carduri_expirare_CK`) – cardul nu poate expira înainte să fie emis (compară două coloane, deci nu poate fi constrângere de coloană)
+
+- Un cont curent poate avea zero, unul sau mai multe carduri; fiecare card are exact un cont și un tip.
+- `Plati` referă cardul prin `card_id`, deci un card folosit la o plată nu mai poate fi șters, doar dezactivat.
 
 ### 10. Depozite
 

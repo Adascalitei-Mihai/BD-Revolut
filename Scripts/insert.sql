@@ -52,6 +52,190 @@ VALUES (
     0, 'INACTIVE', DATE '2026-11-01'
 );
 
+-- #7 - Tipuri_Carduri
+-- (nu depinde de alte tabele; id-urile pornesc de la 700: Standard = 700, Plus = 701, ...)
+-- limita_tranzactie = valoarea maxima a unei singure plati, in RON
+
+INSERT INTO Tipuri_Carduri (denumire, limita_tranzactie) VALUES ('Standard', 10000);
+INSERT INTO Tipuri_Carduri (denumire, limita_tranzactie) VALUES ('Plus', 20000);
+INSERT INTO Tipuri_Carduri (denumire, limita_tranzactie) VALUES ('Metal', 50000);
+INSERT INTO Tipuri_Carduri (denumire, limita_tranzactie) VALUES ('Virtual', 5000);
+INSERT INTO Tipuri_Carduri (denumire, limita_tranzactie) VALUES ('Virtual unic', 2000);
+
+-- #8 - Posibilitati_Carduri_NM
+-- (depinde de #1 Abonamente si #7 Tipuri_Carduri)
+-- o pereche (abonament, tip de card) care lipseste inseamna ca tipul nu e permis pentru acel abonament;
+-- abonamentele mai scumpe permit tot ce permit cele ieftine, cu limite cel putin la fel de mari
+
+-- 8.1 Standard: un card fizic Standard si cel mult 3 carduri virtuale
+
+INSERT INTO Posibilitati_Carduri_NM (abonament_id, tip_card_id, max_carduri_permise)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Standard'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Standard'),
+    1
+);
+
+INSERT INTO Posibilitati_Carduri_NM (abonament_id, tip_card_id, max_carduri_permise)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Standard'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Virtual'),
+    3
+);
+
+-- 8.2 Plus: apar cardul Plus si cardurile virtuale de unica folosinta
+
+INSERT INTO Posibilitati_Carduri_NM (abonament_id, tip_card_id, max_carduri_permise)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Plus'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Standard'),
+    2
+);
+
+INSERT INTO Posibilitati_Carduri_NM (abonament_id, tip_card_id, max_carduri_permise)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Plus'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Plus'),
+    1
+);
+
+INSERT INTO Posibilitati_Carduri_NM (abonament_id, tip_card_id, max_carduri_permise)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Plus'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Virtual'),
+    5
+);
+
+INSERT INTO Posibilitati_Carduri_NM (abonament_id, tip_card_id, max_carduri_permise)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Plus'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Virtual unic'),
+    5
+);
+
+-- 8.3 Metal: toate tipurile; cardul Plus ramane valabil dupa upgrade, maxim 20 de carduri virtuale
+
+INSERT INTO Posibilitati_Carduri_NM (abonament_id, tip_card_id, max_carduri_permise)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Metal'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Standard'),
+    3
+);
+
+INSERT INTO Posibilitati_Carduri_NM (abonament_id, tip_card_id, max_carduri_permise)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Metal'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Plus'),
+    2
+);
+
+INSERT INTO Posibilitati_Carduri_NM (abonament_id, tip_card_id, max_carduri_permise)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Metal'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Metal'),
+    1
+);
+
+INSERT INTO Posibilitati_Carduri_NM (abonament_id, tip_card_id, max_carduri_permise)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Metal'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Virtual'),
+    20
+);
+
+INSERT INTO Posibilitati_Carduri_NM (abonament_id, tip_card_id, max_carduri_permise)
+VALUES (
+    (SELECT id FROM Abonamente WHERE denumire = 'Metal'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Virtual unic'),
+    20
+);
+
+-- #9 - Carduri
+-- (depinde de #6 Conturi_Curente si #7 Tipuri_Carduri; contul e gasit dupa client + valuta)
+-- id-urile pornesc de la 900, in ordinea inserarii: 9.1 = 900, 9.2 = 901 (folosit in constraints.sql #11), ...
+-- Cardurile 4111..., 5200..., 4539... si 4916... sunt cele cautate de platile din #11 Plati.
+-- Datele respecta limitele oricarui abonament (se numara doar cardurile active si neexpirate):
+-- fiecare client are un singur card Standard utilizabil (9.3 e expirat) si cel mult doua virtuale,
+-- iar cardul Plus (9.4) si cel de pe contul GBP (9.7) sunt inactive.
+
+-- 9.1 card fizic Standard pe contul in RON al lui Popescu Andrei; PIN 0815 (platile 11.1 - 11.3)
+
+INSERT INTO Carduri (cont_id, tip_card_id, numar_card, data_expirare, cvv, pin, status, data_emitere)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Standard'),
+    '4111222233334444', DATE '2031-10-31', '529', '0815', 'ACTIVE', DATE '2026-10-01'
+);
+
+-- 9.2 card virtual pe contul in EUR al lui Popescu Andrei, pentru plati online; CVV 047 (plata 11.4)
+
+INSERT INTO Carduri (cont_id, tip_card_id, numar_card, data_expirare, cvv, pin, status, data_emitere)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'EUR'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Virtual'),
+    '5200111122223333', DATE '2028-12-31', '047', '3091', 'ACTIVE', DATE '2026-10-02'
+);
+
+-- 9.3 card Standard vechi al Mariei Ionescu, expirat la 31.05.2025, dar nedezactivat (plata 11.5 -> 'Card expirat')
+
+INSERT INTO Carduri (cont_id, tip_card_id, numar_card, data_expirare, cvv, pin, status, data_emitere)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'RON'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Standard'),
+    '4539111122223333', DATE '2025-05-31', '312', '7364', 'ACTIVE', DATE '2021-05-20'
+);
+
+-- 9.4 card Plus pe contul in EUR al Mariei Ionescu, dezactivat la retrogradarea abonamentului (plata 11.6 -> 'Card inactiv')
+
+INSERT INTO Carduri (cont_id, tip_card_id, numar_card, data_expirare, cvv, pin, status, data_emitere)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'EUR'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Plus'),
+    '4916111122223333', DATE '2028-09-30', '704', '1593', 'INACTIVE', DATE '2026-10-04'
+);
+
+-- 9.5 cardul Standard nou al Mariei Ionescu, emis la deschiderea contului in RON
+
+INSERT INTO Carduri (cont_id, tip_card_id, numar_card, data_expirare, cvv, pin, status, data_emitere)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'RON'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Standard'),
+    '4532015112830366', DATE '2031-10-31', '206', '4827', 'ACTIVE', DATE '2026-10-04'
+);
+
+-- 9.6 al doilea card virtual al lui Popescu Andrei, pe contul in RON;
+--     status si data_emitere lipsesc, deci primesc valorile implicite 'ACTIVE' si SYSDATE
+
+INSERT INTO Carduri (cont_id, tip_card_id, numar_card, data_expirare, cvv, pin)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Virtual'),
+    '5425233430109903', DATE '2029-11-30', '881', '6150'
+);
+
+-- 9.7 card virtual pe contul in GBP al Mariei Ionescu; contul e inactiv, deci si cardul e inactiv
+
+INSERT INTO Carduri (cont_id, tip_card_id, numar_card, data_expirare, cvv, pin, status, data_emitere)
+VALUES (
+    (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
+     WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
+       AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'GBP'),
+    (SELECT id FROM Tipuri_Carduri WHERE denumire = 'Virtual'),
+    '4000056655665556', DATE '2029-10-31', '418', '2740', 'INACTIVE', DATE '2026-11-01'
+);
+
 -- #10 - Depozite
 -- (depozitele intra in conturile curente ale clientilor; contul e gasit dupa client + valuta,
 --  deci depinde de inserarile din #2 Clienti, #4 Valute si #6 Conturi_Curente)

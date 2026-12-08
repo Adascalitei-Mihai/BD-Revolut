@@ -20,6 +20,7 @@
 <ownDataTypeParameters>,10,</ownDataTypeParameters>
 <autoIncrementColumn>true</autoIncrementColumn>
 <identityColumn>true</identityColumn>
+<autoIncrementStartWith>900</autoIncrementStartWith>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 <Column name="cont_id" id="83BA540A-0435-29D1-FC71-5EA02A746814">
@@ -31,7 +32,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>9</dataTypePrecision>
-<ownDataTypeParameters>,9,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -46,8 +47,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -127,6 +128,7 @@
 <checkConstraint>
 <implementationDef dbType="Generic Constraint" definition="status IN (&apos;ACTIVE&apos;, &apos;INACTIVE&apos;)"/>
 </checkConstraint>
+<defaultValue>&apos;ACTIVE&apos;</defaultValue>
 <ownDataTypeParameters>8,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
@@ -138,6 +140,7 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT007</logicalDatatype>
+<defaultValue>SYSDATE</defaultValue>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
@@ -190,7 +193,7 @@
 </ind_PK_UK>
 </indexes>
 <tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
-<tableCheckConstraint name="card_expirare_CK" directorySegmentName="seg_0" id="A4D6CF79-D68F-911A-6020-9EDADA53E0CB">
+<tableCheckConstraint name="Carduri_expirare_CK" directorySegmentName="seg_0" id="A4D6CF79-D68F-911A-6020-9EDADA53E0CB">
 <createdBy>bruma</createdBy>
 <createdTime>2026-11-25 08:59:17 UTC</createdTime>
 <ownerDesignName>Revolut</ownerDesignName>

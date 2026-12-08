@@ -55,8 +55,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="numar_card" id="29C07BB1-5015-9F11-170D-35AE5595DC69">
 <createdBy>bruma</createdBy>
@@ -137,6 +137,7 @@
 <checkConstraint>
 <implementationDef dbType="Generic Constraint" definition="status IN (&apos;ACTIVE&apos;, &apos;INACTIVE&apos;)"/>
 </checkConstraint>
+<defaultValue>&apos;ACTIVE&apos;</defaultValue>
 <ownDataTypeParameters>8,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="data_emitere" id="43833977-063A-179C-3E3D-56038A263AA2">
@@ -149,6 +150,7 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT007</logicalDatatype>
+<defaultValue>SYSDATE</defaultValue>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>
