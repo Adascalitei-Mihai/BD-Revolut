@@ -1776,3 +1776,16 @@ VALUES (
 -- Eroare: ORA-02292: integrity constraint (CONTURI_ECONOMII_I_D_FK) violated - child record found
 DELETE FROM Conturi_Economii
 WHERE id = (SELECT MIN(cont_economii_id) FROM istoric_dobanzi);
+
+-- Clienti
+-- verificare nume null
+INSERT INTO Clienti (id,id_informatii,id_abonamente,nume,prenume,data_inregistrare)
+VALUES (100001,NULL ,NULL ,NULL,'Andrei', DATE '2025-11-02');
+
+-- Recompense_Referral_NM
+-- verificare suma negativa
+INSERT INTO Recompense_Referral_NM (id_recompensa,id_abonament,id_campanie,suma)
+VALUES (100000001,1,2201,-500);
+-- verificare fk
+INSERT INTO Recompense_Referral_NM (id_recompensa,id_abonament,id_campanie,suma)
+VALUES (100000001,7,2201,700);

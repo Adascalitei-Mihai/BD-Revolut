@@ -1,3 +1,7 @@
+
+-- Clienti 
+SELECT c.nume,c.prenume,c.data_inregistrare,i.cnp,i.telefon,i.email FROM Clienti c JOIN Clienti_Informatii i ON (c.id_informatii=i.id) ;
+
 -- #10 - Depozite
 -- Cerinta: "Depozitele sunt fictive, din surse externe, in contul curent activ asociat clientului,
 --           identificat prin valuta aleasa pentru transfer."

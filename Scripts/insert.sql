@@ -1172,3 +1172,22 @@ SELECT
 FROM Conturi_Economii ce, Clienti cl, Valute v
 WHERE ce.client_id = cl.id AND ce.valuta_id = v.Id
   AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON';
+  
+  
+-- Clienti
+INSERT INTO Clienti (id,id_informatii,id_abonamente,nume,prenume,data_inregistrare)
+VALUES (100001,NULL ,NULL ,'Popescu','Andrei', DATE '2025-11-02');
+INSERT INTO Clienti (id,id_informatii,id_abonamente,nume,prenume,data_inregistrare)
+VALUES (100002,NULL ,NULL ,'Ionescu','Maria', DATE '2026-03-01');
+INSERT INTO Clienti (id,id_informatii,id_abonamente,nume,prenume,data_inregistrare)
+VALUES (100003,NULL ,NULL ,'Vasilache','Elena', DATE '2025-12-12');
+INSERT INTO Clienti (id,id_informatii,id_abonamente,nume,prenume,data_inregistrare)
+VALUES (100004,NULL ,NULL ,'Tudorache','Ioana', DATE '2025-11-02');
+INSERT INTO Clienti (id,id_informatii,id_abonamente,nume,prenume,data_inregistrare)
+VALUES (100005,NULL ,NULL ,'Pop','Vasile', DATE '2025-11-02');
+-- Recompense_referral_nm
+
+INSERT INTO Recompense_Referral_NM (id_recompensa,id_abonament,id_campanie,suma)
+VALUES (100000001,1,2201,500);
+INSERT INTO Recompense_Referral_NM (id_recompensa,id_abonament,id_campanie,suma)
+VALUES (100000002,2,2202,700);
