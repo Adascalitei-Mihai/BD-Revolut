@@ -219,14 +219,13 @@ WHERE ir.depozit_referinta_id = d.id
 ORDER BY ir.data_tranzactie DESC;
 
 -- #4 - Valute
--- Afiseaza toate valutele disponibile in sistem, ordonate dupa cod.
-
-SELECT
-    v.Id,
-    v.Cod,
-    v.Denumire
-FROM Valute v
-ORDER BY v.Cod;
+-- Cerinta: "Avem cateva valute admise (RON, GBP, EUR, USD), dintre care cea principala este RON."
+-- Afiseaza fiecare valuta si cate conturi curente are deschise.
+SELECT v.Cod, v.Denumire, COUNT(cc.id) AS nr_conturi
+FROM Valute v, Conturi_Curente cc
+WHERE cc.valuta_id (+) = v.Id
+GROUP BY v.Id, v.Cod, v.Denumire
+ORDER BY v.Id;
 
 -- #8 - Beneficii_Abonament_NM
 -- Afiseaza dobanda anuala si multiplicatorul de puncte pentru fiecare pereche abonament - valuta.
@@ -243,32 +242,32 @@ WHERE b.abonament_id = a.id
 ORDER BY a.taxa_zilnica, v.Cod;
 
 -- #13 - Transferuri_externe
--- Afiseaza transferurile externe impreuna cu clientul expeditor, valuta, conturile implicate,
--- sumele debitate, rata de conversie, statusul si motivul de esuare (daca exista).
+-- Cerinta: "Plati intre clienti diferiti ai aplicatiei, aplica logica de split-payment."
+-- Afiseaza fiecare transfer cu expeditorul, destinatarul, valuta contului sursa, impartirea sumei
+-- intre contul in valuta si cel in RON, rata de conversie, statusul si motivul esecului (daca exista).
 
 SELECT
-    cl.nume || ' ' || cl.prenume                AS client_expeditor,
-    v.Cod                                       AS valuta,
+    cl_s.nume || ' ' || cl_s.prenume            AS client_expeditor,
+    cl_d.nume || ' ' || cl_d.prenume            AS client_destinatar,
+    v.Cod                                       AS valuta_sursa,
     te.Suma_totala,
     te.Suma_debitata_valuta,
     te.Suma_debitata_RON,
     NVL(TO_CHAR(te.Rata_conversie), '-')        AS rata_conversie,
-    cc_val.iban                                 AS iban_sursa_valuta,
-    cc_ron.iban                                 AS iban_sursa_ron,
     cc_dest.iban                                AS iban_destinatie,
     TO_CHAR(te.Data_tranzactie, 'DD.MM.YYYY')   AS data_tranzactie,
     te.Status,
     NVL(te.Motiv_esuare, '-')                   AS motiv_esuare
 FROM Transferuri_externe te,
      Conturi_Curente cc_val,
-     Conturi_Curente cc_ron,
      Conturi_Curente cc_dest,
-     Clienti cl,
+     Clienti cl_s,
+     Clienti cl_d,
      Valute v
 WHERE te.Client_sursa_valuta_id = cc_val.id
-  AND te.Client_sursa_RON_id = cc_ron.id
   AND te.Cont_destinatie_id = cc_dest.id
-  AND cc_val.client_id = cl.id
+  AND cc_val.client_id = cl_s.id
+  AND cc_dest.client_id = cl_d.id
   AND cc_val.valuta_id = v.Id
 ORDER BY te.Data_tranzactie DESC;
 
