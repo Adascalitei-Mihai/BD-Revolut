@@ -1,0 +1,15 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<TriggerOraclev10g class="oracle.dbtools.crest.model.design.storage.oracle.v10g.TriggerOraclev10g" name="trg_transferuri_externe_BRIU" directorySegmentName="seg_0" id="49962457-CEA0-0304-8B7A-FCA2ADAEB5F2">
+<createdBy>ioana-alexandramarinkas</createdBy>
+<createdTime>2026-12-08 17:00:54 UTC</createdTime>
+<ownerDesignName>Revolut</ownerDesignName>
+<actions>INSERT, UPDATE</actions>
+<body><![CDATA[BEGIN
+  IF :new.Data_tranzactie > SYSDATE THEN
+    RAISE_APPLICATION_ERROR(-20013,
+      'Data invalida: ' || TO_CHAR(:new.Data_tranzactie, 'DD.MM.YYYY HH24:MI:SS') || ' nu poate fi in viitor.');
+  END IF;
+END;]]></body>
+<triggerTime>BEFORE</triggerTime>
+<table>C2A2437C-973E-3AA1-8EE7-0B0789B58CF7</table>
+</TriggerOraclev10g>

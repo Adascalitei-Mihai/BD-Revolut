@@ -880,10 +880,10 @@ VALUES (
 
 -- #4 - Valute
 
-INSERT INTO Valute (Cod, Denumire) VALUES ('RON', 'Leu romanesc');
-INSERT INTO Valute (Cod, Denumire) VALUES ('EUR', 'Euro');
-INSERT INTO Valute (Cod, Denumire) VALUES ('GBP', 'Lira sterlina');
-INSERT INTO Valute (Cod, Denumire) VALUES ('USD', 'Dolar american');
+INSERT INTO Valute (Id, Cod, Denumire) VALUES (Valute_Id_SEQ.NEXTVAL, 'RON', 'Leu romanesc');
+INSERT INTO Valute (Id, Cod, Denumire) VALUES (Valute_Id_SEQ.NEXTVAL, 'EUR', 'Euro');
+INSERT INTO Valute (Id, Cod, Denumire) VALUES (Valute_Id_SEQ.NEXTVAL, 'GBP', 'Lira sterlina');
+INSERT INTO Valute (Id, Cod, Denumire) VALUES (Valute_Id_SEQ.NEXTVAL, 'USD', 'Dolar american');
 
 -- #8 - Beneficii_Abonament_NM
 
@@ -932,11 +932,12 @@ VALUES (
 -- #13 - Transferuri_externe
 -- 13.1 transfer reusit, integral din contul in valuta (fara split / conversie)
 INSERT INTO Transferuri_externe (
-    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Id, Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
     Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
     Data_tranzactie, Status, Motiv_esuare
 )
 SELECT
+    Transferuri_externe_Id_SEQ.NEXTVAL,
     (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
      WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
        AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'EUR'),
@@ -951,11 +952,12 @@ FROM dual;
 
 -- 13.2 transfer reusit cu split (partial din valuta, restul convertit din RON)
 INSERT INTO Transferuri_externe (
-    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Id, Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
     Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
     Data_tranzactie, Status, Motiv_esuare
 )
 SELECT
+    Transferuri_externe_Id_SEQ.NEXTVAL,
     (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
      WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
        AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'EUR'),
@@ -970,11 +972,12 @@ FROM dual;
 
 -- 13.3 transfer esuat (status FAIL si motiv_esuare completat)
 INSERT INTO Transferuri_externe (
-    Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
+    Id, Client_sursa_valuta_id, Client_sursa_RON_id, Cont_destinatie_id,
     Suma_totala, Suma_debitata_valuta, Suma_debitata_RON, Rata_conversie,
     Data_tranzactie, Status, Motiv_esuare
 )
 SELECT
+    Transferuri_externe_Id_SEQ.NEXTVAL,
     (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
      WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
        AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'EUR'),
