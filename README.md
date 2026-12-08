@@ -105,7 +105,7 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 | **Câmp** | **Tip Date** | **Constrângeri** | **Notă / Motivație** |
 |:---------|-------------:|:----------------|:---------------------|
-| id       |   NUMERIC(1) | PRIMARY KEY, AUTO_INCREMENT     | RON, GBP, EUR, USD   |
+| id       |   NUMERIC(3) | PRIMARY KEY, AUTO_INCREMENT     | RON, GBP, EUR, USD   |
 | cod      |   VARCHAR(3) | NOT NULL,UNIQUE |                      |
 | denumire |  VARCHAR(30) | NOT NULL        |                      | 
 
