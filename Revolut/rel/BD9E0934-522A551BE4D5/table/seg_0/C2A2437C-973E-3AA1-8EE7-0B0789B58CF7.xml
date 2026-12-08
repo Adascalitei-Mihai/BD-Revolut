@@ -228,4 +228,12 @@
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>
+<tableCheckConstraints itemClass="oracle.dbtools.crest.model.design.constraint.TableLevelConstraint">
+<tableCheckConstraint name="tr_ext_rata_conv_ck" directorySegmentName="seg_0" id="B37BEF3B-8F25-80DF-30EB-9FB075D73135">
+<createdBy>ioana-alexandramarinkas</createdBy>
+<createdTime>2026-12-08 17:00:22 UTC</createdTime>
+<ownerDesignName>Revolut</ownerDesignName>
+<rule><![CDATA[(Suma_debitata_RON > 0 AND Rata_conversie IS NOT NULL) OR (Suma_debitata_RON = 0 AND Rata_conversie IS NULL)]]></rule>
+</tableCheckConstraint>
+</tableCheckConstraints>
 </Table>
