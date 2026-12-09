@@ -1,6 +1,39 @@
+-- #4 - Valute
+-- Cerinta: "Avem cateva valute admise (RON, GBP, EUR, USD), dintre care cea principala este RON."
+-- Afiseaza fiecare valuta si cate conturi curente are deschise.
 
--- Clienti 
-SELECT c.nume,c.prenume,c.data_inregistrare,i.cnp,i.telefon,i.email FROM Clienti c JOIN Clienti_Informatii i ON (c.id_informatii=i.id) ;
+SELECT v.Cod, v.Denumire, COUNT(cc.id) AS nr_conturi
+FROM Valute v, Conturi_Curente cc
+WHERE cc.valuta_id (+) = v.Id
+GROUP BY v.Id, v.Cod, v.Denumire
+ORDER BY v.Id;
+
+-- #5 - Rate_Conversie
+-- Cerinta: "Conversia valutara intre conturi foloseste ratele de schimb actualizate zilnic pentru perechile de valute admise."
+-- Afiseaza istoricul ratelor de schimb valutar cu codul si denumirea valutelor sursa si destinatie.
+
+SELECT
+    vs.Cod                                      AS cod_sursa,
+    vs.Denumire                                 AS valuta_sursa,
+    vd.Cod                                      AS cod_destinatie,
+    vd.Denumire                                 AS valuta_destinatie,
+    rc.rata_schimb,
+    TO_CHAR(rc.data_actualizare, 'DD.MM.YYYY')  AS data_actualizare
+FROM rate_conversie rc, Valute vs, Valute vd
+WHERE rc.valuta_sursa_id = vs.Id
+  AND rc.valuta_destinatie_id = vd.Id
+ORDER BY rc.data_actualizare DESC;
+
+-- #6 - Conturi_Curente
+-- Afiseaza conturile pe client si valuta, inclusiv conturile inactive.
+
+SELECT c.id AS cont_id, c.client_id,
+       cl.nume || ' ' || cl.prenume AS client,
+       v.cod AS valuta, c.iban,
+       c.sold, c.status, c.data_deschidere
+FROM Conturi_Curente c
+JOIN Clienti cl ON cl.id = c.client_id
+JOIN Valute v ON v.id = c.valuta_id;
 
 -- #7 - Tipuri_Carduri
 -- Cerinta: "Tipul de card limiteaza valoarea maxima a unei plati."
@@ -150,11 +183,117 @@ SELECT
     p.suma_valuta,
     p.suma_split_RON,
     p.rata_conversie,
-    p.data_tranzactie,
+    p.data,
     p.status,
     p.motiv_esuare
 FROM Plati p
-ORDER BY p.data_tranzactie DESC;
+ORDER BY p.data DESC;
+
+-- #12 - Transferuri_Interne
+-- Afiseaza transferurile interne intre conturile curente (schimburi valutare / mutari intre conturi),
+-- verificand ca ambele conturi apartin aceluiasi client.
+
+SELECT
+    cl_s.nume || ' ' || cl_s.prenume            AS client,
+    cc_s.iban                                   AS iban_sursa,
+    v_s.Cod                                     AS valuta_sursa,
+    ti.suma_trimisa,
+    NVL(TO_CHAR(ti.rata_conversie), '-')        AS rata_conversie,
+    cc_d.iban                                   AS iban_destinatie,
+    v_d.Cod                                     AS valuta_destinatie,
+    ti.suma_primita,
+    ti.status,
+    NVL(ti.motiv_esuare, '-')                   AS motiv_esuare,
+    TO_CHAR(ti.data_tranzactie, 'DD.MM.YYYY')   AS data_tranzactie,
+    CASE
+        WHEN cc_s.client_id = cc_d.client_id THEN 'DA'
+        ELSE 'NU'
+    END                                         AS acelasi_client
+FROM Transferuri_Interne ti,
+     Conturi_Curente cc_s,
+     Conturi_Curente cc_d,
+     Clienti cl_s,
+     Valute v_s,
+     Valute v_d
+WHERE ti.cont_sursa_id = cc_s.id
+  AND ti.cont_destinatie_id = cc_d.id
+  AND cc_s.client_id = cl_s.id
+  AND cc_s.valuta_id = v_s.Id
+  AND cc_d.valuta_id = v_d.Id
+ORDER BY ti.data_tranzactie DESC;
+
+-- #13 - Transferuri_externe
+-- Cerinta: "Plati intre clienti diferiti ai aplicatiei, aplica logica de split-payment."
+-- Afiseaza fiecare transfer cu expeditorul, destinatarul, valuta contului sursa, impartirea sumei
+-- intre contul in valuta si cel in RON, rata de conversie, statusul si motivul esecului (daca exista).
+
+SELECT
+    cl_s.nume || ' ' || cl_s.prenume            AS client_expeditor,
+    cl_d.nume || ' ' || cl_d.prenume            AS client_destinatar,
+    v.Cod                                       AS valuta_sursa,
+    te.Suma_totala,
+    te.Suma_debitata_valuta,
+    te.Suma_debitata_RON,
+    NVL(TO_CHAR(te.Rata_conversie), '-')        AS rata_conversie,
+    cc_dest.iban                                AS iban_destinatie,
+    TO_CHAR(te.Data_tranzactie, 'DD.MM.YYYY')   AS data_tranzactie,
+    te.Status,
+    NVL(te.Motiv_esuare, '-')                   AS motiv_esuare
+FROM Transferuri_externe te,
+     Conturi_Curente cc_val,
+     Conturi_Curente cc_dest,
+     Clienti cl_s,
+     Clienti cl_d,
+     Valute v
+WHERE te.Client_sursa_valuta_id = cc_val.id
+  AND te.Cont_destinatie_id = cc_dest.id
+  AND cc_val.client_id = cl_s.id
+  AND cc_dest.client_id = cl_d.id
+  AND cc_val.valuta_id = v.Id
+ORDER BY te.Data_tranzactie DESC;
+
+-- #14 - Istoric_Plati_Abonamente
+-- Cerinta: "Utilizatorii pot alege intre diferite planuri de abonament (Standard, Plus, Metal), taxate periodic din contul principal in RON."
+-- Afiseaza istoricul platilor de abonamente pe fiecare client, cu tipul abonamentului, IBAN-ul contului RON debitat, suma si statusul.
+
+SELECT
+    cl.nume || ' ' || cl.prenume                AS client,
+    a.denumire                                  AS abonament,
+    cc.iban                                     AS cont_ron_debitat,
+    ipa.suma,
+    TO_CHAR(ipa.data_tranzactiei, 'DD.MM.YYYY') AS data_tranzactiei,
+    ipa.status,
+    NVL(ipa.motiv_esuare, '-')                  AS motiv_esuare
+FROM istoric_plati_abonamente ipa, Clienti cl, Abonamente a, Conturi_Curente cc
+WHERE ipa.client_id = cl.id
+  AND ipa.abonament_id = a.id
+  AND ipa.cont_RON_id = cc.id
+ORDER BY ipa.data_tranzactiei DESC;
+
+-- #15 - Beneficii_Abonament_NM
+-- Afiseaza dobanda anuala si multiplicatorul de puncte pentru fiecare pereche abonament - valuta.
+
+SELECT
+    a.denumire                                         AS abonament,
+    a.taxa_zilnica                                     AS taxa_zilnica_ron,
+    v.Cod                                              AS valuta,
+    TO_CHAR(b.rata_dobanda_anuala * 100, '0.00') || '%' AS dobanda_anuala,
+    b.multiplicator_puncte || 'x'                      AS multiplicator_puncte
+FROM Beneficii_Abonament_NM b, Abonamente a, Valute v
+WHERE b.abonament_id = a.id
+  AND b.valuta_id = v.Id
+ORDER BY a.taxa_zilnica, v.Cod;
+
+-- #16 - Conturi_Economii
+-- Afiseaza conturile pe client si valuta, inclusiv conturile inactive.
+
+SELECT c.id AS cont_id, c.client_id,
+       cl.nume || ' ' || cl.prenume AS client,
+       v.cod AS valuta,
+       c.sold, c.status, c.data_deschidere
+FROM Conturi_Economii c
+JOIN Clienti cl ON cl.id = c.client_id
+JOIN Valute v ON v.id = c.valuta_id;
 
 -- #17 - Tranzactii_Economii
 -- Cerinta: "orice client poate avea un cont de economii (maxim unul per valuta). Acesta este flexibil,
@@ -185,7 +324,25 @@ WHERE t.cont_curent_id = cc.id
   AND cc.valuta_id = v.Id
 ORDER BY t.data_tranzactie;
 
--- #19 - Portofele_Puncte
+-- #18 - Istoric_Dobanzi
+-- Cerinta: "Conturile de economii genereaza dobanda zilnica calculata in functie de soldul initial si rata dobanzii asociate."
+-- Afiseaza dobanzile zilnice generate pe conturile de economii ale clientilor, impreuna cu moneda contului si soldul initial.
+
+SELECT
+    cl.nume || ' ' || cl.prenume                AS client,
+    v.Cod                                       AS valuta,
+    idb.sold_initial,
+    idb.rata_dobanda_zilnica,
+    idb.suma_generata,
+    idb.status,
+    TO_CHAR(idb.data_acordare, 'DD.MM.YYYY')    AS data_acordare
+FROM istoric_dobanzi idb, Conturi_Economii ce, Clienti cl, Valute v
+WHERE idb.cont_economii_id = ce.id
+  AND ce.client_id = cl.id
+  AND ce.valuta_id = v.Id
+ORDER BY idb.data_acordare DESC;
+
+-- #19 - Portofele_Puncte (relatie 1:1 cu Clienti, pp.id = cl.id)
 -- Cerinta: "Sistemul atribuie puncte de loialitate fiecarui client, salvate intr-un portofel unic."
 -- Afiseaza soldul de puncte al fiecarui client, impreuna cu abonamentul acestuia.
 
@@ -195,11 +352,11 @@ SELECT
     pp.sold                      AS sold_puncte,
     pp.data_creare
 FROM Clienti cl, Portofele_Puncte pp, Abonamente a
-WHERE pp.client_id = cl.id
+WHERE pp.id = cl.id
   AND cl.id_abonament = a.id (+)
 ORDER BY pp.sold DESC;
 
--- #20 - Optiuni_Rascumparare
+-- #20 - Optiuni_Rascumparare (pp.id = cl.id)
 -- Cerinta: "... [punctele] pot fi folosite pentru diferite optiuni de rascumparare."
 -- Afiseaza rascumpararile facute de clienti, cu optiunea aleasa, costul ei si data.
 
@@ -209,13 +366,13 @@ SELECT
     o.cost                       AS cost_puncte,
     tp.data_tranzactie
 FROM Clienti cl, Portofele_Puncte pp, Tranzactii_Puncte tp, Optiuni_Rascumparare o
-WHERE pp.client_id = cl.id
+WHERE pp.id = cl.id
   AND tp.portofel_id = pp.id
   AND tp.optiune_rascumparare_id = o.id
   AND tp.tip_operatiune = 'RASCUMPARARE'
 ORDER BY tp.data_tranzactie DESC;
 
--- #21 - Tranzactii_Puncte
+-- #21 - Tranzactii_Puncte (pp.id = cl.id)
 -- Cerinta: "Punctele sunt acumulate la fiecare plata ... Tranzactiile cu puncte sunt legate
 -- de o anumita plata reusita si pot fi folosite pentru diferite optiuni de rascumparare."
 -- Afiseaza istoricul de puncte al clientilor, cu plata care a generat castigul
@@ -230,7 +387,7 @@ SELECT
     o.denumire                   AS optiune
 FROM Tranzactii_Puncte tp, Portofele_Puncte pp, Clienti cl, Plati p, Optiuni_Rascumparare o
 WHERE tp.portofel_id = pp.id
-  AND pp.client_id = cl.id
+  AND pp.id = cl.id
   AND tp.plata_referinta_id = p.id (+)
   AND tp.optiune_rascumparare_id = o.id (+)
 ORDER BY tp.data_tranzactie DESC;
@@ -318,162 +475,3 @@ WHERE ir.depozit_referinta_id = d.id
   AND inv.client_nou_id = cl_nou.id (+)
   AND inv.campanie_id = c.id (+)
 ORDER BY ir.data_tranzactie DESC;
-
--- #4 - Valute
--- Cerinta: "Avem cateva valute admise (RON, GBP, EUR, USD), dintre care cea principala este RON."
--- Afiseaza fiecare valuta si cate conturi curente are deschise.
-SELECT v.Cod, v.Denumire, COUNT(cc.id) AS nr_conturi
-FROM Valute v, Conturi_Curente cc
-WHERE cc.valuta_id (+) = v.Id
-GROUP BY v.Id, v.Cod, v.Denumire
-ORDER BY v.Id;
-
--- #8 - Beneficii_Abonament_NM
--- Afiseaza dobanda anuala si multiplicatorul de puncte pentru fiecare pereche abonament - valuta.
-
-SELECT
-    a.denumire                                         AS abonament,
-    a.taxa_zilnica                                     AS taxa_zilnica_ron,
-    v.Cod                                              AS valuta,
-    TO_CHAR(b.rata_dobanda_anuala * 100, '0.00') || '%' AS dobanda_anuala,
-    b.multiplicator_puncte || 'x'                      AS multiplicator_puncte
-FROM Beneficii_Abonament_NM b, Abonamente a, Valute v
-WHERE b.abonament_id = a.id
-  AND b.valuta_id = v.Id
-ORDER BY a.taxa_zilnica, v.Cod;
-
--- #13 - Transferuri_externe
--- Cerinta: "Plati intre clienti diferiti ai aplicatiei, aplica logica de split-payment."
--- Afiseaza fiecare transfer cu expeditorul, destinatarul, valuta contului sursa, impartirea sumei
--- intre contul in valuta si cel in RON, rata de conversie, statusul si motivul esecului (daca exista).
-
-SELECT
-    cl_s.nume || ' ' || cl_s.prenume            AS client_expeditor,
-    cl_d.nume || ' ' || cl_d.prenume            AS client_destinatar,
-    v.Cod                                       AS valuta_sursa,
-    te.Suma_totala,
-    te.Suma_debitata_valuta,
-    te.Suma_debitata_RON,
-    NVL(TO_CHAR(te.Rata_conversie), '-')        AS rata_conversie,
-    cc_dest.iban                                AS iban_destinatie,
-    TO_CHAR(te.Data_tranzactie, 'DD.MM.YYYY')   AS data_tranzactie,
-    te.Status,
-    NVL(te.Motiv_esuare, '-')                   AS motiv_esuare
-FROM Transferuri_externe te,
-     Conturi_Curente cc_val,
-     Conturi_Curente cc_dest,
-     Clienti cl_s,
-     Clienti cl_d,
-     Valute v
-WHERE te.Client_sursa_valuta_id = cc_val.id
-  AND te.Cont_destinatie_id = cc_dest.id
-  AND cc_val.client_id = cl_s.id
-  AND cc_dest.client_id = cl_d.id
-  AND cc_val.valuta_id = v.Id
-ORDER BY te.Data_tranzactie DESC;
-
--- #12 - Transferuri_Interne
--- Afiseaza transferurile interne intre conturile curente (schimburi valutare / mutari intre conturi),
--- verificand ca ambele conturi apartin aceluiasi client.
-
-SELECT
-    cl_s.nume || ' ' || cl_s.prenume            AS client,
-    cc_s.iban                                   AS iban_sursa,
-    v_s.Cod                                     AS valuta_sursa,
-    ti.suma_trimisa,
-    NVL(TO_CHAR(ti.rata_conversie), '-')        AS rata_conversie,
-    cc_d.iban                                   AS iban_destinatie,
-    v_d.Cod                                     AS valuta_destinatie,
-    ti.suma_primita,
-    ti.status,
-    NVL(ti.motiv_esuare, '-')                   AS motiv_esuare,
-    TO_CHAR(ti.data_tranzactie, 'DD.MM.YYYY')   AS data_tranzactie,
-    CASE
-        WHEN cc_s.client_id = cc_d.client_id THEN 'DA'
-        ELSE 'NU'
-    END                                         AS acelasi_client
-FROM Transferuri_Interne ti,
-     Conturi_Curente cc_s,
-     Conturi_Curente cc_d,
-     Clienti cl_s,
-     Valute v_s,
-     Valute v_d
-WHERE ti.cont_sursa_id = cc_s.id
-  AND ti.cont_destinatie_id = cc_d.id
-  AND cc_s.client_id = cl_s.id
-  AND cc_s.valuta_id = v_s.Id
-  AND cc_d.valuta_id = v_d.Id
-ORDER BY ti.data_tranzactie DESC;
-
--- #6 - Conturi_Curente
--- Afiseaza conturile pe client si valuta, inclusiv conturile inactive.
-CREATE OR REPLACE VIEW v_Conturi_Curente AS
-SELECT c.id AS cont_id, c.client_id,
-       cl.nume || ' ' || cl.prenume AS client,
-       v.cod AS valuta, c.iban,
-       c.sold, c.status, c.data_deschidere
-FROM Conturi_Curente c
-JOIN Clienti cl ON cl.id = c.client_id
-JOIN Valute v ON v.id = c.valuta_id;
-
--- #16 - Conturi_Economii
--- Afiseaza conturile pe client si valuta, inclusiv conturile inactive.
-CREATE OR REPLACE VIEW v_Conturi_Economii AS
-SELECT c.id AS cont_id, c.client_id,
-       cl.nume || ' ' || cl.prenume AS client,
-       v.cod AS valuta,
-       c.sold, c.status, c.data_deschidere
-FROM Conturi_Economii c
-JOIN Clienti cl ON cl.id = c.client_id
-JOIN Valute v ON v.id = c.valuta_id;
--- #5 - Rate_Conversie
--- Cerinta: "Conversia valutara intre conturi foloseste ratele de schimb actualizate zilnic pentru perechile de valute admise."
--- Afiseaza istoricul ratelor de schimb valutar cu codul si denumirea valutelor sursa si destinatie.
-
-SELECT
-    vs.Cod                                      AS cod_sursa,
-    vs.Denumire                                 AS valuta_sursa,
-    vd.Cod                                      AS cod_destinatie,
-    vd.Denumire                                 AS valuta_destinatie,
-    rc.rata_schimb,
-    TO_CHAR(rc.data_actualizare, 'DD.MM.YYYY')  AS data_actualizare
-FROM rate_conversie rc, Valute vs, Valute vd
-WHERE rc.valuta_sursa_id = vs.Id
-  AND rc.valuta_destinatie_id = vd.Id
-ORDER BY rc.data_actualizare DESC;
-
--- #7 - Istoric_Plati_Abonamente
--- Cerinta: "Utilizatorii pot alege intre diferite planuri de abonament (Standard, Plus, Metal), taxate periodic din contul principal in RON."
--- Afiseaza istoricul platilor de abonamente pe fiecare client, cu tipul abonamentului, IBAN-ul contului RON debitat, suma si statusul.
-
-SELECT
-    cl.nume || ' ' || cl.prenume                AS client,
-    a.denumire                                  AS abonament,
-    cc.iban                                     AS cont_ron_debitat,
-    ipa.suma,
-    TO_CHAR(ipa.data_tranzactiei, 'DD.MM.YYYY') AS data_tranzactiei,
-    ipa.status,
-    NVL(ipa.motiv_esuare, '-')                  AS motiv_esuare
-FROM istoric_plati_abonamente ipa, Clienti cl, Abonamente a, Conturi_Curente cc
-WHERE ipa.client_id = cl.id
-  AND ipa.abonament_id = a.id
-  AND ipa.cont_RON_id = cc.id
-ORDER BY ipa.data_tranzactiei DESC;
-
--- #18 - Istoric_Dobanzi
--- Cerinta: "Conturile de economii genereaza dobanda zilnica calculata in functie de soldul initial si rata dobanzii asociate."
--- Afiseaza dobanzile zilnice generate pe conturile de economii ale clientilor, impreuna cu moneda contului si soldul initial.
-
-SELECT
-    cl.nume || ' ' || cl.prenume                AS client,
-    v.Cod                                       AS valuta,
-    idb.sold_initial,
-    idb.rata_dobanda_zilnica,
-    idb.suma_generata,
-    idb.status,
-    TO_CHAR(idb.data_acordare, 'DD.MM.YYYY')    AS data_acordare
-FROM istoric_dobanzi idb, Conturi_Economii ce, Clienti cl, Valute v
-WHERE idb.cont_economii_id = ce.id
-  AND ce.client_id = cl.id
-  AND ce.valuta_id = v.Id
-ORDER BY idb.data_acordare DESC;
