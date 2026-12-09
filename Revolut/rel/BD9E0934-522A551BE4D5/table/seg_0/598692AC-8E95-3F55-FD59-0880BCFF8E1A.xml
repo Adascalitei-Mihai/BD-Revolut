@@ -31,6 +31,9 @@
 <dataTypePrecision>8</dataTypePrecision>
 <ownDataTypeParameters>,8,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<associations>
+<colAssociation fkAssociation="C247A258-4CE7-60B7-298F-74095E231394" referredColumn="56DDCB61-FC1B-D299-AB4C-32E953B6B707"/>
+</associations>
 </Column>
 <Column name="id_abonament" id="FB1CA3E9-5107-AF97-62D9-4AF5154BBF54">
 <createdBy>mihaiadascalitei</createdBy>
@@ -41,8 +44,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>3</dataTypePrecision>
-<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<dataTypePrecision>1</dataTypePrecision>
+<ownDataTypeParameters>,1,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -118,6 +121,17 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="FB1CA3E9-5107-AF97-62D9-4AF5154BBF54"/>
+</indexColumnUsage>
+</ind_PK_UK>
+<ind_PK_UK id="14CFD047-12CF-D67B-A4A9-E0D3E77238CA" name="Clienti_Portofele_Puncte_fkv2">
+<createdBy>mihaiadascalitei</createdBy>
+<createdTime>2026-12-09 11:34:39 UTC</createdTime>
+<generatorID>93F57A40-76EB-6BA0-C134-88476B30C6F6</generatorID>
+<ownerDesignName>Revolut</ownerDesignName>
+<indexState>Foreign Key</indexState>
+<isSurrogateKey>false</isSurrogateKey>
+<indexColumnUsage>
+<colUsage columnID="0739D692-AC8F-E078-35CB-BBD8285F401B"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

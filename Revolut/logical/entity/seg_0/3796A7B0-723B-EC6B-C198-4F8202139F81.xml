@@ -41,7 +41,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>10</dataTypePrecision>
-<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="valuta_id" id="9014F719-EDE3-AC9B-2C18-8B40E77A85DC">
 <createdBy>mihaiadascalitei</createdBy>
@@ -105,7 +105,7 @@
 <dataTypePrecision>10</dataTypePrecision>
 <dataTypeScale>2</dataTypeScale>
 <checkConstraint>
-<implementationDef dbType="Generic Constraint" definition="CHECK (suma_valuta &gt; 0 OR suma_split_RON &gt; 0)"/>
+<implementationDef dbType="Generic Constraint" definition="suma_valuta &gt; 0 OR suma_split_RON &gt; 0"/>
 </checkConstraint>
 <ownDataTypeParameters>,10,2</ownDataTypeParameters>
 <listOfRanges>
@@ -128,7 +128,7 @@
 <dataTypePrecision>10</dataTypePrecision>
 <dataTypeScale>2</dataTypeScale>
 <checkConstraint>
-<implementationDef dbType="Generic Constraint" definition="CHECK ((suma_split_RON &gt; 0 AND rata_conversie IS NOT NULL) OR (suma_split_RON = 0 AND rata_conversie IS NULL))"/>
+<implementationDef dbType="Generic Constraint" definition="(suma_split_RON &gt; 0 AND rata_conversie IS NOT NULL) OR (suma_split_RON = 0 AND rata_conversie IS NULL)"/>
 </checkConstraint>
 <ownDataTypeParameters>,10,2</ownDataTypeParameters>
 <listOfRanges>
@@ -152,7 +152,7 @@
 <dataTypePrecision>10</dataTypePrecision>
 <dataTypeScale>6</dataTypeScale>
 <checkConstraint>
-<implementationDef dbType="Generic Constraint" definition="CHECK (rata_conversie IS NULL OR rata_conversie &gt; 0)"/>
+<implementationDef dbType="Generic Constraint" definition="rata_conversie IS NULL OR rata_conversie &gt; 0"/>
 </checkConstraint>
 <defaultValue>NULL</defaultValue>
 <ownDataTypeParameters>,10,6</ownDataTypeParameters>
@@ -203,7 +203,7 @@
 <logicalDatatype>LOGDT024</logicalDatatype>
 <dataTypeSize>64</dataTypeSize>
 <checkConstraint>
-<implementationDef dbType="Generic Constraint" definition="CHECK ((status = &apos;SUCCESS&apos; AND motiv_esuare IS NULL) OR (status = &apos;FAIL&apos; AND motiv_esuare IS NOT NULL))"/>
+<implementationDef dbType="Generic Constraint" definition="(status = &apos;SUCCESS&apos; AND motiv_esuare IS NULL) OR (status = &apos;FAIL&apos; AND motiv_esuare IS NOT NULL)"/>
 </checkConstraint>
 <ownDataTypeParameters>64,,</ownDataTypeParameters>
 </Attribute>

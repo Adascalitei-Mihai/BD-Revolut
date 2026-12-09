@@ -32,11 +32,14 @@
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>15</dataTypePrecision>
 <dataTypeScale>6</dataTypeScale>
-<checkConstraint>
-<implementationDef dbType="Generic Constraint" definition="rata_schimb &gt; 0"/>
-</checkConstraint>
 <ownDataTypeParameters>,15,6</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
+<listOfRanges>
+<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
+<beginValue>0</beginValue>
+<description>rata_schimb&gt;0</description>
+</rangeDef>
+</listOfRanges>
 </Column>
 <Column name="data_actualizare" id="F20E6164-C501-BB9E-34CF-24DC3724FBFD">
 <createdBy>mihaiadascalitei</createdBy>
@@ -83,7 +86,7 @@
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
-<ind_PK_UK id="9B2B6B6E-4B6E-BC86-6157-73CBB4A46FB0" name="Istoric_dobanzi_PKv2">
+<ind_PK_UK id="9B2B6B6E-4B6E-BC86-6157-73CBB4A46FB0" name="Istoric_dobanzi_PKv1">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>565DA5FE-456E-03FF-5670-1AA679D80DE5</generatorID>
@@ -93,6 +96,7 @@
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
 <colUsage columnID="062CAA21-319C-60F7-8A10-4DD3BFFBFFC9"/>
+<colUsage columnID="BAF86DBB-9C9B-1081-29A0-FD06B7CBCC42"/>
 </indexColumnUsage>
 </ind_PK_UK>
 <ind_PK_UK id="FB69A80C-11D6-8688-4CC0-A40163E70AC2" name="Valute_Rate_C_Dest_fk">

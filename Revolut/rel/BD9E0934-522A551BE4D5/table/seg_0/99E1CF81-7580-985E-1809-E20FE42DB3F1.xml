@@ -120,7 +120,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>9</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,9,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -136,7 +136,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>9</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,9,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -169,7 +169,7 @@
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="Id111" id="1385632C-88D4-9A08-CB85-9EB110B17F1B">
+<Column name="Id112" id="1385632C-88D4-9A08-CB85-9EB110B17F1B">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-28 17:04:34 UTC</createdTime>
 <generatorID>A2FCCB84-826C-66FF-5170-B4AA95223849</generatorID>
@@ -182,7 +182,7 @@
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="Id121" id="3146D07E-AAFD-DCD3-7FCA-48184903FE3F">
+<Column name="Id122" id="3146D07E-AAFD-DCD3-7FCA-48184903FE3F">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-28 17:04:34 UTC</createdTime>
 <generatorID>BFD7E91A-1465-B179-59D5-8F9F6B58BD3E</generatorID>
