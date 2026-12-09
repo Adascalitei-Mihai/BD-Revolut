@@ -25,7 +25,8 @@ WHERE rc.valuta_sursa_id = vs.Id
 ORDER BY rc.data_actualizare DESC;
 
 -- #6 - Conturi_Curente
--- Afiseaza conturile pe client si valuta, inclusiv conturile inactive.
+-- Cerinta: "Fiecare client poate detine mai multe conturi curente in diferite valute admise (maxim un cont per valuta), care pot fi active sau dezactivate."
+-- Afiseaza conturile curente pe client si valuta, inclusiv conturile inactive.
 
 SELECT c.id AS cont_id, c.client_id,
        cl.nume || ' ' || cl.prenume AS client,
@@ -104,7 +105,7 @@ ORDER BY client, c.data_emitere;
 -- Cerinta: "abonamentul asociat clientului limiteaza numarul si tipul lor [...] In cazul in care abonamentul
 --           este retrogradat, sunt dezactivate cardurile de tipuri devenite inaccesibile si ultimele carduri
 --           create, pana se ajunge la limita permisa."
--- Verifica regula pentru fiecare client si tip de card: numara cardurile utilizabile (active si neexpirate)
+-- Afiseaza verificarea regulii pentru fiecare client si tip de card: numara cardurile utilizabile (active si neexpirate)
 -- si le compara cu limita din Posibilitati_Carduri_NM pentru abonamentul curent al clientului.
 
 SELECT
@@ -153,6 +154,8 @@ WHERE d.cont_id = cc.id
 ORDER BY d.data_tranzactie;
 
 -- #11 - Plati
+-- Cerinta: "Platile cu cardul pot fi efectuate in orice valuta admisa, aplicand logica de split-payment din contul principal in RON daca soldul contului in valuta platii este insuficient."
+-- Afiseaza istoricul platilor cu cardul, clientul, contul debitat, valuta, impartirea sumei (valuta vs. RON), rata de conversie si statusul.
 
 SELECT
     (
@@ -190,6 +193,7 @@ FROM Plati p
 ORDER BY p.data DESC;
 
 -- #12 - Transferuri_Interne
+-- Cerinta: "Utilizatorii isi pot transfera fonduri intre propriile conturi curente in valute diferite, folosind rata de schimb valutar."
 -- Afiseaza transferurile interne intre conturile curente (schimburi valutare / mutari intre conturi),
 -- verificand ca ambele conturi apartin aceluiasi client.
 
@@ -271,6 +275,7 @@ WHERE ipa.client_id = cl.id
 ORDER BY ipa.data_tranzactiei DESC;
 
 -- #15 - Beneficii_Abonament_NM
+-- Cerinta: "Fiecare tip de abonament ofera rate ale dobanzii si multiplicatori de puncte de loialitate diferiti in functie de valuta."
 -- Afiseaza dobanda anuala si multiplicatorul de puncte pentru fiecare pereche abonament - valuta.
 
 SELECT
@@ -285,7 +290,8 @@ WHERE b.abonament_id = a.id
 ORDER BY a.taxa_zilnica, v.Cod;
 
 -- #16 - Conturi_Economii
--- Afiseaza conturile pe client si valuta, inclusiv conturile inactive.
+-- Cerinta: "Orice client poate avea conturi de economii (maxim unul per valuta), care pot fi active sau dezactivate."
+-- Afiseaza conturile de economii pe client si valuta, inclusiv conturile inactive.
 
 SELECT c.id AS cont_id, c.client_id,
        cl.nume || ' ' || cl.prenume AS client,
@@ -450,6 +456,7 @@ WHERE i.client_invita_id = ci.id
 ORDER BY i.data_invitatie;
 
 -- #25 - Istoric_Referral
+-- Cerinta: "La indeplinirea conditiilor campaniei referral, sistemul acorda automat bonusul printr-un depozit in contul RON al utilizatorului care a trimis invitatia."
 -- Afiseaza bonusurile de referral acordate, depozitul asociat, campania si clientii implicati.
 
 SELECT
