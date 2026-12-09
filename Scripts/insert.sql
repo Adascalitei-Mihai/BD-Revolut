@@ -4,17 +4,37 @@ INSERT INTO Abonamente (denumire, taxa_zilnica) VALUES ('Standard', 0);
 INSERT INTO Abonamente (denumire, taxa_zilnica) VALUES ('Plus', 1);
 INSERT INTO Abonamente (denumire, taxa_zilnica) VALUES ('Metal', 5);
 
--- #2 - Clienti
-INSERT INTO Clienti (id,id_informatii,id_abonamente,nume,prenume,data_inregistrare)
-VALUES (100001,NULL ,NULL ,'Popescu','Andrei', DATE '2025-11-02');
-INSERT INTO Clienti (id,id_informatii,id_abonamente,nume,prenume,data_inregistrare)
-VALUES (100002,NULL ,NULL ,'Ionescu','Maria', DATE '2026-03-01');
-INSERT INTO Clienti (id,id_informatii,id_abonamente,nume,prenume,data_inregistrare)
-VALUES (100003,NULL ,NULL ,'Vasilache','Elena', DATE '2025-12-12');
-INSERT INTO Clienti (id,id_informatii,id_abonamente,nume,prenume,data_inregistrare)
-VALUES (100004,NULL ,NULL ,'Tudorache','Ioana', DATE '2025-11-02');
-INSERT INTO Clienti (id,id_informatii,id_abonamente,nume,prenume,data_inregistrare)
-VALUES (100005,NULL ,NULL ,'Pop','Vasile', DATE '2025-11-02');
+-- #2 - Clienti (se inserează PRIMII)
+INSERT INTO Clienti (id, id_abonament, nume, prenume, data_inregistrare)
+VALUES (200, 100, 'Popescu', 'Andrei', DATE '2025-11-02');
+
+INSERT INTO Clienti (id, id_abonament, nume, prenume, data_inregistrare)
+VALUES (201, 101, 'Ionescu', 'Maria', DATE '2026-03-01');
+
+INSERT INTO Clienti (id, id_abonament, nume, prenume, data_inregistrare)
+VALUES (202, 102, 'Vasilache', 'Elena', DATE '2025-12-12');
+
+INSERT INTO Clienti (id, id_abonament, nume, prenume, data_inregistrare)
+VALUES (203, 101, 'Tudorache', 'Ioana', DATE '2025-11-02');
+
+INSERT INTO Clienti (id, id_abonament, nume, prenume, data_inregistrare)
+VALUES (204, 100, 'Pop', 'Vasile', DATE '2025-11-02');
+
+-- #3 - Clienti_Informatii (se inserează AL DOILEA, cu aceleași ID-uri: 200..204)
+INSERT INTO Clienti_Informatii (id, cnp, telefon, email)
+VALUES (200, '1950412223344', '+40721100001', 'andrei.popescu@email.ro');
+
+INSERT INTO Clienti_Informatii (id, cnp, telefon, email)
+VALUES (201, '2980923445566', '+40721100002', 'maria.ionescu@email.ro');
+
+INSERT INTO Clienti_Informatii (id, cnp, telefon, email)
+VALUES (202, '2990115667788', '+40721100003', 'elena.vasilache@email.ro');
+
+INSERT INTO Clienti_Informatii (id, cnp, telefon, email)
+VALUES (203, '6010630889900', '+40721100004', 'ioana.tudorache@email.ro');
+
+INSERT INTO Clienti_Informatii (id, cnp, telefon, email)
+VALUES (204, '1891108112233', '+40721100005', 'vasile.pop@email.ro');
 
 -- #4 - Valute
 
@@ -25,30 +45,30 @@ INSERT INTO Valute (Id, Cod, Denumire) VALUES (Valute_Id_SEQ.NEXTVAL, 'USD', 'Do
 
 -- #5 - Rate_Conversie
 
-INSERT INTO rate_conversie (rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+INSERT INTO rate_conversie (id, rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
 VALUES (
-    4.976500, DATE '2026-12-05',
+    500, 4.976500, DATE '2026-12-05',
     (SELECT Id FROM Valute WHERE Cod = 'EUR'),
     (SELECT Id FROM Valute WHERE Cod = 'RON')
 );
 
-INSERT INTO rate_conversie (rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+INSERT INTO rate_conversie (id, rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
 VALUES (
-    4.652000, DATE '2026-12-06',
+    501, 4.652000, DATE '2026-12-06',
     (SELECT Id FROM Valute WHERE Cod = 'USD'),
     (SELECT Id FROM Valute WHERE Cod = 'RON')
 );
 
-INSERT INTO rate_conversie (rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+INSERT INTO rate_conversie (id, rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
 VALUES (
-    0.854000, DATE '2026-12-07',
+    502, 0.854000, DATE '2026-12-07',
     (SELECT Id FROM Valute WHERE Cod = 'EUR'),
     (SELECT Id FROM Valute WHERE Cod = 'GBP')
 );
 
-INSERT INTO rate_conversie (rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
+INSERT INTO rate_conversie (id, rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
 VALUES (
-    0.200900, DATE '2026-12-08',
+    503, 0.200900, DATE '2026-12-08',
     (SELECT Id FROM Valute WHERE Cod = 'RON'),
     (SELECT Id FROM Valute WHERE Cod = 'EUR')
 );
@@ -319,22 +339,22 @@ WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
   AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON';
 
 -- #11 - Plati
--- 11.1
 
+-- 11.1
 INSERT INTO Plati (
     card_id, valuta_id, suma_totala, nume_destinatie,
     suma_valuta, suma_split_RON, rata_conversie,
-    data_tranzactie, status, motiv_esuare
+    data, status, motiv_esuare
 )
 WITH params AS (
     SELECT
-        '4111222233334444' AS numar_card,
-        '0815'             AS pin_introdus,
-        NULL               AS cvv_introdus,
-        NULL               AS data_exp_introdusa,
-        85.00              AS suma_totala,
-        'Mega Image'       AS nume_destinatie,
-        DATE '2027-11-20'  AS data_tranzactie
+        '4111222233334444'          AS numar_card,
+        '0815'                      AS pin_introdus,
+        CAST(NULL AS VARCHAR2(4))   AS cvv_introdus,
+        CAST(NULL AS DATE)          AS data_exp_introdusa,
+        85.00                       AS suma_totala,
+        'Mega Image'                AS nume_destinatie,
+        DATE '2027-11-20'           AS data_tranzactie
     FROM dual
 ),
 card_info AS (
@@ -457,7 +477,7 @@ SELECT
     suma_totala,
     nume_destinatie,
     CASE
-        WHEN motiv_esuare IS NOT NULL THEN 0.00
+        WHEN motiv_esuare IS NOT NULL THEN suma_totala
         WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN suma_totala
         ELSE sold_valuta
     END AS suma_valuta,
@@ -473,28 +493,27 @@ SELECT
     END AS rata_conversie,
     data_tranzactie,
     CASE
-        WHEN motiv_esuare IS NULL THEN 'SUCCES'
-        ELSE 'FAILED'
+        WHEN motiv_esuare IS NULL THEN 'SUCCESS'
+        ELSE 'FAIL'
     END AS status,
     motiv_esuare
 FROM verificare;
 
---11.2
-
+-- 11.2
 INSERT INTO Plati (
     card_id, valuta_id, suma_totala, nume_destinatie,
     suma_valuta, suma_split_RON, rata_conversie,
-    data_tranzactie, status, motiv_esuare
+    data, status, motiv_esuare
 )
 WITH params AS (
     SELECT
-        '4111222233334444' AS numar_card,
-        '0815'             AS pin_introdus,
-        NULL               AS cvv_introdus,
-        NULL               AS data_exp_introdusa,
-        45.00              AS suma_totala,
-        'Kaufland'         AS nume_destinatie,
-        DATE '2027-11-21'  AS data_tranzactie
+        '4111222233334444'          AS numar_card,
+        '0815'                      AS pin_introdus,
+        CAST(NULL AS VARCHAR2(4))   AS cvv_introdus,
+        CAST(NULL AS DATE)          AS data_exp_introdusa,
+        45.00                       AS suma_totala,
+        'Kaufland'                  AS nume_destinatie,
+        DATE '2027-11-21'           AS data_tranzactie
     FROM dual
 ),
 card_info AS (
@@ -544,30 +563,29 @@ verificare AS (
 )
 SELECT
     card_id, valuta_id, suma_totala, nume_destinatie,
-    CASE WHEN motiv_esuare IS NOT NULL THEN 0.00 WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN suma_totala ELSE sold_valuta END AS suma_valuta,
+    CASE WHEN motiv_esuare IS NOT NULL THEN suma_totala WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN suma_totala ELSE sold_valuta END AS suma_valuta,
     CASE WHEN motiv_esuare IS NOT NULL THEN 0.00 WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN 0.00 ELSE ROUND((suma_totala - sold_valuta) * rata_schimb, 2) END AS suma_split_RON,
     CASE WHEN motiv_esuare IS NOT NULL THEN NULL WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN NULL ELSE rata_schimb END AS rata_conversie,
     data_tranzactie,
-    CASE WHEN motiv_esuare IS NULL THEN 'SUCCES' ELSE 'FAILED' END AS status,
+    CASE WHEN motiv_esuare IS NULL THEN 'SUCCESS' ELSE 'FAIL' END AS status,
     motiv_esuare
 FROM verificare;
 
 -- 11.3
-
 INSERT INTO Plati (
     card_id, valuta_id, suma_totala, nume_destinatie,
     suma_valuta, suma_split_RON, rata_conversie,
-    data_tranzactie, status, motiv_esuare
+    data, status, motiv_esuare
 )
 WITH params AS (
     SELECT
-        '4111222233334444' AS numar_card,
-        '9999'             AS pin_introdus,
-        NULL               AS cvv_introdus,
-        NULL               AS data_exp_introdusa,
-        60.00              AS suma_totala,
-        'Lidl'             AS nume_destinatie,
-        DATE '2027-11-21'  AS data_tranzactie
+        '4111222233334444'          AS numar_card,
+        '9999'                      AS pin_introdus,
+        CAST(NULL AS VARCHAR2(4))   AS cvv_introdus,
+        CAST(NULL AS DATE)          AS data_exp_introdusa,
+        60.00                       AS suma_totala,
+        'Lidl'                      AS nume_destinatie,
+        DATE '2027-11-21'           AS data_tranzactie
     FROM dual
 ),
 card_info AS (
@@ -617,30 +635,29 @@ verificare AS (
 )
 SELECT
     card_id, valuta_id, suma_totala, nume_destinatie,
-    CASE WHEN motiv_esuare IS NOT NULL THEN 0.00 WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN suma_totala ELSE sold_valuta END AS suma_valuta,
+    CASE WHEN motiv_esuare IS NOT NULL THEN suma_totala WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN suma_totala ELSE sold_valuta END AS suma_valuta,
     CASE WHEN motiv_esuare IS NOT NULL THEN 0.00 WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN 0.00 ELSE ROUND((suma_totala - sold_valuta) * rata_schimb, 2) END AS suma_split_RON,
     CASE WHEN motiv_esuare IS NOT NULL THEN NULL WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN NULL ELSE rata_schimb END AS rata_conversie,
     data_tranzactie,
-    CASE WHEN motiv_esuare IS NULL THEN 'SUCCES' ELSE 'FAILED' END AS status,
+    CASE WHEN motiv_esuare IS NULL THEN 'SUCCESS' ELSE 'FAIL' END AS status,
     motiv_esuare
 FROM verificare;
 
 -- 11.4
-
 INSERT INTO Plati (
     card_id, valuta_id, suma_totala, nume_destinatie,
     suma_valuta, suma_split_RON, rata_conversie,
-    data_tranzactie, status, motiv_esuare
+    data, status, motiv_esuare
 )
 WITH params AS (
     SELECT
-        '5200111122223333' AS numar_card,
-        NULL               AS pin_introdus,
-        '047'              AS cvv_introdus,
-        DATE '2028-12-31'  AS data_exp_introdusa,
-        50.00              AS suma_totala,
-        'Amazon EU'        AS nume_destinatie,
-        DATE '2027-11-22'  AS data_tranzactie
+        '5200111122223333'          AS numar_card,
+        CAST(NULL AS VARCHAR2(4))   AS pin_introdus,
+        '047'                       AS cvv_introdus,
+        DATE '2028-12-31'           AS data_exp_introdusa,
+        50.00                       AS suma_totala,
+        'Amazon EU'                 AS nume_destinatie,
+        DATE '2027-11-22'           AS data_tranzactie
     FROM dual
 ),
 card_info AS (
@@ -690,30 +707,29 @@ verificare AS (
 )
 SELECT
     card_id, valuta_id, suma_totala, nume_destinatie,
-    CASE WHEN motiv_esuare IS NOT NULL THEN 0.00 WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN suma_totala ELSE sold_valuta END AS suma_valuta,
+    CASE WHEN motiv_esuare IS NOT NULL THEN suma_totala WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN suma_totala ELSE sold_valuta END AS suma_valuta,
     CASE WHEN motiv_esuare IS NOT NULL THEN 0.00 WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN 0.00 ELSE ROUND((suma_totala - sold_valuta) * rata_schimb, 2) END AS suma_split_RON,
     CASE WHEN motiv_esuare IS NOT NULL THEN NULL WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN NULL ELSE rata_schimb END AS rata_conversie,
     data_tranzactie,
-    CASE WHEN motiv_esuare IS NULL THEN 'SUCCES' ELSE 'FAILED' END AS status,
+    CASE WHEN motiv_esuare IS NULL THEN 'SUCCESS' ELSE 'FAIL' END AS status,
     motiv_esuare
 FROM verificare;
 
 -- 11.5
-
 INSERT INTO Plati (
     card_id, valuta_id, suma_totala, nume_destinatie,
     suma_valuta, suma_split_RON, rata_conversie,
-    data_tranzactie, status, motiv_esuare
+    data, status, motiv_esuare
 )
 WITH params AS (
     SELECT
-        '4539111122223333' AS numar_card,
-        NULL               AS pin_introdus,
-        '312'              AS cvv_introdus,
-        DATE '2025-05-31'  AS data_exp_introdusa,
-        30.00              AS suma_totala,
-        'Netflix'          AS nume_destinatie,
-        DATE '2027-11-23'  AS data_tranzactie
+        '4539111122223333'          AS numar_card,
+        CAST(NULL AS VARCHAR2(4))   AS pin_introdus,
+        '312'                       AS cvv_introdus,
+        DATE '2025-05-31'           AS data_exp_introdusa,
+        30.00                       AS suma_totala,
+        'Netflix'                   AS nume_destinatie,
+        DATE '2027-11-23'           AS data_tranzactie
     FROM dual
 ),
 card_info AS (
@@ -763,30 +779,29 @@ verificare AS (
 )
 SELECT
     card_id, valuta_id, suma_totala, nume_destinatie,
-    CASE WHEN motiv_esuare IS NOT NULL THEN 0.00 WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN suma_totala ELSE sold_valuta END AS suma_valuta,
+    CASE WHEN motiv_esuare IS NOT NULL THEN suma_totala WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN suma_totala ELSE sold_valuta END AS suma_valuta,
     CASE WHEN motiv_esuare IS NOT NULL THEN 0.00 WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN 0.00 ELSE ROUND((suma_totala - sold_valuta) * rata_schimb, 2) END AS suma_split_RON,
     CASE WHEN motiv_esuare IS NOT NULL THEN NULL WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN NULL ELSE rata_schimb END AS rata_conversie,
     data_tranzactie,
-    CASE WHEN motiv_esuare IS NULL THEN 'SUCCES' ELSE 'FAILED' END AS status,
+    CASE WHEN motiv_esuare IS NULL THEN 'SUCCESS' ELSE 'FAIL' END AS status,
     motiv_esuare
 FROM verificare;
 
 -- 11.6
-
 INSERT INTO Plati (
     card_id, valuta_id, suma_totala, nume_destinatie,
     suma_valuta, suma_split_RON, rata_conversie,
-    data_tranzactie, status, motiv_esuare
+    data, status, motiv_esuare
 )
 WITH params AS (
     SELECT
-        '4916111122223333' AS numar_card,
-        NULL               AS pin_introdus,
-        '704'              AS cvv_introdus,
-        DATE '2028-09-30'  AS data_exp_introdusa,
-        120.00             AS suma_totala,
-        'Apple Services'   AS nume_destinatie,
-        DATE '2027-11-24'  AS data_tranzactie
+        '4916111122223333'          AS numar_card,
+        CAST(NULL AS VARCHAR2(4))   AS pin_introdus,
+        '704'                       AS cvv_introdus,
+        DATE '2028-09-30'           AS data_exp_introdusa,
+        120.00                      AS suma_totala,
+        'Apple Services'            AS nume_destinatie,
+        DATE '2027-11-24'           AS data_tranzactie
     FROM dual
 ),
 card_info AS (
@@ -836,11 +851,11 @@ verificare AS (
 )
 SELECT
     card_id, valuta_id, suma_totala, nume_destinatie,
-    CASE WHEN motiv_esuare IS NOT NULL THEN 0.00 WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN suma_totala ELSE sold_valuta END AS suma_valuta,
+    CASE WHEN motiv_esuare IS NOT NULL THEN suma_totala WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN suma_totala ELSE sold_valuta END AS suma_valuta,
     CASE WHEN motiv_esuare IS NOT NULL THEN 0.00 WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN 0.00 ELSE ROUND((suma_totala - sold_valuta) * rata_schimb, 2) END AS suma_split_RON,
     CASE WHEN motiv_esuare IS NOT NULL THEN NULL WHEN cod_valuta = 'RON' OR sold_valuta >= suma_totala THEN NULL ELSE rata_schimb END AS rata_conversie,
     data_tranzactie,
-    CASE WHEN motiv_esuare IS NULL THEN 'SUCCES' ELSE 'FAILED' END AS status,
+    CASE WHEN motiv_esuare IS NULL THEN 'SUCCESS' ELSE 'FAIL' END AS status,
     motiv_esuare
 FROM verificare;
 
@@ -848,11 +863,10 @@ FROM verificare;
 
 -- 12.1 schimb valutar reusit RON -> EUR (Popescu Andrei)
 INSERT INTO Transferuri_Interne (
-    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
     suma_primita, data_tranzactie, status, motiv_esuare
 )
 SELECT
-    Transferuri_Interne_id_SEQ.NEXTVAL,
     (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
      WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
        AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON'),
@@ -864,11 +878,10 @@ FROM dual;
 
 -- 12.2 schimb valutar reusit EUR -> RON (Ionescu Maria)
 INSERT INTO Transferuri_Interne (
-    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
     suma_primita, data_tranzactie, status, motiv_esuare
 )
 SELECT
-    Transferuri_Interne_id_SEQ.NEXTVAL,
     (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
      WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
        AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'EUR'),
@@ -880,11 +893,10 @@ FROM dual;
 
 -- 12.3 transfer intern esuat catre contul inactiv GBP (Ionescu Maria)
 INSERT INTO Transferuri_Interne (
-    id, cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
+    cont_sursa_id, cont_destinatie_id, suma_trimisa, rata_conversie,
     suma_primita, data_tranzactie, status, motiv_esuare
 )
 SELECT
-    Transferuri_Interne_id_SEQ.NEXTVAL,
     (SELECT cc.id FROM Conturi_Curente cc, Clienti cl, Valute v
      WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
        AND cl.nume = 'Ionescu' AND cl.prenume = 'Maria' AND v.Cod = 'RON'),
@@ -961,19 +973,6 @@ INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma
 SELECT
     cl.id,
     cc.id,
-    (SELECT id FROM Abonamente WHERE denumire = 'Standard'),
-    0.00,
-    DATE '2026-11-01',
-    'SUCCES',
-    NULL
-FROM Clienti cl, Conturi_Curente cc, Valute v
-WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
-  AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON';
-
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-SELECT
-    cl.id,
-    cc.id,
     (SELECT id FROM Abonamente WHERE denumire = 'Metal'),
     54.99,
     DATE '2026-11-05',
@@ -1008,7 +1007,6 @@ SELECT
 FROM Clienti cl, Conturi_Curente cc, Valute v
 WHERE cc.client_id = cl.id AND cc.valuta_id = v.Id
   AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei' AND v.Cod = 'RON';
-
 
 -- #15 - Beneficii_Abonament_NM
 
@@ -1217,15 +1215,35 @@ WHERE ce.client_id = cl.id AND ce.valuta_id = v.Id
 
 -- #19 - Portofele_Puncte
 
-INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
+-- 1. Popescu Andrei (id = 200)
+INSERT INTO Portofele_Puncte (id, sold, data_creare)
 SELECT cl.id, 1500, DATE '2026-01-10'
 FROM Clienti cl
 WHERE cl.nume = 'Popescu' AND cl.prenume = 'Andrei';
 
-INSERT INTO Portofele_Puncte (client_id, sold, data_creare)
+-- 2. Ionescu Maria (id = 201)
+INSERT INTO Portofele_Puncte (id, sold, data_creare)
 SELECT cl.id, 0, DATE '2026-02-03'
 FROM Clienti cl
 WHERE cl.nume = 'Ionescu' AND cl.prenume = 'Maria';
+
+-- 3. Vasilache Elena (id = 202)
+INSERT INTO Portofele_Puncte (id, sold, data_creare)
+SELECT cl.id, 3200, DATE '2025-12-15'
+FROM Clienti cl
+WHERE cl.nume = 'Vasilache' AND cl.prenume = 'Elena';
+
+-- 4. Tudorache Ioana (id = 203)
+INSERT INTO Portofele_Puncte (id, sold, data_creare)
+SELECT cl.id, 450, DATE '2025-11-10'
+FROM Clienti cl
+WHERE cl.nume = 'Tudorache' AND cl.prenume = 'Ioana';
+
+-- 5. Pop Vasile (id = 204)
+INSERT INTO Portofele_Puncte (id, sold, data_creare)
+SELECT cl.id, 100, DATE '2025-11-20'
+FROM Clienti cl
+WHERE cl.nume = 'Pop' AND cl.prenume = 'Vasile';
 
 -- #20 - Optiuni_Rascumparare
 
@@ -1241,35 +1259,29 @@ VALUES ('Reducere abonament Plus', NULL, 2500, 50);
 INSERT INTO Optiuni_Rascumparare (denumire, descriere, cost, stoc_disponibil)
 VALUES ('Casti wireless', 'Casti Bluetooth cu stoc limitat', 25000, 0);
 
-    -- #21 - Tranzactii_Puncte
+-- #21 - Tranzactii_Puncte
 
-    -- CASTIGARE: puncte primite pentru o plata (suma pozitiva)
-    INSERT INTO Tranzactii_Puncte
-        (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-    VALUES (
-        85, 'CASTIGARE', DATE '2026-11-20',
-        (SELECT pp.id FROM Portofele_Puncte pp, Clienti cl
-        WHERE pp.client_id = cl.id AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei'),
-        (SELECT MIN(p.id) FROM Plati p WHERE p.nume_destinatie = 'Mega Image'),
-        NULL
-    );
+-- CASTIGARE: puncte primite pentru o plata (suma pozitiva)
+INSERT INTO Tranzactii_Puncte
+    (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
+VALUES (
+    85, 'CASTIGARE', DATE '2026-11-20',
+    (SELECT pp.id FROM Portofele_Puncte pp, Clienti cl
+     WHERE pp.id = cl.id AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei'),
+    (SELECT MIN(p.id) FROM Plati p WHERE p.nume_destinatie = 'Mega Image'),
+    NULL
+);
 
-    -- RASCUMPARARE: puncte cheltuite pe o optiune (suma negativa)
-    INSERT INTO Tranzactii_Puncte
-        (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
-    VALUES (
-        -800, 'RASCUMPARARE', DATE '2026-11-25',
-        (SELECT pp.id FROM Portofele_Puncte pp, Clienti cl
-        WHERE pp.client_id = cl.id AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei'),
-        NULL,
-        (SELECT o.id FROM Optiuni_Rascumparare o WHERE o.denumire = 'Cafea gratuita')
-    );
-
-SELECT 'Portofele_Puncte' AS tabel, COUNT(*) AS randuri FROM Portofele_Puncte
-UNION ALL
-SELECT 'Optiuni_Rascumparare', COUNT(*) FROM Optiuni_Rascumparare
-UNION ALL
-SELECT 'Tranzactii_Puncte', COUNT(*) FROM Tranzactii_Puncte;
+-- RASCUMPARARE: puncte cheltuite pe o optiune (suma negativa)
+INSERT INTO Tranzactii_Puncte
+    (suma, tip_operatiune, data_tranzactie, portofel_id, plata_referinta_id, optiune_rascumparare_id)
+VALUES (
+    -800, 'RASCUMPARARE', DATE '2026-11-25',
+    (SELECT pp.id FROM Portofele_Puncte pp, Clienti cl
+     WHERE pp.id = cl.id AND cl.nume = 'Popescu' AND cl.prenume = 'Andrei'),
+    NULL,
+    (SELECT o.id FROM Optiuni_Rascumparare o WHERE o.denumire = 'Cafea gratuita')
+);
 
 -- #22 - Campanii_Referral
 -- (aceeasi campanie se repeta lunar; fiecare dureaza cel mult o luna)
@@ -1292,15 +1304,15 @@ VALUES ('Invita un prieten', DATE '2027-01-01', DATE '2027-01-31', 3, 30, 'INACT
 -- #23 - Recompense_referral_nm
 
 INSERT INTO Recompense_Referral_NM (id_recompensa,id_abonament,id_campanie,suma)
-VALUES (100000001,1,2201,500);
+VALUES (100000001,101,2201,500);
 INSERT INTO Recompense_Referral_NM (id_recompensa,id_abonament,id_campanie,suma)
-VALUES (100000002,2,2202,700);
+VALUES (100000002,102,2202,700);
 
 
 -- #24 - Invitatii_Referral
+-- #24 - Invitatii_Referral
 
 -- 24.1 invitatie completata (campania din octombrie)
-
 INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
 VALUES (
     (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
@@ -1310,53 +1322,30 @@ VALUES (
 );
 
 -- 24.2 invitatie expirata (campania din octombrie)
-
 INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
 VALUES (
     (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
-    (SELECT id FROM Clienti WHERE nume = 'Georgescu' AND prenume = 'Radu'),
+    (SELECT id FROM Clienti WHERE nume = 'Vasilache' AND prenume = 'Elena'),
     (SELECT id FROM Campanii_Referral WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-10-01'),
     'EXPIRED', DATE '2026-10-20'
 );
 
 -- 24.3 invitatie completata (campania din noiembrie)
-
 INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
 VALUES (
     (SELECT id FROM Clienti WHERE nume = 'Ionescu' AND prenume = 'Maria'),
-    (SELECT id FROM Clienti WHERE nume = 'Stan' AND prenume = 'Elena'),
+    (SELECT id FROM Clienti WHERE nume = 'Tudorache' AND prenume = 'Ioana'),
     (SELECT id FROM Campanii_Referral WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-11-01'),
     'COMPLETED', DATE '2026-11-10'
 );
 
--- 24.4 invitatie expirata (campania din noiembrie)
-
+-- 24.4 invitatie in asteptare (Black Friday)
 INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
 VALUES (
-    (SELECT id FROM Clienti WHERE nume = 'Ionescu' AND prenume = 'Maria'),
-    (SELECT id FROM Clienti WHERE nume = 'Moldovan' AND prenume = 'Victor'),
-    (SELECT id FROM Campanii_Referral WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-11-01'),
-    'EXPIRED', DATE '2026-11-18'
-);
-
--- 24.5 invitatie in asteptare (Black Friday)
-
-INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
-VALUES (
-    (SELECT id FROM Clienti WHERE nume = 'Popescu' AND prenume = 'Andrei'),
-    (SELECT id FROM Clienti WHERE nume = 'Dumitrescu' AND prenume = 'Ana'),
+    (SELECT id FROM Clienti WHERE nume = 'Vasilache' AND prenume = 'Elena'),
+    (SELECT id FROM Clienti WHERE nume = 'Pop' AND prenume = 'Vasile'),
     (SELECT id FROM Campanii_Referral WHERE denumire = 'Black Friday Referral' AND data_inceput = DATE '2026-11-20'),
     'PENDING', DATE '2026-11-25'
-);
-
--- 24.6 invitatie in asteptare (campania din decembrie)
-
-INSERT INTO Invitatii_Referral (client_invita_id, client_nou_id, campanie_id, status, data_invitatie)
-VALUES (
-    (SELECT id FROM Clienti WHERE nume = 'Ionescu' AND prenume = 'Maria'),
-    (SELECT id FROM Clienti WHERE nume = 'Ilie' AND prenume = 'Sorina'),
-    (SELECT id FROM Campanii_Referral WHERE denumire = 'Invita un prieten' AND data_inceput = DATE '2026-12-01'),
-    'PENDING', DATE '2026-12-04'
 );
 
 -- #25 - Istoric_Referral
