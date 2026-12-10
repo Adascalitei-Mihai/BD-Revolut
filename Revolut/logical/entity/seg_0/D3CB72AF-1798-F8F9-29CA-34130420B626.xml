@@ -74,21 +74,6 @@
 <logicalDatatype>LOGDT007</logicalDatatype>
 <ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="portofel_id" id="96F4A845-C4A5-C249-9175-B9F51C8163DC">
-<createdBy>Costin-Daniel</createdBy>
-<createdTime>2026-11-12 09:52:22 UTC</createdTime>
-<generatorID>C9D3CF59-C5C1-A85F-BA5A-11DB0B0E5949</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<engineerTo>
-<item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="true"/>
-</engineerTo>
-<referedAttribute>3666951E-C608-0722-23FC-A5622A66D6A6</referedAttribute>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,8,</ownDataTypeParameters>
-</Attribute>
 <Attribute name="plata_referinta_id" id="3D3AC971-EC72-1CED-BF9C-79A2B3C14175">
 <createdBy>Costin-Daniel</createdBy>
 <createdTime>2026-11-12 09:54:09 UTC</createdTime>
@@ -103,7 +88,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>11</dataTypePrecision>
-<ownDataTypeParameters>,11,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="optiune_rascumparare_id" id="44161E64-2CF3-B06B-E94F-624CA0E6BF42">
 <createdBy>Costin-Daniel</createdBy>
@@ -119,7 +104,22 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>10</dataTypePrecision>
-<ownDataTypeParameters>,10,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
+</Attribute>
+<Attribute name="portofel_id" id="9860E166-49B5-7FDB-017C-BDF443AB12C0">
+<createdBy>mihaiadascalitei</createdBy>
+<createdTime>2026-12-09 19:23:48 UTC</createdTime>
+<generatorID>C9D3CF59-C5C1-A85F-BA5A-11DB0B0E5949</generatorID>
+<ownerDesignName>Revolut</ownerDesignName>
+<engineerTo>
+<item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="true"/>
+</engineerTo>
+<referedAttribute>FC4C2985-9688-6F2B-5053-59A47316DDD8</referedAttribute>
+<useDomainConstraints>false</useDomainConstraints>
+<use>1</use>
+<logicalDatatype>LOGDT019</logicalDatatype>
+<dataTypePrecision>8</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">

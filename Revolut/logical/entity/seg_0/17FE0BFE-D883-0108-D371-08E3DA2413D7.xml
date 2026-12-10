@@ -15,20 +15,7 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
-<Attribute name="id" id="3666951E-C608-0722-23FC-A5622A66D6A6">
-<createdBy>Costin-Daniel</createdBy>
-<createdTime>2026-10-24 10:27:29 UTC</createdTime>
-<ownerDesignName>Revolut</ownerDesignName>
-<engineerTo>
-<item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="true"/>
-</engineerTo>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,8,</ownDataTypeParameters>
-</Attribute>
-<Attribute name="client_id" id="FC4C2985-9688-6F2B-5053-59A47316DDD8">
+<Attribute name="id" id="FC4C2985-9688-6F2B-5053-59A47316DDD8">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 19:20:16 UTC</createdTime>
 <generatorID>93F57A40-76EB-6BA0-C134-88476B30C6F6</generatorID>
@@ -41,7 +28,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,8,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="sold" id="C3A20CB5-EB1A-9A99-6015-34A9BA33EBC6">
 <createdBy>Costin-Daniel</createdBy>
@@ -74,28 +61,15 @@
 </Attribute>
 </attributes>
 <identifiers itemClass="oracle.dbtools.crest.model.design.logical.CandidateKey">
-<identifier id="065CE950-D486-C1C5-02D3-83FA58792F26" name="Portofele_Puncte PK">
-<createdBy>Costin-Daniel</createdBy>
-<createdTime>2026-10-24 10:27:51 UTC</createdTime>
+<identifier id="2E6390FE-5C4B-6E03-FBC6-F79C813EFD6F" name="Portofele_Puncte PK">
+<createdBy>mihaiadascalitei</createdBy>
+<createdTime>2026-12-09 19:22:48 UTC</createdTime>
 <ownerDesignName>Revolut</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>
 <item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="false"/>
 </engineerTo>
 <pk>true</pk>
-<usedAttributes>
-<attributeRef>3666951E-C608-0722-23FC-A5622A66D6A6</attributeRef>
-</usedAttributes>
-</identifier>
-<identifier id="26DDA931-28B9-BA57-D33A-7FD1C0E93B0C" name="Portofele_Puncte_client_id_uk">
-<createdBy>Costin-Daniel</createdBy>
-<createdTime>2026-11-16 17:09:53 UTC</createdTime>
-<ownerDesignName>Revolut</ownerDesignName>
-<shouldEngineer>false</shouldEngineer>
-<engineerTo>
-<item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="false"/>
-</engineerTo>
-<newElementsIDs>FC4C2985-9688-6F2B-5053-59A47316DDD8</newElementsIDs>
 <usedAttributes>
 <attributeRef>FC4C2985-9688-6F2B-5053-59A47316DDD8</attributeRef>
 </usedAttributes>

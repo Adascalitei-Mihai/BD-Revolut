@@ -15,10 +15,10 @@
 <minVolumes>0</minVolumes>
 <normalForm>Third</normalForm>
 <attributes itemClass="oracle.dbtools.crest.model.design.logical.Attribute">
-<Attribute name="id" id="20420B78-8D9B-1FB2-2120-210FACBAD220">
+<Attribute name="id" id="3E1DFE82-C4D2-7E26-DA1D-1A1DF84384F7">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 19:23:13 UTC</createdTime>
-<generatorID>79BFCFAC-EBF7-867B-1D68-26B3770900C3</generatorID>
+<createdTime>2026-12-09 19:10:14 UTC</createdTime>
+<generatorID>6C08E898-CB73-9B72-B86C-E3C5E03EE505</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <engineerTo>
 <item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="true"/>
@@ -28,7 +28,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="cnp" id="2515A7D3-87C5-79AA-1F3F-BB381B5F8362">
 <createdBy>mihaiadascalitei</createdBy>
@@ -81,7 +81,7 @@
 </engineerTo>
 <pk>true</pk>
 <usedAttributes>
-<attributeRef>20420B78-8D9B-1FB2-2120-210FACBAD220</attributeRef>
+<attributeRef>3E1DFE82-C4D2-7E26-DA1D-1A1DF84384F7</attributeRef>
 </usedAttributes>
 </identifier>
 <identifier id="729B3617-6540-637F-EFEF-55B58202A0E8" name="cnp_UK">

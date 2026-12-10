@@ -27,19 +27,17 @@
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>193C7394-FBC5-FF54-78C4-6305228A8795</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
+<constraintName>rate_conv_rata_sch_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>15</dataTypePrecision>
 <dataTypeScale>6</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="rata_schimb &gt; 0"/>
+</checkConstraint>
 <ownDataTypeParameters>,15,6</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-<description>rata_schimb&gt;0</description>
-</rangeDef>
-</listOfRanges>
 </Column>
 <Column name="data_actualizare" id="F20E6164-C501-BB9E-34CF-24DC3724FBFD">
 <createdBy>mihaiadascalitei</createdBy>
@@ -60,8 +58,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -76,8 +74,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>

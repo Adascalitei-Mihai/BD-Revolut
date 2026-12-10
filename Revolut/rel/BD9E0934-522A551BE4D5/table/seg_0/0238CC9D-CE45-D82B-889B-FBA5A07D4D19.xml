@@ -43,57 +43,51 @@
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>0C08E02E-9C8E-D054-7E45-0691A65B1F9B</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
+<constraintName>ist_dobanzi_sold_init_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>15</dataTypePrecision>
 <dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="sold_initial &gt;= 0"/>
+</checkConstraint>
 <ownDataTypeParameters>,15,2</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-<description>sold_initial&gt;=0</description>
-</rangeDef>
-</listOfRanges>
 </Column>
 <Column name="rata_dobanda_zilnica" id="AD3FF1A9-8509-8503-8953-FC4680C6E3F3">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>B9ECD369-11B0-5E52-F003-5C95EB5F2DB9</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
+<constraintName>ist_dob_r_dob_zil_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>7</dataTypePrecision>
 <dataTypeScale>6</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="rata_dobanda_zilnica &gt;= 0"/>
+</checkConstraint>
 <ownDataTypeParameters>,7,6</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-<description>rata_dobanda_zilnica&gt;=0</description>
-</rangeDef>
-</listOfRanges>
 </Column>
 <Column name="suma_generata" id="BA8C289C-D5CE-E4B6-E6B6-4C9130792D74">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>7B9D0341-376C-93D8-A9C0-9D01F6BBCAE5</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
+<constraintName>ist_dob_sum_gen_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>10</dataTypePrecision>
 <dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="suma_generata &gt;= 0"/>
+</checkConstraint>
 <ownDataTypeParameters>,10,2</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-<description>suma_generata&gt;=0</description>
-</rangeDef>
-</listOfRanges>
 </Column>
 <Column name="status" id="B77FA75C-8BE8-8C69-84BC-8EE30B1B239F">
 <createdBy>mihaiadascalitei</createdBy>

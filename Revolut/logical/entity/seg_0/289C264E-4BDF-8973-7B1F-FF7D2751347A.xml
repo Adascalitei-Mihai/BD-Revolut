@@ -41,7 +41,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,8,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="valuta_id" id="46A572D6-636D-43F7-F78C-714F5F2FF13B">
 <createdBy>Innovation</createdBy>
@@ -56,7 +56,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>3</dataTypePrecision>
-<ownDataTypeParameters>,3,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="sold" id="D1CB4ACE-E958-675B-6100-E18A7E3A7E51">
 <createdBy>mihaiadascalitei</createdBy>
@@ -126,6 +126,7 @@
 </usedAttributes>
 </identifier>
 <identifier id="29DD5300-F55E-41EE-A2D1-D6BC45A43C25" name="CE_client_valuta_uk">
+<createdTime>2026-12-09 19:09:13 UTC</createdTime>
 <ownerDesignName>Revolut</ownerDesignName>
 <shouldEngineer>false</shouldEngineer>
 <engineerTo>

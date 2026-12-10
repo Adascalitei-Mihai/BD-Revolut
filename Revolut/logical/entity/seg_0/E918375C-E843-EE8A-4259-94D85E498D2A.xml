@@ -41,7 +41,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>9</dataTypePrecision>
-<ownDataTypeParameters>,9,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="sold_initial" id="0C08E02E-9C8E-D054-7E45-0691A65B1F9B">
 <createdBy>bianc</createdBy>
@@ -50,18 +50,16 @@
 <engineerTo>
 <item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="true"/>
 </engineerTo>
+<constraintName>ist_dobanzi_sold_init_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>15</dataTypePrecision>
 <dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="sold_initial &gt;= 0"/>
+</checkConstraint>
 <ownDataTypeParameters>,15,2</ownDataTypeParameters>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-<description>sold_initial&gt;=0</description>
-</rangeDef>
-</listOfRanges>
 </Attribute>
 <Attribute name="rata_dobanda_zilnica" id="B9ECD369-11B0-5E52-F003-5C95EB5F2DB9">
 <createdBy>bianc</createdBy>
@@ -70,18 +68,16 @@
 <engineerTo>
 <item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="true"/>
 </engineerTo>
+<constraintName>ist_dob_r_dob_zil_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>7</dataTypePrecision>
 <dataTypeScale>6</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="rata_dobanda_zilnica &gt;= 0"/>
+</checkConstraint>
 <ownDataTypeParameters>,7,6</ownDataTypeParameters>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-<description>rata_dobanda_zilnica&gt;=0</description>
-</rangeDef>
-</listOfRanges>
 </Attribute>
 <Attribute name="suma_generata" id="7B9D0341-376C-93D8-A9C0-9D01F6BBCAE5">
 <createdBy>bianc</createdBy>
@@ -90,18 +86,16 @@
 <engineerTo>
 <item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="true"/>
 </engineerTo>
+<constraintName>ist_dob_sum_gen_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>10</dataTypePrecision>
 <dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="suma_generata &gt;= 0"/>
+</checkConstraint>
 <ownDataTypeParameters>,10,2</ownDataTypeParameters>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-<description>suma_generata&gt;=0</description>
-</rangeDef>
-</listOfRanges>
 </Attribute>
 <Attribute name="status" id="ECFB0E0A-71EF-460E-F33B-42B7713187E8">
 <createdBy>bianc</createdBy>

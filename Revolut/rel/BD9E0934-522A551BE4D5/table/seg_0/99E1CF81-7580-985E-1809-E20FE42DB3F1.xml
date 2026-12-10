@@ -22,7 +22,6 @@
 <identityColumn>true</identityColumn>
 <autoIncrementStartWith>1200</autoIncrementStartWith>
 <autoIncrementCycle>false</autoIncrementCycle>
-<autoIncrementGenerateTrigger>false</autoIncrementGenerateTrigger>
 </Column>
 <Column name="suma_trimisa" id="AE38DDEB-3EB0-0E7D-4685-68AC98F9B946">
 <createdBy>mihaiadascalitei</createdBy>
@@ -120,7 +119,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>9</dataTypePrecision>
-<ownDataTypeParameters>,9,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -136,64 +135,12 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>9</dataTypePrecision>
-<ownDataTypeParameters>,9,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
 <colAssociation fkAssociation="76EDD544-1964-C1A6-D779-30BA008B44D3" referredColumn="7DE196EA-04A8-5BA5-4B54-3C409C634B46"/>
 </associations>
-</Column>
-<Column name="Id11" id="5D2CBE30-786E-E92C-7216-1911CC2BC188">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 16:21:18 UTC</createdTime>
-<generatorID>A2FCCB84-826C-66FF-5170-B4AA95223849</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
-<previousColumn>false</previousColumn>
-<autoIncrementCycle>false</autoIncrementCycle>
-</Column>
-<Column name="Id12" id="ADC1706D-2E1E-85E4-067F-27187826A133">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 16:21:18 UTC</createdTime>
-<generatorID>BFD7E91A-1465-B179-59D5-8F9F6B58BD3E</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
-<previousColumn>false</previousColumn>
-<autoIncrementCycle>false</autoIncrementCycle>
-</Column>
-<Column name="Id112" id="1385632C-88D4-9A08-CB85-9EB110B17F1B">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:04:34 UTC</createdTime>
-<generatorID>A2FCCB84-826C-66FF-5170-B4AA95223849</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
-<previousColumn>false</previousColumn>
-<autoIncrementCycle>false</autoIncrementCycle>
-</Column>
-<Column name="Id122" id="3146D07E-AAFD-DCD3-7FCA-48184903FE3F">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:04:34 UTC</createdTime>
-<generatorID>BFD7E91A-1465-B179-59D5-8F9F6B58BD3E</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
-<previousColumn>false</previousColumn>
-<autoIncrementCycle>false</autoIncrementCycle>
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">

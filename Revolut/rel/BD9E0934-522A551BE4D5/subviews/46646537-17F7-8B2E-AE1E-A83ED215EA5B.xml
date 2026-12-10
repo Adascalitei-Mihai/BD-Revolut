@@ -20,25 +20,25 @@
 <bounds x="260" y="440" width="170" height="110"/>
 <generatorID>89DBB0EA-7C15-DAD0-F1CB-F3590B37FE05</generatorID>
 </OView>
-<OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="598692AC-8E95-3F55-FD59-0880BCFF8E1A" otype="Table" vid="77B5A20F-B181-4C4A-0A6E-306FB0D5CF38">
+<OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="A68466D0-6DE3-53C8-2D22-C8E4ACA72091" otype="Table" vid="24D40B9D-622C-7411-64F5-ABD9529B73D4">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
-<bounds x="120" y="160" width="170" height="110"/>
+<bounds x="90" y="100" width="170" height="110"/>
 <generatorID>27C1553B-8500-61BD-37B3-E6ABC8AFC62C</generatorID>
 </OView>
-<OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="8450C535-2BCA-951D-6841-34E574C2C6E6" otype="Table" vid="8AAA8C78-CF3B-3B83-B685-8578FBC9D55A">
+<OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="AA3D1ABD-AE0F-7BFA-403E-C6775C8006EF" otype="Table" vid="9FE57741-C62B-D8D1-59EE-EDD56E1FE9CF">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
-<bounds x="130" y="180" width="170" height="110"/>
+<bounds x="100" y="120" width="170" height="110"/>
 <generatorID>3D30E2E1-24C6-E44D-0798-F270CE603E97</generatorID>
 </OView>
 </objectViews>
 <connectors>
-<Connector class="oracle.dbtools.crest.swingui.relational.TVFKRelation" oid="24DCF057-37DF-C6DF-E410-EFDF0F95A9D7" otype="FKIndexAssociation" vid_source="77B5A20F-B181-4C4A-0A6E-306FB0D5CF38" vid_target="8AAA8C78-CF3B-3B83-B685-8578FBC9D55A">
+<Connector class="oracle.dbtools.crest.swingui.relational.TVFKRelation" oid="201F99BA-D376-0161-9E8C-8E0D6304F3A4" otype="FKIndexAssociation" vid_source="24D40B9D-622C-7411-64F5-ABD9529B73D4" vid_target="9FE57741-C62B-D8D1-59EE-EDD56E1FE9CF">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
 <backgroundColor>-16777216</backgroundColor>
 <lineWidth>1</lineWidth>
 <points>
-<point x="290" y="240"/>
-<point x="130" y="240"/>
+<point x="260" y="165"/>
+<point x="100" y="165"/>
 </points>
 </Connector>
 </connectors>

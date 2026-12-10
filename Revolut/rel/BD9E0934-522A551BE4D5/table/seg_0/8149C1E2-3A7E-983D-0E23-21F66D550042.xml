@@ -31,11 +31,11 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="C53061CE-8DEB-98B1-F3BE-FAD605C6A0A6" referredColumn="7A9DEB2A-92DD-3549-2F6F-EECB6C40DEC0"/>
+<colAssociation fkAssociation="432BD5D9-A5D5-651B-30B6-911C3475F7EA" referredColumn="29A1589E-3503-A030-2079-1D0429EF0D4B"/>
 </associations>
 </Column>
 <Column name="client_nou_id" id="F70E4674-61E1-692F-D317-54A308635D85">
@@ -51,11 +51,11 @@
 <checkConstraint>
 <implementationDef dbType="Generic Constraint" definition="client_invita_id &lt;&gt; client_nou_id"/>
 </checkConstraint>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,8,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="F84E916B-087F-9F17-5A6D-6F101684A146" referredColumn="7A9DEB2A-92DD-3549-2F6F-EECB6C40DEC0"/>
+<colAssociation fkAssociation="F5D6FB5C-294A-2602-62B8-AAC9321C0E8E" referredColumn="29A1589E-3503-A030-2079-1D0429EF0D4B"/>
 </associations>
 </Column>
 <Column name="campanie_id" id="6AB3AF60-7132-E809-90EF-7A414E2F291D">
@@ -67,7 +67,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>4</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
+<ownDataTypeParameters>,4,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -128,9 +128,9 @@
 <colUsage columnID="6AB3AF60-7132-E809-90EF-7A414E2F291D"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="196BE1A4-A78D-F424-BB2D-9F2E301DF408" name="clienti_inv_invita_fk">
+<ind_PK_UK id="7AD7368B-81AE-6DF0-29B6-04D8CF96BD89" name="clienti_inv_invita_fk">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<createdTime>2026-12-09 19:18:04 UTC</createdTime>
 <generatorID>79CE133B-A089-4AA9-E40F-8FCA196218E1</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <indexState>Foreign Key</indexState>
@@ -139,9 +139,9 @@
 <colUsage columnID="2F4720A7-7AD5-C0DA-2410-115FC25DBDC3"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="2C261D40-9E7D-1AA7-59DB-64CC0A3261AA" name="clienti_inv_nou_fk">
+<ind_PK_UK id="68EEA79B-D245-C76B-92A8-AFCA19CB0454" name="clienti_inv_nou_fk">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<createdTime>2026-12-09 19:18:04 UTC</createdTime>
 <generatorID>AF76FF0E-0FEC-B0C6-7EB7-9D211FD3FCD7</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <indexState>Foreign Key</indexState>

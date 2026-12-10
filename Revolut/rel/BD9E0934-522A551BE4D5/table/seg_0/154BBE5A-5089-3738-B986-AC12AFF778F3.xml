@@ -35,7 +35,7 @@
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="DCA1F166-8393-EAF7-8121-13F5FFBF39D0" referredColumn="7A9DEB2A-92DD-3549-2F6F-EECB6C40DEC0"/>
+<colAssociation fkAssociation="AAC1F853-0114-223D-6A46-456DBCD6877E" referredColumn="29A1589E-3503-A030-2079-1D0429EF0D4B"/>
 </associations>
 </Column>
 <Column name="cont_RON_id" id="66990EC8-3161-02C6-FE1F-3BFF7BCC0BF4">
@@ -62,8 +62,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
@@ -75,19 +75,17 @@
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>ED2445D7-A9A8-4AFF-AC2F-F288EF99F7C2</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
+<constraintName>ist_plat_abon_suma_ck</constraintName>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>10</dataTypePrecision>
 <dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="suma &gt; 0"/>
+</checkConstraint>
 <ownDataTypeParameters>,10,2</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-<description>suma&gt;0</description>
-</rangeDef>
-</listOfRanges>
 </Column>
 <Column name="data_tranzactiei" id="92DAA671-18A5-182D-F718-834462C39817">
 <createdBy>mihaiadascalitei</createdBy>
@@ -166,9 +164,9 @@
 <colUsage columnID="66990EC8-3161-02C6-FE1F-3BFF7BCC0BF4"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="3A7EB9BF-1DC3-365C-9BB1-5B0AAED3D1B8" name="Clienti_istoric_p_a_fk">
+<ind_PK_UK id="A0C2102E-33C5-ECBF-A1E9-001B74D5DEA9" name="Clienti_istoric_p_a_fk">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<createdTime>2026-12-09 19:18:04 UTC</createdTime>
 <generatorID>DC704E80-4DE9-9B0D-BE36-51064C265BB7</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <indexState>Foreign Key</indexState>

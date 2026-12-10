@@ -15,15 +15,15 @@
 <generatorId>C2D127FF-D390-76B5-D97F-8BA65C8A1095</generatorId>
 <notation>1</notation>
 <objectViews>
+<OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="227FBC37-5F2D-004F-6A65-CEC867E4F5F6" otype="Table" vid="5EC4EA60-5C6E-BA9B-773F-98B3CAA3FD18">
+<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
+<bounds x="430" y="780" width="170" height="110"/>
+<generatorID>85F669E8-756D-5251-B1DF-C7C0FAC98D40</generatorID>
+</OView>
 <OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="3DE133B5-FF25-2F3D-79FE-0B85001A5828" otype="Table" vid="811563AD-A00A-8D8B-DE0B-2887A5F9D5BB">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
 <bounds x="200" y="320" width="170" height="110"/>
 <generatorID>6F545E12-0773-78DC-AA03-4786BCFD2830</generatorID>
-</OView>
-<OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="5AEF7AB2-70F5-DE57-90D7-352EB0BC30AF" otype="Table" vid="0B49A7F6-7650-D93B-47ED-DA8D813B3A7A">
-<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
-<bounds x="740" y="665" width="170" height="110"/>
-<generatorID>85F669E8-756D-5251-B1DF-C7C0FAC98D40</generatorID>
 </OView>
 <OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="99E1CF81-7580-985E-1809-E20FE42DB3F1" otype="Table" vid="33A86437-1848-9DA6-AD00-571ED0B21F23">
 <hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>

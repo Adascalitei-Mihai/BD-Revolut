@@ -1,7 +1,7 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="6D2BAC96-6A07-94B2-4766-D4FAF8AA9654" containerWithKeyObject="74108376-4592-36E6-589B-77775175A1D9" localFKIndex="D6F3CC16-5BE1-7FBD-8C75-BFACD5946CCB" name="Optiuni_Ras_T_P_fk">
+<FKIndexAssociation class="oracle.dbtools.crest.model.design.relational.FKIndexAssociation" directorySegmentName="seg_0" id="778EECC4-F6E6-E6ED-26DA-1DB7A42829B5" containerWithKeyObject="006A7ABD-7AE6-67B1-B078-FB381E73708D" localFKIndex="A39CF47F-3ADE-E035-879D-7BD74C6A55EC" name="Optiuni_Ras_T_P_fk">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-20 20:08:02 UTC</createdTime>
+<createdTime>2026-12-09 19:24:29 UTC</createdTime>
 <generatorID>318AA1B2-1B5E-4DE0-6728-D09D2E46E205</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <referredTableLongName>Optiuni_Rascumparare</referredTableLongName>

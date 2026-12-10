@@ -7,11 +7,10 @@
 <item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="true"/>
 </engineerTo>
 <sourcePk>6B5527DE-7B69-F6B9-AA61-E83C8C1BCFE0</sourcePk>
-<targetPk>065CE950-D486-C1C5-02D3-83FA58792F26</targetPk>
 <identifying>false</identifying>
 <nameOnSource>detine</nameOnSource>
 <nameOnTarget>apartine</nameOnTarget>
-<optionalSource>false</optionalSource>
+<optionalSource>true</optionalSource>
 <optionalTarget>false</optionalTarget>
 <sourceCardinality>1</sourceCardinality>
 <sourceEntity>4422AB30-5EE7-0559-184B-8B1F393BA063</sourceEntity>

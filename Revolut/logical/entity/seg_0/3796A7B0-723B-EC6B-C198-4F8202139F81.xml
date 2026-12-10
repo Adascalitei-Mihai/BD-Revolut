@@ -55,8 +55,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="suma_totala" id="DE6918F3-024B-73B6-A7DC-B10C2311E958">
 <createdBy>mihai</createdBy>
@@ -71,12 +71,10 @@
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>10</dataTypePrecision>
 <dataTypeScale>2</dataTypeScale>
+<checkConstraint>
+<implementationDef dbType="Generic Constraint" definition="suma_totala &gt; 0"/>
+</checkConstraint>
 <ownDataTypeParameters>,10,2</ownDataTypeParameters>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0.01</beginValue>
-</rangeDef>
-</listOfRanges>
 </Attribute>
 <Attribute name="nume_destinatie" id="7F8F2A6D-EB64-A70B-09CE-BC04A3633C69">
 <createdBy>mihai</createdBy>
@@ -105,14 +103,9 @@
 <dataTypePrecision>10</dataTypePrecision>
 <dataTypeScale>2</dataTypeScale>
 <checkConstraint>
-<implementationDef dbType="Generic Constraint" definition="suma_valuta &gt; 0 OR suma_split_RON &gt; 0"/>
+<implementationDef dbType="Generic Constraint" definition="suma_valuta &gt;= 0 AND (suma_valuta &gt; 0 OR suma_split_RON &gt; 0)"/>
 </checkConstraint>
 <ownDataTypeParameters>,10,2</ownDataTypeParameters>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-</rangeDef>
-</listOfRanges>
 </Attribute>
 <Attribute name="suma_split_RON" id="707BB793-1E6A-9EEC-C5CF-DC382A939FF2">
 <createdBy>mihai</createdBy>
@@ -131,11 +124,6 @@
 <implementationDef dbType="Generic Constraint" definition="(suma_split_RON &gt; 0 AND rata_conversie IS NOT NULL) OR (suma_split_RON = 0 AND rata_conversie IS NULL)"/>
 </checkConstraint>
 <ownDataTypeParameters>,10,2</ownDataTypeParameters>
-<listOfRanges>
-<rangeDef class="oracle.dbtools.crest.model.design.constraint.AVT">
-<beginValue>0</beginValue>
-</rangeDef>
-</listOfRanges>
 </Attribute>
 <Attribute name="rata_conversie" id="F652DCC7-0D58-9B2B-B6F5-6E0C46DB1461">
 <createdBy>mihai</createdBy>

@@ -28,21 +28,6 @@
 <dataTypePrecision>8</dataTypePrecision>
 <ownDataTypeParameters>,8,</ownDataTypeParameters>
 </Attribute>
-<Attribute name="id_informatii" id="35FEE0C1-9855-CB5A-970B-F8281D163A5E">
-<createdBy>Costin-Daniel</createdBy>
-<createdTime>2026-11-12 09:51:51 UTC</createdTime>
-<generatorID>93F57A40-76EB-6BA0-C134-88476B30C6F6</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<engineerTo>
-<item key="BD9E0934-1E7F-F3AF-8AE1-522A551BE4D5" value="true"/>
-</engineerTo>
-<referedAttribute>3666951E-C608-0722-23FC-A5622A66D6A6</referedAttribute>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,,</ownDataTypeParameters>
-</Attribute>
 <Attribute name="id_abonament" id="7D3170D1-B223-1399-9426-415A2C0A3520">
 <createdBy>kali</createdBy>
 <createdTime>2026-11-10 19:32:24 UTC</createdTime>
@@ -56,8 +41,8 @@
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,3,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="nume" id="7002E0F4-CAC2-05C5-F3F0-FCAE595DF159">
 <createdBy>kali</createdBy>

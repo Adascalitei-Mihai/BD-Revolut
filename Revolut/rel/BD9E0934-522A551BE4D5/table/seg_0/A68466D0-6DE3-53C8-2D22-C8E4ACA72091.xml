@@ -1,16 +1,16 @@
 <?xml version = '1.0' encoding = 'UTF-8'?>
-<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="598692AC-8E95-3F55-FD59-0880BCFF8E1A" name="Clienti">
+<Table class="oracle.dbtools.crest.model.design.relational.Table" directorySegmentName="seg_0" id="A68466D0-6DE3-53C8-2D22-C8E4ACA72091" name="Clienti">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<createdTime>2026-12-09 19:18:04 UTC</createdTime>
 <generatorID>4422AB30-5EE7-0559-184B-8B1F393BA063</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <allowColumnReorder>false</allowColumnReorder>
 <existDependencyGenerateInDDl>true</existDependencyGenerateInDDl>
 <parsed>true</parsed>
 <columns itemClass="oracle.dbtools.crest.model.design.relational.Column">
-<Column name="id" id="7A9DEB2A-92DD-3549-2F6F-EECB6C40DEC0">
+<Column name="id" id="29A1589E-3503-A030-2079-1D0429EF0D4B">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<createdTime>2026-12-09 19:18:04 UTC</createdTime>
 <generatorID>E70D2203-D06E-4B44-EFDB-D418C71CFAF7</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
@@ -20,41 +20,26 @@
 <ownDataTypeParameters>,8,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="id_informatii" id="0739D692-AC8F-E078-35CB-BBD8285F401B">
+<Column name="id_abonament" id="0B68475D-2FD8-20C0-5088-B9163784F47B">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
-<generatorID>35FEE0C1-9855-CB5A-970B-F8281D163A5E</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<useDomainConstraints>false</useDomainConstraints>
-<use>1</use>
-<logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,8,</ownDataTypeParameters>
-<autoIncrementCycle>false</autoIncrementCycle>
-<associations>
-<colAssociation fkAssociation="C247A258-4CE7-60B7-298F-74095E231394" referredColumn="56DDCB61-FC1B-D299-AB4C-32E953B6B707"/>
-</associations>
-</Column>
-<Column name="id_abonament" id="FB1CA3E9-5107-AF97-62D9-4AF5154BBF54">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<createdTime>2026-12-09 19:18:04 UTC</createdTime>
 <generatorID>7D3170D1-B223-1399-9426-415A2C0A3520</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <nullsAllowed>true</nullsAllowed>
 <useDomainConstraints>false</useDomainConstraints>
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
-<dataTypePrecision>1</dataTypePrecision>
-<ownDataTypeParameters>,1,</ownDataTypeParameters>
+<dataTypePrecision>3</dataTypePrecision>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 <previousColumn>false</previousColumn>
 <autoIncrementCycle>false</autoIncrementCycle>
 <associations>
-<colAssociation fkAssociation="B0144078-EA23-C352-CF99-F9A606D8E768" referredColumn="0815EAE7-F3EB-EC65-5913-7B902E3D1FFF"/>
+<colAssociation fkAssociation="F2E8105E-28B2-84F5-AD1C-E2D849E1B1C9" referredColumn="0815EAE7-F3EB-EC65-5913-7B902E3D1FFF"/>
 </associations>
 </Column>
-<Column name="nume" id="E7640AE5-F201-2107-5DA7-0DB8A6FD4E9A">
+<Column name="nume" id="3E79ABD8-5F88-4A77-91F5-F581EEE7F12A">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<createdTime>2026-12-09 19:18:04 UTC</createdTime>
 <generatorID>7002E0F4-CAC2-05C5-F3F0-FCAE595DF159</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
@@ -64,9 +49,9 @@
 <ownDataTypeParameters>30 CHAR,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="prenume" id="776A7F07-1F76-2F51-6601-528CE9EAE44F">
+<Column name="prenume" id="B9FA7119-82EF-CA7C-45EF-CE3FBF38D4CC">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<createdTime>2026-12-09 19:18:04 UTC</createdTime>
 <generatorID>36B65546-A1AF-219C-E05A-C38EA6AB6B69</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
@@ -76,9 +61,9 @@
 <ownDataTypeParameters>100 CHAR,,</ownDataTypeParameters>
 <autoIncrementCycle>false</autoIncrementCycle>
 </Column>
-<Column name="data_inregistrare" id="6DEA9CC8-8B26-2E43-4178-91460ECAC78C">
+<Column name="data_inregistrare" id="E257B274-1A81-60A5-480D-517DCBD11272">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<createdTime>2026-12-09 19:18:04 UTC</createdTime>
 <generatorID>20EF7F67-DE14-D736-24A7-595328EE7EA2</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <useDomainConstraints>false</useDomainConstraints>
@@ -89,49 +74,27 @@
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
-<ind_PK_UK id="F1EFE799-B706-25F8-0BDA-9171CDEAA823" name="Clienti_PK">
+<ind_PK_UK id="DACD319F-3B07-FAEF-481D-5C1145CE6D7B" name="Clienti_PK">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<createdTime>2026-12-09 19:18:04 UTC</createdTime>
 <generatorID>6B5527DE-7B69-F6B9-AA61-E83C8C1BCFE0</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <pk>true</pk>
 <indexState>Primary Constraint</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
-<colUsage columnID="7A9DEB2A-92DD-3549-2F6F-EECB6C40DEC0"/>
+<colUsage columnID="29A1589E-3503-A030-2079-1D0429EF0D4B"/>
 </indexColumnUsage>
 </ind_PK_UK>
-<ind_PK_UK id="D88A981C-F8FE-2DE3-1BCD-469C95AEDBAD" name="Clienti__IDX">
+<ind_PK_UK id="A864C0FF-3365-6906-0701-484EDB7D5DAC" name="abonamente_clienti_fk">
 <createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
-<ownerDesignName>Revolut</ownerDesignName>
-<indexState>Unique Plain Index</indexState>
-<isSurrogateKey>false</isSurrogateKey>
-<relationGeneratorID>93F57A40-76EB-6BA0-C134-88476B30C6F6</relationGeneratorID>
-<indexColumnUsage>
-<colUsage columnID="0739D692-AC8F-E078-35CB-BBD8285F401B"/>
-</indexColumnUsage>
-</ind_PK_UK>
-<ind_PK_UK id="54EC7E0A-53A3-ED17-321E-AAD369043BA4" name="abonamente_clienti_fk">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-11-28 17:13:27 UTC</createdTime>
+<createdTime>2026-12-09 19:18:04 UTC</createdTime>
 <generatorID>BBF06244-B830-433B-4AE1-FE93B426D1F4</generatorID>
 <ownerDesignName>Revolut</ownerDesignName>
 <indexState>Foreign Key</indexState>
 <isSurrogateKey>false</isSurrogateKey>
 <indexColumnUsage>
-<colUsage columnID="FB1CA3E9-5107-AF97-62D9-4AF5154BBF54"/>
-</indexColumnUsage>
-</ind_PK_UK>
-<ind_PK_UK id="14CFD047-12CF-D67B-A4A9-E0D3E77238CA" name="Clienti_Portofele_Puncte_fkv2">
-<createdBy>mihaiadascalitei</createdBy>
-<createdTime>2026-12-09 11:34:39 UTC</createdTime>
-<generatorID>93F57A40-76EB-6BA0-C134-88476B30C6F6</generatorID>
-<ownerDesignName>Revolut</ownerDesignName>
-<indexState>Foreign Key</indexState>
-<isSurrogateKey>false</isSurrogateKey>
-<indexColumnUsage>
-<colUsage columnID="0739D692-AC8F-E078-35CB-BBD8285F401B"/>
+<colUsage columnID="0B68475D-2FD8-20C0-5088-B9163784F47B"/>
 </indexColumnUsage>
 </ind_PK_UK>
 </indexes>

@@ -41,7 +41,7 @@
 <use>1</use>
 <logicalDatatype>LOGDT019</logicalDatatype>
 <dataTypePrecision>8</dataTypePrecision>
-<ownDataTypeParameters>,8,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="client_nou_id" id="75D95B4F-C200-7855-5D3A-5FE4DC900453">
 <createdBy>mihaiadascalitei</createdBy>
@@ -60,7 +60,7 @@
 <checkConstraint>
 <implementationDef dbType="Generic Constraint" definition="client_invita_id &lt;&gt; client_nou_id"/>
 </checkConstraint>
-<ownDataTypeParameters>,8,</ownDataTypeParameters>
+<ownDataTypeParameters>,,</ownDataTypeParameters>
 </Attribute>
 <Attribute name="campanie_id" id="C9226F10-B46D-8853-8CE2-EF1B37EFCA02">
 <createdBy>Luiza Paslaru</createdBy>
