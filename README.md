@@ -22,42 +22,17 @@
 
 # Tema proiectului
 
-Scopul proiectului este să simulăm sistemul bancar Revolut, împreună cu multiple alte facilități. Clienții noștri se pot
-înregistra după ce datele personale le sunt validate și își pot alege oricând tipul de abonament (Standard, Plus, Metal). 
-Aceste abonamente dictează multiple beneficii sau limitări, fiind modalitatea de clasificare a utilizatorilor.
+Scopul proiectului este să simulăm sistemul bancar Revolut, împreună cu multiple alte facilități. Clienții noștri se pot înregistra după ce datele personale le sunt validate și își pot alege oricând tipul de abonament (Standard, Plus, Metal). Aceste abonamente dictează multiple beneficii sau limitări, fiind modalitatea de clasificare a utilizatorilor.
 
-Avem câteva valute admise (RON, GBP, EUR, USD), dintre care cea principală este RON, contul în această monedă fiind 
-deschis automat. Ratele de conversie se modifică zilnic, deci vom monitoriza constant aceste modificări. Pe lângă contul
-în RON, pot fi deschise conturi curente și în alte valute, care însă sunt unice pentru fiecare client (maxim un cont 
-curent per valută) și pot fi închise din motive justificate. Cardurile sunt atașate conturilor, având propriile date de 
-identificare (număr, data expirării, CVC și PIN) și pot fi multiple, dar abonamentul asociat clientului limitează 
-numărul și tipul lor (ex: un utilizator Standard nu poate folosi un card Metal). Tipul de card limitează valoarea maximă
-a unei plăți. În cazul în care abonamentul este retrogradat, sunt dezactivate cardurile de tipuri devenite inaccesibile 
-și ultimele carduri create, până se ajunge la limita permisă.
+Avem câteva valute admise (RON, GBP, EUR, USD), dintre care cea principală este RON, contul în această monedă fiind deschis automat. Ratele de conversie se modifică zilnic, deci vom monitoriza constant aceste modificări. Pe lângă contul în RON, pot fi deschise conturi curente și în alte valute, care însă sunt unice pentru fiecare client (maxim un cont curent per valută) și pot fi închise din motive justificate. Cardurile sunt atașate conturilor, având propriile date de identificare (număr, data expirării, CVC și PIN) și pot fi multiple, dar abonamentul asociat clientului limitează numărul și tipul lor (ex: un utilizator Standard nu poate folosi un card Metal). 
 
-Plata abonamentelor este în RON, efectuată zilnic, fiind salvată într-un istoric. În cazul eșuării plății, clientul 
-redevine automat unul Standard. Depozitele sunt fictive, din surse externe, în contul curent activ asociat clientului, 
-identificat prin valuta aleasă pentru transfer. Plățile folosesc carduri active asociate conturilor curente. În cazul în
-care plata se face într-o altă valută decât RON și fondurile din acel cont sunt insuficiente, vom folosi compensarea 
-split-payment: se utilizează întregul sold disponibil din contul în valuta respectivă, iar diferența este convertită și 
-dedusă din contul principal în RON. Utilizatorii își pot transfera fonduri între propriile conturi curente, folosind 
-ratele de conversie zilnică. Transferurile către alți clienți (peer-to-peer) folosesc aceeași logică de split-payment ca
-în cazul plăților. Deoarece orice formă de tranzacție implică posibilitatea unei eșuări, reținem statusul acesteia și, 
-eventual, motivul eșuării.
+Plata abonamentelor este în RON, efectuată zilnic, fiind salvată într-un istoric. În cazul eșuării plății, clientul redevine automat unul Standard. Depozitele sunt fictive, din surse externe, în contul curent activ asociat clientului, identificat prin valuta aleasă pentru transfer. Plățile folosesc carduri active asociate conturilor curente. În cazul în care plata se face într-o altă valută decât RON și fondurile din acel cont sunt insuficiente, vom folosi compensarea split-payment: se utilizează întregul sold disponibil din contul în valuta respectivă, iar diferența este convertită și dedusă din contul principal în RON. Utilizatorii își pot transfera fonduri între propriile conturi curente, folosind ratele de conversie zilnică. Transferurile către alți clienți (peer-to-peer) folosesc aceeași logică de split-payment ca în cazul plăților. Deoarece orice formă de tranzacție implică posibilitatea unei eșuări, reținem statusul acesteia și, eventual, motivul eșuării.
 
-Analog contului curent, orice client poate avea un cont de economii (maxim unul per valută). Acesta este flexibil, 
-utilizatorul putând adăuga sau retrage fonduri oricând, iar dobânzile sunt calculate zilnic și reținute într-un istoric.
-Ratele de dobândă sunt stabilite în funcție de abonament și valută, iar tranzacțiile se fac doar între contul curent și 
-cel de economii de același tip, asociate aceluiași client.
+Analog contului curent, orice client poate avea un cont de economii (maxim unul per valută). Acesta este flexibil, utilizatorul putând adăuga sau retrage fonduri oricând, iar dobânzile sunt calculate zilnic și reținute într-un istoric. Ratele de dobândă sunt stabilite în funcție de abonament și valută, iar tranzacțiile se fac doar între contul curent și cel de economii de același tip, asociate aceluiași client.
 
-Sistemul atribuie puncte de loialitate fiecărui client, salvate într-un portofel unic. Punctele sunt acumulate la 
-fiecare plată, rata de conversie fiind dictată de valută și abonament. Tranzacțiile cu puncte sunt legate de o anumită 
-plată reușită și pot fi folosite pentru diferite opțiuni de răscumpărare.
+Sistemul atribuie puncte de loialitate fiecărui client, salvate într-un portofel unic. Punctele sunt acumulate la fiecare plată, rata de conversie fiind dictată de valută și abonament. Tranzacțiile cu puncte sunt legate de o anumită plată reușită și pot fi folosite pentru diferite opțiuni de răscumpărare.
 
-Introducem și conceptul de campanii referral, care oferă bonusuri (depozite) dacă un client nou, invitat de un 
-utilizator existent, reușește să efectueze un număr de plăți de minim X RON până la o anumită dată. Valoarea bonusului 
-este dată de tipul de abonament al utilizatorului care lansează invitația. Logica este separată între campanii, 
-invitații și recompense (acestea din urmă fiind legate direct de un anumit depozit efectuat).
+Introducem și conceptul de campanii referral, care oferă bonusuri (depozite) dacă un client nou, invitat de un utilizator existent, reușește să efectueze un număr de plăți de minim X RON până la o anumită dată. Valoarea bonusului este dată de tipul de abonament al utilizatorului care lansează invitația. Logica este separată între campanii, invitații și recompense (acestea din urmă fiind legate direct de un anumit depozit efectuat).
 
 ---
 
@@ -71,9 +46,11 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 
 | **Câmp**     |   **Tip Date** | **Constrângeri**                   | **Notă / Motivație**          |
 |:-------------|---------------:|:-------------------------------------------------------------------|:------------------------------|
-| id           |     NUMERIC(3) | PRIMARY KEY, AUTO_INCREMENT(start: 100, pas: 1)                  |                               | 
-| denumire     |    VARCHAR(20) | NOT NULL, UNIQUE, CHECK(denumire IN ('Standard', 'Plus', 'Metal'))|                               | 
-| taxa_zilnica | NUMERIC(10, 2) | NOT NULL, CHECK(taxa_zilnica >= 0) | nu putem avea o taxă negativă |
+| id           |     NUMERIC(3) | PRIMARY KEY, AUTO_INCREMENT(start: 100, pas: 1) |                               | 
+| denumire     |    VARCHAR(20) | NOT NULL, UNIQUE, CHECK| sunt admise doar `Standard`, `Plus` sau `Metal` | 
+| taxa_zilnica | NUMERIC(10, 2) | NOT NULL| nu putem avea o taxă negativă |
+
+> Vom avea doar 3 inserări unice, specifice fiecărui tip și afișăm procentul de clienți care folosesc un anumit tip.
 
 ### 2. Clienti
 
@@ -213,21 +190,25 @@ invitații și recompense (acestea din urmă fiind legate direct de un anumit de
 | **Câmp**        |   **Tip Date** | **Constrângeri**                     | **Notă / Motivație**                                                                      |
 |:----------------|---------------:|:-------------------------------------------------|:------------------------------------------------------------------------------------------|
 | id              |    NUMERIC(11) | PRIMARY KEY, AUTO_INCREMENT(start: 1100, pas: 1) | 7*10<sup>7</sup> utilizatori globali * 3 luni perioadă simulare * 30 zile * 10 plați / zi |
-| card_id         |    NUMERIC(10) | NOT NULL, FOREIGN KEY REFERENCES Carduri(id)|                                                                                           |
-| valuta_id       |     NUMERIC(1) | NOT NULL, FOREIGN KEY REFERENCES Valute(id)|                                                                                           |
-| suma_totala     | NUMERIC(10, 2) | NOT NULL, CHECK(suma_totala > 0)| Revolut permite până la 10<sup>5</sup> EUR per tranzacție (SEPA instant)                  |
+| card_id         |    NUMERIC(10) | NOT NULL, FOREIGN KEY -> Carduri(id)|                                                                                           |
+| valuta_id       |     NUMERIC(1) | NOT NULL, FOREIGN KEY -> Valute(id)|                                                                                           |
+| suma_totala     | NUMERIC(10, 2) | NOT NULL, CHECK| Revolut permite până la 10<sup>5</sup> EUR per tranzacție (SEPA instant), trebuie să fie pozitiv nenulă                |
 | nume_destinatie |   VARCHAR(100) | NOT NULL|                                                                                           |
-| suma_valuta     | NUMERIC(10, 2) | NOT NULL, CHECK(suma_valuta >= 0)|                                                                                           |
-| suma_split_RON  | NUMERIC(10, 2) | NOT NULL, CHECK(suma_split_RON >= 0)|                                                                                           |
-| rata_conversie  |  NUMERIC(10,6) | NULL, CHECK(rata_conversie > 0)| `NULL` dacă s-a făcut într-o singură valută                                               |
-| data_tranzactie |           DATE | NOT NULL|                                                                                           |
-| status          |     VARCHAR(8) | NOT NULL, CHECK(status IN ('SUCCES', 'FAIL')) |                                                                      |
+| suma_valuta     | NUMERIC(10, 2) | NOT NULL, CHECK| sumă pozitivă                                                                                      |
+| suma_split_RON  | NUMERIC(10, 2) | NOT NULL, CHECK| sumă pozitivă                                                                    |
+| rata_conversie  |  NUMERIC(10,6) | NULL, CHECK| `NULL` dacă s-a făcut într-o singură valută, strict pozitivă dacă există                                               |
+| data_tranzactie |           DATE | NOT NULL| admitem doar plăți efectuate la o dată viitoare                                                                                  |
+| status          |     VARCHAR(8) | NOT NULL, CHECK | `SUCCESS` \ `FAIL`                                                                 |
 | motiv_esuare    |    VARCHAR(64) | NULL| `NULL` dacă tranzacția a reușit                                                           |
 
 > **Constrângeri la nivel de tabel:**
-> - `CHECK ((status = 'SUCCESS' AND motiv_esuare IS NULL) OR (status = 'FAIL' AND motiv_esuare IS NOT NULL))`
-> - `CHECK (suma_valuta > 0 OR suma_split_RON > 0)`
-> - `CHECK ((suma_split_RON > 0 AND rata_conversie IS NOT NULL) OR (suma_split_RON = 0 AND rata_conversie IS NULL))`
+> - Dacă status-ul este `SUCCESS`, atunci motiv_esuare este `NULL`, altfel trebuie neapărat sa fie `NOT NULL`
+> - Minim una dintre suma_valuta și suma_split_ron trebuie să fie strict pozitivă pentru a achita suma
+> - Dacă folosim *split-payment*, atunci rata_conversie este `NOT NULL`
+
+> Simulăm o plată online sau la fața locului prin 2 tipuri de inserări: nr.card, cvv și dată de expirare sau nr. card și pin, ambele modalități fiind mai întâi validate înainte de deducerea cheilor străine
+> Inserările testează diferite tipuri de eșecuri dar și succese, prin split-payment dacă este necesar.
+> Afișăm mai detaliat clientul, contul și cardul folosit
 
 ### 12. Transferuri_Interne
 
