@@ -206,9 +206,11 @@ Introducem și conceptul de campanii referral, care oferă bonusuri (depozite) d
 > - Minim una dintre suma_valuta și suma_split_ron trebuie să fie strict pozitivă pentru a achita suma
 > - Dacă folosim *split-payment*, atunci rata_conversie este `NOT NULL`
 
-> Simulăm o plată online sau la fața locului prin 2 tipuri de inserări: nr.card, cvv și dată de expirare sau nr. card și pin, ambele modalități fiind mai întâi validate înainte de deducerea cheilor străine
+> Simulăm o plată online sau la fața locului prin 2 tipuri de inserări: nr.card, cvv și dată de expirare sau nr. card și pin, ambele modalități fiind mai întâi validate înainte de deducerea cheilor străine.
+
 > Inserările testează diferite tipuri de eșecuri dar și succese, prin split-payment dacă este necesar.
-> Afișăm mai detaliat clientul, contul și cardul folosit
+> Afișăm mai detaliat clientul, contul și cardul folosit.
+> Ca metodă de testare, încercăm să introducem date care încalcă unicitatea primary-key, forțarea la `NOT NULL`, constrângerile menționate (inclusiv trigger-ul pentru validarea datei calendaristice) și chei străine către părinți inexistenți.
 
 ### 12. Transferuri_Interne
 
