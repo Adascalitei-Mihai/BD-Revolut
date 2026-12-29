@@ -122,7 +122,7 @@ VALUES (
 
 -- 5.5.2 FK la INSERT (valuta_destinatie_id inexistenta)
 -- Eroare: ORA-02291: integrity constraint (REVOLUT_USER.VALUTE_RATE_C_DEST_FK) violated - parent key not found
---Încercăm să inserăm ID-ul 999 ca valută destinație, dar în tabela părinte Valute nu există nicio monedă cu ID-ul 999.
+--Încercăm să inserăm ID-ul 999 ca valută destinație, dar în tabela părinte Valute nu există nicio monedă cu ID-ul 999
 INSERT INTO rate_conversie (id, rata_schimb, data_actualizare, valuta_sursa_id, valuta_destinatie_id)
 VALUES (
     999908, 4.980000, DATE '2026-12-01',
