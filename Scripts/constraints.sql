@@ -1012,6 +1012,106 @@ VALUES (
     100, 100, 0, NULL, DATE '2026-11-10', 'SUCCESS', NULL
 );
 
+-- ============================================================
+-- #14 - istoric_plati_abonamente
+-- ============================================================
+
+-- 14.1 PK (id duplicat)
+-- Eroare: ORA-00001: unique constraint (REVOLUT_USER.ISTORIC_PLATI_ABONAMENTE_PK) violated
+--Încercăm să inserăm o plată folosind un ID care există deja în tabela istoric_plati_abonamente (cel mai mic ID existent). ID-ul trebuie să fie unic.
+INSERT INTO istoric_plati_abonamente (id, client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (
+    (SELECT MIN(id) FROM istoric_plati_abonamente),
+    (SELECT MIN(id) FROM Clienti),
+    (SELECT MIN(id) FROM Conturi_Curente),
+    (SELECT MIN(id) FROM Abonamente),
+    10, DATE '2026-12-01', 'SUCCES', NULL
+);
+
+-- 14.2.1 NN (client_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into ("REVOLUT_USER"."ISTORIC_PLATI_ABONAMENTE"."CLIENT_ID")
+--Coloana client_id este obligatorie (NOT NULL). Orice plată de abonament trebuie să fie asociată unui client.
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (NULL, (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), 10, DATE '2026-12-01', 'SUCCES', NULL);
+
+-- 14.2.2 NN (cont_RON_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into ("REVOLUT_USER"."ISTORIC_PLATI_ABONAMENTE"."CONT_RON_ID")
+--Coloana cont_RON_id este obligatorie (NOT NULL). Trebuie specificat contul din care s-a efectuat plata abonamentului.
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Clienti), NULL, (SELECT MIN(id) FROM Abonamente), 10, DATE '2026-12-01', 'SUCCES', NULL);
+
+-- 14.2.3 NN (abonament_id nul)
+-- Eroare: ORA-01400: cannot insert NULL into ("REVOLUT_USER"."ISTORIC_PLATI_ABONAMENTE"."ABONAMENT_ID")
+--Coloana abonament_id este obligatorie (NOT NULL). Trebuie precizat tipul de abonament pentru care s-a făcut plata.
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), NULL, 10, DATE '2026-12-01', 'SUCCES', NULL);
+
+-- 14.2.4 NN (suma nula)
+-- Eroare: ORA-01400: cannot insert NULL into ("REVOLUT_USER"."ISTORIC_PLATI_ABONAMENTE"."SUMA")
+--Coloana suma este obligatorie (NOT NULL). Nu se poate înregistra o plată fără valoarea sumei achitate.
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), NULL, DATE '2026-12-01', 'SUCCES', NULL);
+
+-- 14.2.5 NN (data_tranzactiei nula)
+-- Eroare: ORA-01400: cannot insert NULL into ("REVOLUT_USER"."ISTORIC_PLATI_ABONAMENTE"."DATA_TRANZACTIEI")
+--Coloana data_tranzactiei este obligatorie (NOT NULL). Trebuie înregistrat momentul în care a avut loc tranzacția.
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), 10, NULL, 'SUCCES', NULL);
+
+-- 14.2.6 NN (status nul)
+-- Eroare: ORA-01400: cannot insert NULL into ("REVOLUT_USER"."ISTORIC_PLATI_ABONAMENTE"."STATUS")
+--Coloana status este obligatorie (NOT NULL), fiind necesară pentru a ști dacă plata a reușit sau a eșuat.
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), 10, DATE '2026-12-01', NULL, NULL);
+
+-- 14.3.1 CK (suma <= 0)
+-- Eroare: ORA-02290: check constraint (REVOLUT_USER.IST_PLATI_ABON_SUMA_CK) violated
+--Regula impune ca suma plătită pentru abonament să fie strict pozitivă (suma > 0). Valoarea negativă (-10) este invalidă și respinsă.
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), -10, DATE '2026-12-01', 'SUCCES', NULL);
+
+-- 14.3.2 CK (status invalid)
+-- Eroare: ORA-02290: check constraint (REVOLUT_USER.SYS_C0013864) violated
+--Coloana status acceptă doar valorile predefinite în constrângere (ex: 'SUCCES', 'ESUAT'). Valoarea 'ANULATA' nu este permisă.
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), 10, DATE '2026-12-01', 'ANULATA', NULL);
+
+-- 14.4.1 CK date la INSERT (data_tranzactiei in viitor, trigger trg_ist_plati_abon_briu)
+-- Eroare: ORA-20001: Data invalida: data_tranzactiei nu poate fi mai mare decat data curenta.
+--La inserare (INSERT), trigger-ul trg_ist_plati_abon_briu verifică data tranzacției și respinge operațiunea deoarece SYSDATE + 1 este în viitor (mâine).
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), 10, SYSDATE + 1, 'SUCCES', NULL);
+
+-- 14.4.2 CK date la UPDATE (data_tranzactiei in viitor, trigger trg_ist_plati_abon_briu)
+-- Eroare: ORA-20001: Data invalida: data_tranzactiei nu poate fi mai mare decat data curenta.
+--Același trigger (trg_ist_plati_abon_briu) intervine la actualizare (UPDATE) și interzice setarea datei tranzacției peste 30 de zile (SYSDATE + 30).
+UPDATE istoric_plati_abonamente
+SET data_tranzactiei = SYSDATE + 30
+WHERE id = (SELECT MIN(id) FROM istoric_plati_abonamente);
+
+-- 14.5.1 FK la INSERT (client_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (REVOLUT_USER.CLIENTI_ISTORIC_P_A_FK) violated - parent key not found
+--Încercăm să inserăm o plată pentru clientul cu ID-ul 99999999, dar acest client nu există în tabela părinte Clienti.
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES (99999999, (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), 10, DATE '2026-12-01', 'SUCCES', NULL);
+
+-- 14.5.2 FK la INSERT (cont_RON_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (REVOLUT_USER.CONTURI_CURENTE_I_P_A_FK) violated - parent key not found
+--Încercăm să debităm contul curent cu ID-ul 999999999, dar acest ID nu există în tabela părinte Conturi_Curente.
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Clienti), 999999999, (SELECT MIN(id) FROM Abonamente), 10, DATE '2026-12-01', 'SUCCES', NULL);
+
+-- 14.5.3 FK la INSERT (abonament_id inexistent)
+-- Eroare: ORA-02291: integrity constraint (REVOLUT_USER.ABONAMENTE_ISTORIC_PA_FK) violated - parent key not found
+--Încercăm să înregistrăm plata pentru abonamentul cu ID-ul 999, dar acest tip de abonament nu există în tabela părinte Abonamente.
+INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
+VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), 999, 10, DATE '2026-12-01', 'SUCCES', NULL);
+
+-- 14.5.4 FK la DELETE (abonament Metal referit)
+-- Eroare: ORA-02292: integrity constraint (REVOLUT_USER.ABONAMENTE_RECOMPENSE_FK) violated - child record found
+--Baza de date blochează ștergerea abonamentului 'Metal' din tabela Abonamente deoarece există înregistrări care depind de el (în acest caz, recompense asociate acestui abonament, conform numelui constrângerii ABONAMENTE_RECOMPENSE_FK).
+DELETE FROM Abonamente
+WHERE denumire = 'Metal';
 
 -- ============================================================
 -- #17 - Tranzactii_Economii
@@ -1111,7 +1211,7 @@ WHERE id = (SELECT MIN(cont_economii_id) FROM Tranzactii_Economii);
 
 
 -- ============================================================
--- #18 - istoric_dobanzi & istoric_plati_abonamente
+-- #18 - istoric_dobanzi
 -- ============================================================
 
 -- 18.1 PK (id duplicat)
@@ -1208,105 +1308,6 @@ VALUES (999999999, 1000, 0.000050, 0.05, 'SUCCES', DATE '2026-12-01');
 --Baza de date blochează ștergerea contului din tabela Conturi_Economii deoarece există deja înregistrări în istoric_dobanzi care aparțin acestui cont.
 DELETE FROM Conturi_Economii
 WHERE id = (SELECT MIN(cont_economii_id) FROM istoric_dobanzi);
-
--- istoric_plati_abonamente
--- 18.6 PK (id duplicat)
--- Eroare: ORA-00001: unique constraint (REVOLUT_USER.ISTORIC_PLATI_ABONAMENTE_PK) violated
---Încercăm să inserăm o plată folosind un ID care există deja în tabela istoric_plati_abonamente (cel mai mic ID existent). ID-ul trebuie să fie unic.
-INSERT INTO istoric_plati_abonamente (id, client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES (
-    (SELECT MIN(id) FROM istoric_plati_abonamente),
-    (SELECT MIN(id) FROM Clienti),
-    (SELECT MIN(id) FROM Conturi_Curente),
-    (SELECT MIN(id) FROM Abonamente),
-    10, DATE '2026-12-01', 'SUCCES', NULL
-);
-
--- 18.7.1 NN (client_id nul)
--- Eroare: ORA-01400: cannot insert NULL into ("REVOLUT_USER"."ISTORIC_PLATI_ABONAMENTE"."CLIENT_ID")
---Coloana client_id este obligatorie (NOT NULL). Orice plată de abonament trebuie să fie asociată unui client.
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES (NULL, (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), 10, DATE '2026-12-01', 'SUCCES', NULL);
-
--- 18.7.2 NN (cont_RON_id nul)
--- Eroare: ORA-01400: cannot insert NULL into ("REVOLUT_USER"."ISTORIC_PLATI_ABONAMENTE"."CONT_RON_ID")
---Coloana cont_RON_id este obligatorie (NOT NULL). Trebuie specificat contul din care s-a efectuat plata abonamentului.
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES ((SELECT MIN(id) FROM Clienti), NULL, (SELECT MIN(id) FROM Abonamente), 10, DATE '2026-12-01', 'SUCCES', NULL);
-
--- 18.7.3 NN (abonament_id nul)
--- Eroare: ORA-01400: cannot insert NULL into ("REVOLUT_USER"."ISTORIC_PLATI_ABONAMENTE"."ABONAMENT_ID")
---Coloana abonament_id este obligatorie (NOT NULL). Trebuie precizat tipul de abonament pentru care s-a făcut plata.
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), NULL, 10, DATE '2026-12-01', 'SUCCES', NULL);
-
--- 18.7.4 NN (suma nula)
--- Eroare: ORA-01400: cannot insert NULL into ("REVOLUT_USER"."ISTORIC_PLATI_ABONAMENTE"."SUMA")
---Coloana suma este obligatorie (NOT NULL). Nu se poate înregistra o plată fără valoarea sumei achitate.
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), NULL, DATE '2026-12-01', 'SUCCES', NULL);
-
--- 18.7.5 NN (data_tranzactiei nula)
--- Eroare: ORA-01400: cannot insert NULL into ("REVOLUT_USER"."ISTORIC_PLATI_ABONAMENTE"."DATA_TRANZACTIEI")
---Coloana data_tranzactiei este obligatorie (NOT NULL). Trebuie înregistrat momentul în care a avut loc tranzacția.
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), 10, NULL, 'SUCCES', NULL);
-
--- 18.7.6 NN (status nul)
--- Eroare: ORA-01400: cannot insert NULL into ("REVOLUT_USER"."ISTORIC_PLATI_ABONAMENTE"."STATUS")
---Coloana status este obligatorie (NOT NULL), fiind necesară pentru a ști dacă plata a reușit sau a eșuat.
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), 10, DATE '2026-12-01', NULL, NULL);
-
--- 18.8.1 CK (suma <= 0)
--- Eroare: ORA-02290: check constraint (REVOLUT_USER.IST_PLATI_ABON_SUMA_CK) violated
---Regula impune ca suma plătită pentru abonament să fie strict pozitivă (suma > 0). Valoarea negativă (-10) este invalidă și respinsă.
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), -10, DATE '2026-12-01', 'SUCCES', NULL);
-
--- 18.8.2 CK (status invalid)
--- Eroare: ORA-02290: check constraint (REVOLUT_USER.SYS_C0013864) violated
---Coloana status acceptă doar valorile predefinite în constrângere (ex: 'SUCCES', 'ESUAT'). Valoarea 'ANULATA' nu este permisă.
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), 10, DATE '2026-12-01', 'ANULATA', NULL);
-
--- 18.9.1 CK date la INSERT (data_tranzactiei in viitor, trigger trg_ist_plati_abon_briu)
--- Eroare: ORA-20001: Data invalida: data_tranzactiei nu poate fi mai mare decat data curenta.
---La inserare (INSERT), trigger-ul trg_ist_plati_abon_briu verifică data tranzacției și respinge operațiunea deoarece SYSDATE + 1 este în viitor (mâine).
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), 10, SYSDATE + 1, 'SUCCES', NULL);
-
--- 18.9.2 CK date la UPDATE (data_tranzactiei in viitor, trigger trg_ist_plati_abon_briu)
--- Eroare: ORA-20001: Data invalida: data_tranzactiei nu poate fi mai mare decat data curenta.
---Același trigger (trg_ist_plati_abon_briu) intervine la actualizare (UPDATE) și interzice setarea datei tranzacției peste 30 de zile (SYSDATE + 30).
-UPDATE istoric_plati_abonamente
-SET data_tranzactiei = SYSDATE + 30
-WHERE id = (SELECT MIN(id) FROM istoric_plati_abonamente);
-
--- 18.10.1 FK la INSERT (client_id inexistent)
--- Eroare: ORA-02291: integrity constraint (REVOLUT_USER.CLIENTI_ISTORIC_P_A_FK) violated - parent key not found
---Încercăm să inserăm o plată pentru clientul cu ID-ul 99999999, dar acest client nu există în tabela părinte Clienti.
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES (99999999, (SELECT MIN(id) FROM Conturi_Curente), (SELECT MIN(id) FROM Abonamente), 10, DATE '2026-12-01', 'SUCCES', NULL);
-
--- 18.10.2 FK la INSERT (cont_RON_id inexistent)
--- Eroare: ORA-02291: integrity constraint (REVOLUT_USER.CONTURI_CURENTE_I_P_A_FK) violated - parent key not found
---Încercăm să debităm contul curent cu ID-ul 999999999, dar acest ID nu există în tabela părinte Conturi_Curente.
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES ((SELECT MIN(id) FROM Clienti), 999999999, (SELECT MIN(id) FROM Abonamente), 10, DATE '2026-12-01', 'SUCCES', NULL);
-
--- 18.10.3 FK la INSERT (abonament_id inexistent)
--- Eroare: ORA-02291: integrity constraint (REVOLUT_USER.ABONAMENTE_ISTORIC_PA_FK) violated - parent key not found
---Încercăm să înregistrăm plata pentru abonamentul cu ID-ul 999, dar acest tip de abonament nu există în tabela părinte Abonamente.
-INSERT INTO istoric_plati_abonamente (client_id, cont_RON_id, abonament_id, suma, data_tranzactiei, status, motiv_esuare)
-VALUES ((SELECT MIN(id) FROM Clienti), (SELECT MIN(id) FROM Conturi_Curente), 999, 10, DATE '2026-12-01', 'SUCCES', NULL);
-
--- 18.10.4 FK la DELETE (abonament Metal referit)
--- Eroare: ORA-02292: integrity constraint (REVOLUT_USER.ABONAMENTE_RECOMPENSE_FK) violated - child record found
---Baza de date blochează ștergerea abonamentului 'Metal' din tabela Abonamente deoarece există înregistrări care depind de el (în acest caz, recompense asociate acestui abonament, conform numelui constrângerii ABONAMENTE_RECOMPENSE_FK).
-DELETE FROM Abonamente
-WHERE denumire = 'Metal';
-
 
 -- ============================================================
 -- #19 - Portofele_Puncte
