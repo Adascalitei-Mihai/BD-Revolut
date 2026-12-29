@@ -1,0 +1,46 @@
+<?xml version = '1.0' encoding = 'UTF-8'?>
+<Diagram class="oracle.dbtools.crest.swingui.relational.DPVRelationalSubView" name="Relational_1 - SubView_1v3" id="C6ED203A-07CF-B2AD-B769-C208CCF0DC12">
+<createdBy>bianc</createdBy>
+<modifiedBy>bianc</modifiedBy>
+<createdTime>2026-12-29 15:44:38 UTC</createdTime>
+<autoRoute>false</autoRoute>
+<boxInbox>true</boxInbox>
+<showLegend>false</showLegend>
+<showLabels>false</showLabels>
+<showRelAttributes>false</showRelAttributes>
+<gridEnabled>false</gridEnabled>
+<showGrid>false</showGrid>
+<diagramColor>-1</diagramColor>
+<display>false</display>
+<notation>1</notation>
+<objectViews>
+<OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="366055DD-CA9E-C048-2B9C-2E13557FBE11" otype="Table" vid="B13F49AC-E133-4396-946E-55488D3F02F1">
+<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
+<bounds x="20" y="20" width="273" height="150"/>
+</OView>
+<OView class="oracle.dbtools.crest.swingui.relational.TVTable" oid="4DAC8A43-E422-4090-16FA-E538BE05C1EF" otype="Table" vid="CD1D67AB-10F2-7B93-2DB3-976D4884AFCB">
+<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
+<bounds x="20" y="230" width="181" height="102"/>
+</OView>
+</objectViews>
+<connectors>
+<Connector class="oracle.dbtools.crest.swingui.relational.TVFKRelation" oid="02C64F35-FF63-D56E-5A4B-535D8387AC3A" otype="FKIndexAssociation" vid_source="CD1D67AB-10F2-7B93-2DB3-976D4884AFCB" vid_target="B13F49AC-E133-4396-946E-55488D3F02F1">
+<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
+<backgroundColor>-16777216</backgroundColor>
+<lineWidth>1</lineWidth>
+<points>
+<point x="125" y="230"/>
+<point x="125" y="170"/>
+</points>
+</Connector>
+<Connector class="oracle.dbtools.crest.swingui.relational.TVFKRelation" oid="E9188D2F-9EDC-C86C-F08B-2D87627F2D1B" otype="FKIndexAssociation" vid_source="CD1D67AB-10F2-7B93-2DB3-976D4884AFCB" vid_target="B13F49AC-E133-4396-946E-55488D3F02F1">
+<hideElementsInCurrentOnly>false</hideElementsInCurrentOnly>
+<backgroundColor>-16777216</backgroundColor>
+<lineWidth>1</lineWidth>
+<points>
+<point x="110" y="230"/>
+<point x="110" y="170"/>
+</points>
+</Connector>
+</connectors>
+</Diagram>

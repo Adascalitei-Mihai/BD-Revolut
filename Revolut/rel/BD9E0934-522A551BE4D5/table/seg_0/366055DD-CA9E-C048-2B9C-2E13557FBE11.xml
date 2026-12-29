@@ -84,7 +84,7 @@
 </Column>
 </columns>
 <indexes itemClass="oracle.dbtools.crest.model.design.relational.Index">
-<ind_PK_UK id="9B2B6B6E-4B6E-BC86-6157-73CBB4A46FB0" name="Istoric_dobanzi_PKv1">
+<ind_PK_UK id="9B2B6B6E-4B6E-BC86-6157-73CBB4A46FB0" name="rate_conversiei_PKv1">
 <createdBy>mihaiadascalitei</createdBy>
 <createdTime>2026-11-20 20:08:02 UTC</createdTime>
 <generatorID>565DA5FE-456E-03FF-5670-1AA679D80DE5</generatorID>
